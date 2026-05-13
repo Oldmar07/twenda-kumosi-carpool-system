@@ -1,0 +1,77 @@
+{
+  "APP": {
+    "NAME": "Twenda Kumosi",
+    "TAGLINE": "Viaje juntos, chegue mais longe"
+  },
+  "NAV": {
+    "HOME": "Inicio",
+    "LOGIN": "Entrar",
+    "REGISTER": "Criar conta",
+    "DASHBOARD": "Dashboard",
+    "TRIPS": "Viagens",
+    "BOOKINGS": "Reservas",
+    "HISTORY": "Historico",
+    "RATINGS": "Avaliacoes",
+    "USERS": "Utilizadores",
+    "LOGS": "Logs"
+  },
+  "ACTIONS": {
+    "SEARCH": "Pesquisar",
+    "SAVE": "Guardar",
+    "CANCEL": "Cancelar",
+    "EXPORT_CSV": "Exportar CSV",
+    "EXPORT_PDF": "Exportar PDF",
+    "RESEND_EMAIL": "Reenviar email"
+  },
+  "AUTH": {
+    "EMAIL": "Email",
+    "PASSWORD": "Palavra-passe",
+    "VERIFY_EMAIL": "Verifique o seu email",
+    "EMAIL_CONFIRMED": "Email confirmado com sucesso",
+    "TOKEN_EXPIRED": "Token expirado"
+  },
+  "HOME": {
+    "EYEBROW": "Plataforma de viagens partilhadas em Angola",
+    "HERO_TITLE_1": "Viaje juntos,",
+    "HERO_TITLE_2": "chegue mais longe",
+    "HERO_DESC": "Conectamos motoristas e passageiros em toda Angola. Seguro, rapido e economico: a nova forma de se mover.",
+    "CREATE_TRIP": "Criar viagem",
+    "SEARCH_TRIP": "Pesquisar viagem",
+    "GET_STARTED": "Comecar agora",
+    "HAVE_ACCOUNT": "Ja tenho conta",
+    "FIND_RIDE": "Encontrar uma viagem",
+    "ORIGIN": "Origem",
+    "ORIGIN_PLACEHOLDER": "De onde parte?",
+    "DESTINATION": "Destino",
+    "DESTINATION_PLACEHOLDER": "Para onde vai?",
+    "DATE": "Data",
+    "SEATS": "Lugares",
+    "SWAP": "Trocar",
+    "SEARCH_TRIPS": "Pesquisar viagens",
+    "FEATURED": "Em destaque",
+    "POPULAR_TRIPS": "Viagens populares",
+    "VIEW_ALL": "Ver todas",
+    "RATING": "Avaliacao",
+    "AVAILABLE": "Disponivel",
+    "SEATS_AVAILABLE": "lugares",
+    "COVERAGE": "Cobertura",
+    "REAL_TIME_TRIPS": "Viagens em tempo real",
+    "MAP_DESC": "Visualize rotas ativas por toda Angola",
+    "COMMUNITY": "Comunidade",
+    "TOP_DRIVERS": "Motoristas em destaque",
+    "TRIPS": "Viagens",
+    "YEARS": "Anos",
+    "VIEW_PROFILE": "Ver perfil",
+    "CTA_TITLE": "Pronto para comecar a sua viagem?",
+    "CTA_DESC": "Junte-se a mais de 12.000 utilizadores que ja viajam com o Twenda Kumosi",
+    "I_AM_DRIVER": "Sou motorista",
+    "I_AM_PASSENGER": "Sou passageiro",
+    "FOOTER": "© 2024 Twenda Kumosi. Todos os direitos reservados. Feito em Angola.",
+    "STATS": {
+      "USERS": "Utilizadores registados",
+      "TRIPS": "Viagens realizadas",
+      "RATING": "Avaliacao media",
+      "PROVINCES": "Provincias cobertas"
+    }
+  }
+}

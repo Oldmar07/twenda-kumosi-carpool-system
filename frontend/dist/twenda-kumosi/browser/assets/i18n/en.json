@@ -1,0 +1,77 @@
+{
+  "APP": {
+    "NAME": "Twenda Kumosi",
+    "TAGLINE": "Ride together, go further"
+  },
+  "NAV": {
+    "HOME": "Home",
+    "LOGIN": "Sign in",
+    "REGISTER": "Create account",
+    "DASHBOARD": "Dashboard",
+    "TRIPS": "Trips",
+    "BOOKINGS": "Bookings",
+    "HISTORY": "History",
+    "RATINGS": "Ratings",
+    "USERS": "Users",
+    "LOGS": "Logs"
+  },
+  "ACTIONS": {
+    "SEARCH": "Search",
+    "SAVE": "Save",
+    "CANCEL": "Cancel",
+    "EXPORT_CSV": "Export CSV",
+    "EXPORT_PDF": "Export PDF",
+    "RESEND_EMAIL": "Resend email"
+  },
+  "AUTH": {
+    "EMAIL": "Email",
+    "PASSWORD": "Password",
+    "VERIFY_EMAIL": "Verify your email",
+    "EMAIL_CONFIRMED": "Email confirmed successfully",
+    "TOKEN_EXPIRED": "Expired token"
+  },
+  "HOME": {
+    "EYEBROW": "Shared rides across Angola",
+    "HERO_TITLE_1": "Travel together,",
+    "HERO_TITLE_2": "go further",
+    "HERO_DESC": "We connect drivers and passengers across Angola. Safe, fast, and affordable: a smarter way to move.",
+    "CREATE_TRIP": "Create trip",
+    "SEARCH_TRIP": "Search trip",
+    "GET_STARTED": "Get started",
+    "HAVE_ACCOUNT": "I already have an account",
+    "FIND_RIDE": "Find a ride",
+    "ORIGIN": "Origin",
+    "ORIGIN_PLACEHOLDER": "Where are you leaving from?",
+    "DESTINATION": "Destination",
+    "DESTINATION_PLACEHOLDER": "Where are you going?",
+    "DATE": "Date",
+    "SEATS": "Seats",
+    "SWAP": "Swap",
+    "SEARCH_TRIPS": "Search trips",
+    "FEATURED": "Featured",
+    "POPULAR_TRIPS": "Popular trips",
+    "VIEW_ALL": "View all",
+    "RATING": "Rating",
+    "AVAILABLE": "Available",
+    "SEATS_AVAILABLE": "seats",
+    "COVERAGE": "Coverage",
+    "REAL_TIME_TRIPS": "Real-time trips",
+    "MAP_DESC": "View active routes across Angola",
+    "COMMUNITY": "Community",
+    "TOP_DRIVERS": "Featured drivers",
+    "TRIPS": "Trips",
+    "YEARS": "Years",
+    "VIEW_PROFILE": "View profile",
+    "CTA_TITLE": "Ready to start your trip?",
+    "CTA_DESC": "Join more than 12,000 users already traveling with Twenda Kumosi",
+    "I_AM_DRIVER": "I am a driver",
+    "I_AM_PASSENGER": "I am a passenger",
+    "FOOTER": "© 2024 Twenda Kumosi. All rights reserved. Made in Angola.",
+    "STATS": {
+      "USERS": "Registered users",
+      "TRIPS": "Completed trips",
+      "RATING": "Average rating",
+      "PROVINCES": "Provinces covered"
+    }
+  }
+}

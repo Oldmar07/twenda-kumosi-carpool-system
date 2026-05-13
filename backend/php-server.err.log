@@ -1,0 +1,1547 @@
+[Wed May 13 02:35:28 2026] PHP 8.2.12 Development Server (http://127.0.0.1:8000) started
+[Wed May 13 02:35:40 2026] 127.0.0.1:57852 Accepted
+[Wed May 13 02:35:42 2026] 127.0.0.1:57852 [200]: GET /api/v1/health
+[Wed May 13 02:35:42 2026] 127.0.0.1:57852 Closing
+[Wed May 13 02:37:39 2026] 127.0.0.1:58249 Accepted
+[Wed May 13 02:37:39 2026] 127.0.0.1:58249 [404]: GET /api/trips/popular
+[Wed May 13 02:37:39 2026] 127.0.0.1:58249 Closing
+[Wed May 13 02:37:39 2026] 127.0.0.1:61443 Accepted
+[Wed May 13 02:38:27 2026] 127.0.0.1:55949 Accepted
+[Wed May 13 02:38:27 2026] 127.0.0.1:55949 [200]: GET /api/v1/health
+[Wed May 13 02:38:27 2026] 127.0.0.1:55949 Closing
+[Wed May 13 02:38:57 2026] 127.0.0.1:61443 Closed without sending a request; it was probably just an unused speculative preconnection
+[Wed May 13 02:38:57 2026] 127.0.0.1:61443 Closing
+[Wed May 13 02:40:19 2026] 127.0.0.1:60251 Accepted
+[Wed May 13 02:40:19 2026] 127.0.0.1:60251 [204]: OPTIONS /api/auth/login
+[Wed May 13 02:40:19 2026] 127.0.0.1:60251 Closing
+[Wed May 13 02:40:19 2026] 127.0.0.1:57382 Accepted
+[Wed May 13 02:40:20 2026] 127.0.0.1:57382 [404]: POST /api/auth/login
+[Wed May 13 02:40:20 2026] 127.0.0.1:57382 Closing
+[Wed May 13 02:40:20 2026] 127.0.0.1:63272 Accepted
+[Wed May 13 02:40:32 2026] 127.0.0.1:63272 [204]: OPTIONS /api/auth/login
+[Wed May 13 02:40:32 2026] 127.0.0.1:63272 Closing
+[Wed May 13 02:40:32 2026] 127.0.0.1:51746 Accepted
+[Wed May 13 02:40:32 2026] 127.0.0.1:51746 [404]: POST /api/auth/login
+[Wed May 13 02:40:32 2026] 127.0.0.1:51746 Closing
+[Wed May 13 02:40:32 2026] 127.0.0.1:58844 Accepted
+[Wed May 13 02:44:48 2026] 127.0.0.1:58844 Closed without sending a request; it was probably just an unused speculative preconnection
+[Wed May 13 02:44:48 2026] 127.0.0.1:58844 Closing
+[Wed May 13 02:51:00 2026] 127.0.0.1:54173 Accepted
+[Wed May 13 02:51:00 2026] 127.0.0.1:54173 [404]: GET /api/trips/popular
+[Wed May 13 02:51:00 2026] 127.0.0.1:54173 Closing
+[Wed May 13 02:51:00 2026] 127.0.0.1:58263 Accepted
+[Wed May 13 02:54:01 2026] 127.0.0.1:58263 Closed without sending a request; it was probably just an unused speculative preconnection
+[Wed May 13 02:54:01 2026] 127.0.0.1:58263 Closing
+[Wed May 13 03:04:00 2026] 127.0.0.1:63737 Accepted
+[Wed May 13 03:04:01 2026] PHP Fatal error:  Uncaught ErrorException: file_put_contents(C:\xampp\htdocs\TwendaKumosi\backend\config/../logs/2026-05-13.log): Failed to open stream: No such file or directory in C:\xampp\htdocs\TwendaKumosi\backend\helpers\Logger.php:22
+Stack trace:
+#0 [internal function]: {closure}(2, 'file_put_conten...', 'C:\\xampp\\htdocs...', 22)
+#1 C:\xampp\htdocs\TwendaKumosi\backend\helpers\Logger.php(22): file_put_contents('C:\\xampp\\htdocs...', '[2026-05-13 03:...', 10)
+#2 C:\xampp\htdocs\TwendaKumosi\backend\helpers\Logger.php(28): Logger::write('error', 'Unhandled excep...', Array)
+#3 C:\xampp\htdocs\TwendaKumosi\backend\index.php(60): Logger::error('Unhandled excep...', Array)
+#4 [internal function]: {closure}(Object(Error))
+#5 {main}
+  thrown in C:\xampp\htdocs\TwendaKumosi\backend\helpers\Logger.php on line 22
+[Wed May 13 03:04:01 2026] 127.0.0.1:63737 [200]: POST /api/v1/auth/login - Uncaught ErrorException: file_put_contents(C:\xampp\htdocs\TwendaKumosi\backend\config/../logs/2026-05-13.log): Failed to open stream: No such file or directory in C:\xampp\htdocs\TwendaKumosi\backend\helpers\Logger.php:22
+Stack trace:
+#0 [internal function]: {closure}(2, 'file_put_conten...', 'C:\\xampp\\htdocs...', 22)
+#1 C:\xampp\htdocs\TwendaKumosi\backend\helpers\Logger.php(22): file_put_contents('C:\\xampp\\htdocs...', '[2026-05-13 03:...', 10)
+#2 C:\xampp\htdocs\TwendaKumosi\backend\helpers\Logger.php(28): Logger::write('error', 'Unhandled excep...', Array)
+#3 C:\xampp\htdocs\TwendaKumosi\backend\index.php(60): Logger::error('Unhandled excep...', Array)
+#4 [internal function]: {closure}(Object(Error))
+#5 {main}
+  thrown in C:\xampp\htdocs\TwendaKumosi\backend\helpers\Logger.php on line 22
+[Wed May 13 03:04:01 2026] 127.0.0.1:63737 Closing
+[Wed May 13 03:04:07 2026] 127.0.0.1:53061 Accepted
+[Wed May 13 03:04:07 2026] PHP Fatal error:  Uncaught ErrorException: file_put_contents(C:\xampp\htdocs\TwendaKumosi\backend\config/../logs/2026-05-13.log): Failed to open stream: No such file or directory in C:\xampp\htdocs\TwendaKumosi\backend\helpers\Logger.php:22
+Stack trace:
+#0 [internal function]: {closure}(2, 'file_put_conten...', 'C:\\xampp\\htdocs...', 22)
+#1 C:\xampp\htdocs\TwendaKumosi\backend\helpers\Logger.php(22): file_put_contents('C:\\xampp\\htdocs...', '[2026-05-13 03:...', 10)
+#2 C:\xampp\htdocs\TwendaKumosi\backend\helpers\Logger.php(28): Logger::write('error', 'Unhandled excep...', Array)
+#3 C:\xampp\htdocs\TwendaKumosi\backend\index.php(60): Logger::error('Unhandled excep...', Array)
+#4 [internal function]: {closure}(Object(Error))
+#5 {main}
+  thrown in C:\xampp\htdocs\TwendaKumosi\backend\helpers\Logger.php on line 22
+[Wed May 13 03:04:07 2026] 127.0.0.1:53061 [200]: POST /api/v1/auth/login - Uncaught ErrorException: file_put_contents(C:\xampp\htdocs\TwendaKumosi\backend\config/../logs/2026-05-13.log): Failed to open stream: No such file or directory in C:\xampp\htdocs\TwendaKumosi\backend\helpers\Logger.php:22
+Stack trace:
+#0 [internal function]: {closure}(2, 'file_put_conten...', 'C:\\xampp\\htdocs...', 22)
+#1 C:\xampp\htdocs\TwendaKumosi\backend\helpers\Logger.php(22): file_put_contents('C:\\xampp\\htdocs...', '[2026-05-13 03:...', 10)
+#2 C:\xampp\htdocs\TwendaKumosi\backend\helpers\Logger.php(28): Logger::write('error', 'Unhandled excep...', Array)
+#3 C:\xampp\htdocs\TwendaKumosi\backend\index.php(60): Logger::error('Unhandled excep...', Array)
+#4 [internal function]: {closure}(Object(Error))
+#5 {main}
+  thrown in C:\xampp\htdocs\TwendaKumosi\backend\helpers\Logger.php on line 22
+[Wed May 13 03:04:07 2026] 127.0.0.1:53061 Closing
+[Wed May 13 03:04:18 2026] 127.0.0.1:54486 Accepted
+[Wed May 13 03:04:18 2026] 127.0.0.1:54486 [500]: POST /api/v1/auth/login
+[Wed May 13 03:04:18 2026] 127.0.0.1:54486 Closing
+[Wed May 13 03:04:56 2026] 127.0.0.1:52063 Accepted
+[Wed May 13 03:04:57 2026] 127.0.0.1:52063 [200]: POST /api/v1/auth/login
+[Wed May 13 03:04:57 2026] 127.0.0.1:52063 Closing
+[Wed May 13 03:06:27 2026] 127.0.0.1:60036 Accepted
+[Wed May 13 03:06:27 2026] 127.0.0.1:60036 [200]: GET /api/v1/health
+[Wed May 13 03:06:27 2026] 127.0.0.1:60036 Closing
+[Wed May 13 03:06:37 2026] 127.0.0.1:60048 Accepted
+[Wed May 13 03:06:38 2026] 127.0.0.1:60048 [200]: POST /api/v1/auth/login
+[Wed May 13 03:06:38 2026] 127.0.0.1:60048 Closing
+[Wed May 13 03:06:38 2026] 127.0.0.1:64840 Accepted
+[Wed May 13 03:06:38 2026] 127.0.0.1:64840 [200]: GET /api/v1/admin/dashboard
+[Wed May 13 03:06:38 2026] 127.0.0.1:64840 Closing
+[Wed May 13 03:08:12 2026] 127.0.0.1:59440 Accepted
+[Wed May 13 03:08:12 2026] 127.0.0.1:59440 [200]: GET /api/v1/trips?per_page=3&status=active
+[Wed May 13 03:08:12 2026] 127.0.0.1:59440 Closing
+[Wed May 13 03:08:13 2026] 127.0.0.1:61552 Accepted
+[Wed May 13 03:08:13 2026] 127.0.0.1:61552 [200]: GET /api/v1/trips?per_page=3&status=active
+[Wed May 13 03:08:13 2026] 127.0.0.1:61552 Closing
+[Wed May 13 03:08:24 2026] 127.0.0.1:50847 Accepted
+[Wed May 13 03:08:25 2026] 127.0.0.1:50847 [200]: POST /api/v1/auth/login
+[Wed May 13 03:08:25 2026] 127.0.0.1:50847 Closing
+[Wed May 13 03:12:37 2026] 127.0.0.1:50442 Accepted
+[Wed May 13 03:12:37 2026] 127.0.0.1:50442 [204]: OPTIONS /api/v1/auth/login
+[Wed May 13 03:12:37 2026] 127.0.0.1:50442 Closing
+[Wed May 13 03:12:37 2026] 127.0.0.1:53876 Accepted
+[Wed May 13 03:12:37 2026] 127.0.0.1:53876 [200]: POST /api/v1/auth/login
+[Wed May 13 03:12:37 2026] 127.0.0.1:53876 Closing
+[Wed May 13 03:12:38 2026] 127.0.0.1:61234 Accepted
+[Wed May 13 03:12:38 2026] 127.0.0.1:61234 [204]: OPTIONS /api/v1/admin/dashboard
+[Wed May 13 03:12:38 2026] 127.0.0.1:61234 Closing
+[Wed May 13 03:12:38 2026] 127.0.0.1:53257 Accepted
+[Wed May 13 03:12:38 2026] 127.0.0.1:53257 [200]: GET /api/v1/admin/dashboard
+[Wed May 13 03:12:38 2026] 127.0.0.1:53257 Closing
+[Wed May 13 03:13:05 2026] 127.0.0.1:64106 Accepted
+[Wed May 13 03:13:05 2026] 127.0.0.1:64106 [204]: OPTIONS /api/v1/admin/users?page=1&per_page=15&sort_by=created_at
+[Wed May 13 03:13:05 2026] 127.0.0.1:64106 Closing
+[Wed May 13 03:13:05 2026] 127.0.0.1:53849 Accepted
+[Wed May 13 03:13:05 2026] 127.0.0.1:53849 [200]: GET /api/v1/admin/users?page=1&per_page=15&sort_by=created_at
+[Wed May 13 03:13:05 2026] 127.0.0.1:53849 Closing
+[Wed May 13 03:13:29 2026] 127.0.0.1:49210 Accepted
+[Wed May 13 03:13:29 2026] 127.0.0.1:49210 [204]: OPTIONS /api/v1/admin/dashboard
+[Wed May 13 03:13:29 2026] 127.0.0.1:49210 Closing
+[Wed May 13 03:13:29 2026] 127.0.0.1:57168 Accepted
+[Wed May 13 03:13:29 2026] 127.0.0.1:57168 [200]: GET /api/v1/admin/dashboard
+[Wed May 13 03:13:29 2026] 127.0.0.1:57168 Closing
+[Wed May 13 03:13:32 2026] 127.0.0.1:53920 Accepted
+[Wed May 13 03:13:32 2026] 127.0.0.1:53920 [204]: OPTIONS /api/v1/trips?per_page=3&status=active
+[Wed May 13 03:13:32 2026] 127.0.0.1:53920 Closing
+[Wed May 13 03:13:32 2026] 127.0.0.1:56456 Accepted
+[Wed May 13 03:13:32 2026] 127.0.0.1:56456 [200]: GET /api/v1/trips?per_page=3&status=active
+[Wed May 13 03:13:32 2026] 127.0.0.1:56456 Closing
+[Wed May 13 03:13:59 2026] 127.0.0.1:52585 Accepted
+[Wed May 13 03:13:59 2026] 127.0.0.1:52585 [204]: OPTIONS /api/v1/users/2
+[Wed May 13 03:13:59 2026] 127.0.0.1:52585 Closing
+[Wed May 13 03:13:59 2026] 127.0.0.1:53518 Accepted
+[Wed May 13 03:13:59 2026] 127.0.0.1:53518 [404]: GET /api/v1/users/2
+[Wed May 13 03:13:59 2026] 127.0.0.1:53518 Closing
+[Wed May 13 03:14:12 2026] 127.0.0.1:56128 Accepted
+[Wed May 13 03:14:12 2026] 127.0.0.1:56128 [204]: OPTIONS /api/v1/trips?per_page=3&status=active
+[Wed May 13 03:14:12 2026] 127.0.0.1:56128 Closing
+[Wed May 13 03:14:12 2026] 127.0.0.1:52768 Accepted
+[Wed May 13 03:14:12 2026] 127.0.0.1:52768 [200]: GET /api/v1/trips?per_page=3&status=active
+[Wed May 13 03:14:12 2026] 127.0.0.1:52768 Closing
+[Wed May 13 03:30:55 2026] 127.0.0.1:54884 Accepted
+[Wed May 13 03:30:55 2026] 127.0.0.1:54884 [204]: OPTIONS /api/v1/users/6
+[Wed May 13 03:30:55 2026] 127.0.0.1:54884 Closing
+[Wed May 13 03:30:55 2026] 127.0.0.1:55882 Accepted
+[Wed May 13 03:30:55 2026] 127.0.0.1:55882 [404]: GET /api/v1/users/6
+[Wed May 13 03:30:55 2026] 127.0.0.1:55882 Closing
+[Wed May 13 03:31:07 2026] 127.0.0.1:53274 Accepted
+[Wed May 13 03:31:07 2026] 127.0.0.1:53274 [204]: OPTIONS /api/v1/users/6
+[Wed May 13 03:31:07 2026] 127.0.0.1:53274 Closing
+[Wed May 13 03:31:07 2026] 127.0.0.1:51961 Accepted
+[Wed May 13 03:31:07 2026] 127.0.0.1:51961 [404]: GET /api/v1/users/6
+[Wed May 13 03:31:07 2026] 127.0.0.1:51961 Closing
+[Wed May 13 03:31:52 2026] 127.0.0.1:59644 Accepted
+[Wed May 13 03:31:52 2026] 127.0.0.1:59644 [204]: OPTIONS /api/v1/users/6
+[Wed May 13 03:31:52 2026] 127.0.0.1:59644 Closing
+[Wed May 13 03:31:52 2026] 127.0.0.1:58862 Accepted
+[Wed May 13 03:31:52 2026] 127.0.0.1:58862 [404]: GET /api/v1/users/6
+[Wed May 13 03:31:52 2026] 127.0.0.1:58862 Closing
+[Wed May 13 03:32:09 2026] 127.0.0.1:51137 Accepted
+[Wed May 13 03:32:09 2026] 127.0.0.1:51137 [204]: OPTIONS /api/v1/users/fa116359-4e6f-11f1-abfc-025095172dcb
+[Wed May 13 03:32:09 2026] 127.0.0.1:51137 Closing
+[Wed May 13 03:32:09 2026] 127.0.0.1:50502 Accepted
+[Wed May 13 03:32:09 2026] 127.0.0.1:50502 [200]: GET /api/v1/users/fa116359-4e6f-11f1-abfc-025095172dcb
+[Wed May 13 03:32:09 2026] 127.0.0.1:50502 Closing
+[Wed May 13 03:32:21 2026] 127.0.0.1:64494 Accepted
+[Wed May 13 03:32:21 2026] 127.0.0.1:64494 [204]: OPTIONS /api/v1/trips?per_page=3&status=active
+[Wed May 13 03:32:21 2026] 127.0.0.1:64494 Closing
+[Wed May 13 03:32:21 2026] 127.0.0.1:51699 Accepted
+[Wed May 13 03:32:21 2026] 127.0.0.1:51699 [200]: GET /api/v1/trips?per_page=3&status=active
+[Wed May 13 03:32:21 2026] 127.0.0.1:51699 Closing
+[Wed May 13 03:32:24 2026] 127.0.0.1:53959 Accepted
+[Wed May 13 03:32:24 2026] 127.0.0.1:53959 [204]: OPTIONS /api/v1/users/fa116359-4e6f-11f1-abfc-025095172dcb
+[Wed May 13 03:32:24 2026] 127.0.0.1:53959 Closing
+[Wed May 13 03:32:24 2026] 127.0.0.1:49567 Accepted
+[Wed May 13 03:32:24 2026] 127.0.0.1:49567 [200]: GET /api/v1/users/fa116359-4e6f-11f1-abfc-025095172dcb
+[Wed May 13 03:32:24 2026] 127.0.0.1:49567 Closing
+[Wed May 13 03:32:26 2026] 127.0.0.1:65125 Accepted
+[Wed May 13 03:32:26 2026] 127.0.0.1:65125 [204]: OPTIONS /api/v1/admin/dashboard
+[Wed May 13 03:32:26 2026] 127.0.0.1:65125 Closing
+[Wed May 13 03:32:26 2026] 127.0.0.1:50703 Accepted
+[Wed May 13 03:32:26 2026] 127.0.0.1:50703 [200]: GET /api/v1/admin/dashboard
+[Wed May 13 03:32:26 2026] 127.0.0.1:50703 Closing
+[Wed May 13 03:32:28 2026] 127.0.0.1:59093 Accepted
+[Wed May 13 03:32:28 2026] 127.0.0.1:59093 [204]: OPTIONS /api/v1/admin/users?page=1&per_page=15&sort_by=created_at
+[Wed May 13 03:32:28 2026] 127.0.0.1:59093 Closing
+[Wed May 13 03:32:28 2026] 127.0.0.1:63869 Accepted
+[Wed May 13 03:32:28 2026] 127.0.0.1:63869 [200]: GET /api/v1/admin/users?page=1&per_page=15&sort_by=created_at
+[Wed May 13 03:32:28 2026] 127.0.0.1:63869 Closing
+[Wed May 13 03:32:31 2026] 127.0.0.1:52953 Accepted
+[Wed May 13 03:32:31 2026] 127.0.0.1:52953 [204]: OPTIONS /api/v1/admin/users?page=1&per_page=15&role=passenger&sort_by=created_at
+[Wed May 13 03:32:31 2026] 127.0.0.1:52953 Closing
+[Wed May 13 03:32:31 2026] 127.0.0.1:53960 Accepted
+[Wed May 13 03:32:31 2026] 127.0.0.1:53960 [200]: GET /api/v1/admin/users?page=1&per_page=15&role=passenger&sort_by=created_at
+[Wed May 13 03:32:31 2026] 127.0.0.1:53960 Closing
+[Wed May 13 03:32:32 2026] 127.0.0.1:51118 Accepted
+[Wed May 13 03:32:32 2026] 127.0.0.1:51118 [204]: OPTIONS /api/v1/admin/users?page=1&per_page=15&role=driver&sort_by=created_at
+[Wed May 13 03:32:32 2026] 127.0.0.1:51118 Closing
+[Wed May 13 03:32:32 2026] 127.0.0.1:57387 Accepted
+[Wed May 13 03:32:32 2026] 127.0.0.1:57387 [200]: GET /api/v1/admin/users?page=1&per_page=15&role=driver&sort_by=created_at
+[Wed May 13 03:32:32 2026] 127.0.0.1:57387 Closing
+[Wed May 13 03:32:34 2026] 127.0.0.1:51815 Accepted
+[Wed May 13 03:32:34 2026] 127.0.0.1:51815 [204]: OPTIONS /api/v1/admin/users?page=1&per_page=15&role=admin&sort_by=created_at
+[Wed May 13 03:32:34 2026] 127.0.0.1:51815 Closing
+[Wed May 13 03:32:34 2026] 127.0.0.1:57422 Accepted
+[Wed May 13 03:32:34 2026] 127.0.0.1:57422 [200]: GET /api/v1/admin/users?page=1&per_page=15&role=admin&sort_by=created_at
+[Wed May 13 03:32:34 2026] 127.0.0.1:57422 Closing
+[Wed May 13 03:42:45 2026] 127.0.0.1:58767 Accepted
+[Wed May 13 03:42:45 2026] 127.0.0.1:58767 [204]: OPTIONS /api/v1/admin/users?page=1&per_page=15&sort_by=created_at
+[Wed May 13 03:42:45 2026] 127.0.0.1:58767 Closing
+[Wed May 13 03:42:45 2026] 127.0.0.1:61440 Accepted
+[Wed May 13 03:42:46 2026] 127.0.0.1:61440 [200]: GET /api/v1/admin/users?page=1&per_page=15&sort_by=created_at
+[Wed May 13 03:42:46 2026] 127.0.0.1:61440 Closing
+[Wed May 13 03:42:52 2026] 127.0.0.1:53759 Accepted
+[Wed May 13 03:42:52 2026] 127.0.0.1:53759 [204]: OPTIONS /api/v1/notifications
+[Wed May 13 03:42:52 2026] 127.0.0.1:53759 Closing
+[Wed May 13 03:42:52 2026] 127.0.0.1:61613 Accepted
+[Wed May 13 03:42:52 2026] 127.0.0.1:61613 [200]: GET /api/v1/notifications
+[Wed May 13 03:42:52 2026] 127.0.0.1:61613 Closing
+[Wed May 13 03:42:56 2026] 127.0.0.1:52101 Accepted
+[Wed May 13 03:42:56 2026] 127.0.0.1:52101 [204]: OPTIONS /api/v1/users/fa116359-4e6f-11f1-abfc-025095172dcb
+[Wed May 13 03:42:56 2026] 127.0.0.1:52101 Closing
+[Wed May 13 03:42:56 2026] 127.0.0.1:58549 Accepted
+[Wed May 13 03:42:56 2026] 127.0.0.1:58549 [200]: GET /api/v1/users/fa116359-4e6f-11f1-abfc-025095172dcb
+[Wed May 13 03:42:56 2026] 127.0.0.1:58549 Closing
+[Wed May 13 03:43:03 2026] 127.0.0.1:61051 Accepted
+[Wed May 13 03:43:03 2026] 127.0.0.1:61051 [204]: OPTIONS /api/v1/auth/logout
+[Wed May 13 03:43:03 2026] 127.0.0.1:61051 Closing
+[Wed May 13 03:43:03 2026] 127.0.0.1:53820 Accepted
+[Wed May 13 03:43:03 2026] 127.0.0.1:53820 [200]: POST /api/v1/auth/logout
+[Wed May 13 03:43:03 2026] 127.0.0.1:53820 Closing
+[Wed May 13 03:44:49 2026] 127.0.0.1:59090 Accepted
+[Wed May 13 03:44:49 2026] 127.0.0.1:59090 [204]: OPTIONS /api/v1/auth/register
+[Wed May 13 03:44:49 2026] 127.0.0.1:59090 Closing
+[Wed May 13 03:44:49 2026] 127.0.0.1:56300 Accepted
+[Wed May 13 03:44:50 2026] 127.0.0.1:56300 [201]: POST /api/v1/auth/register
+[Wed May 13 03:44:50 2026] 127.0.0.1:56300 Closing
+[Wed May 13 03:45:22 2026] 127.0.0.1:52391 Accepted
+[Wed May 13 03:45:22 2026] 127.0.0.1:52391 [204]: OPTIONS /api/v1/auth/login
+[Wed May 13 03:45:22 2026] 127.0.0.1:52391 Closing
+[Wed May 13 03:45:22 2026] 127.0.0.1:54477 Accepted
+[Wed May 13 03:45:22 2026] 127.0.0.1:54477 [403]: POST /api/v1/auth/login
+[Wed May 13 03:45:22 2026] 127.0.0.1:54477 Closing
+[Wed May 13 03:45:36 2026] 127.0.0.1:57498 Accepted
+[Wed May 13 03:45:36 2026] 127.0.0.1:57498 [204]: OPTIONS /api/v1/auth/login
+[Wed May 13 03:45:36 2026] 127.0.0.1:57498 Closing
+[Wed May 13 03:45:36 2026] 127.0.0.1:63557 Accepted
+[Wed May 13 03:45:36 2026] 127.0.0.1:63557 [403]: POST /api/v1/auth/login
+[Wed May 13 03:45:36 2026] 127.0.0.1:63557 Closing
+[Wed May 13 03:45:40 2026] 127.0.0.1:55407 Accepted
+[Wed May 13 03:45:40 2026] 127.0.0.1:55407 [403]: POST /api/v1/auth/login
+[Wed May 13 03:45:40 2026] 127.0.0.1:55407 Closing
+[Wed May 13 03:46:27 2026] 127.0.0.1:51117 Accepted
+[Wed May 13 03:46:27 2026] 127.0.0.1:51117 [204]: OPTIONS /api/v1/auth/register
+[Wed May 13 03:46:27 2026] 127.0.0.1:51117 Closing
+[Wed May 13 03:46:27 2026] 127.0.0.1:55800 Accepted
+[Wed May 13 03:46:28 2026] 127.0.0.1:55800 [400]: POST /api/v1/auth/register
+[Wed May 13 03:46:28 2026] 127.0.0.1:55800 Closing
+[Wed May 13 03:46:30 2026] 127.0.0.1:58090 Accepted
+[Wed May 13 03:46:30 2026] 127.0.0.1:58090 [400]: POST /api/v1/auth/register
+[Wed May 13 03:46:30 2026] 127.0.0.1:58090 Closing
+[Wed May 13 03:47:04 2026] 127.0.0.1:52588 Accepted
+[Wed May 13 03:47:04 2026] 127.0.0.1:52588 [204]: OPTIONS /api/v1/auth/register
+[Wed May 13 03:47:04 2026] 127.0.0.1:52588 Closing
+[Wed May 13 03:47:04 2026] 127.0.0.1:63766 Accepted
+[Wed May 13 03:47:04 2026] 127.0.0.1:63766 [429]: POST /api/v1/auth/register
+[Wed May 13 03:47:04 2026] 127.0.0.1:63766 Closing
+[Wed May 13 03:49:12 2026] 127.0.0.1:51426 Accepted
+[Wed May 13 03:49:12 2026] 127.0.0.1:51426 [201]: POST /api/v1/auth/register
+[Wed May 13 03:49:12 2026] 127.0.0.1:51426 Closing
+[Wed May 13 03:50:04 2026] 127.0.0.1:49833 Accepted
+[Wed May 13 03:50:04 2026] 127.0.0.1:49833 [204]: OPTIONS /api/v1/auth/register
+[Wed May 13 03:50:04 2026] 127.0.0.1:49833 Closing
+[Wed May 13 03:50:04 2026] 127.0.0.1:53622 Accepted
+[Wed May 13 03:50:04 2026] 127.0.0.1:53622 [422]: POST /api/v1/auth/register
+[Wed May 13 03:50:04 2026] 127.0.0.1:53622 Closing
+[Wed May 13 03:50:23 2026] 127.0.0.1:51712 Accepted
+[Wed May 13 03:50:23 2026] 127.0.0.1:51712 [204]: OPTIONS /api/v1/auth/register
+[Wed May 13 03:50:23 2026] 127.0.0.1:51712 Closing
+[Wed May 13 03:50:23 2026] 127.0.0.1:65224 Accepted
+[Wed May 13 03:50:23 2026] 127.0.0.1:65224 [400]: POST /api/v1/auth/register
+[Wed May 13 03:50:23 2026] 127.0.0.1:65224 Closing
+[Wed May 13 03:50:31 2026] 127.0.0.1:62025 Accepted
+[Wed May 13 03:50:31 2026] 127.0.0.1:62025 [204]: OPTIONS /api/v1/auth/login
+[Wed May 13 03:50:31 2026] 127.0.0.1:62025 Closing
+[Wed May 13 03:50:31 2026] 127.0.0.1:50434 Accepted
+[Wed May 13 03:50:32 2026] 127.0.0.1:50434 [403]: POST /api/v1/auth/login
+[Wed May 13 03:50:32 2026] 127.0.0.1:50434 Closing
+[Wed May 13 03:51:54 2026] 127.0.0.1:59221 Accepted
+[Wed May 13 03:51:55 2026] 127.0.0.1:59221 [403]: POST /api/v1/auth/login
+[Wed May 13 03:51:55 2026] 127.0.0.1:59221 Closing
+[Wed May 13 03:52:55 2026] 127.0.0.1:51954 Accepted
+[Wed May 13 03:52:55 2026] 127.0.0.1:51954 [204]: OPTIONS /api/v1/auth/login
+[Wed May 13 03:52:55 2026] 127.0.0.1:51954 Closing
+[Wed May 13 03:52:55 2026] 127.0.0.1:65125 Accepted
+[Wed May 13 03:52:55 2026] 127.0.0.1:65125 [429]: POST /api/v1/auth/login
+[Wed May 13 03:52:55 2026] 127.0.0.1:65125 Closing
+[Wed May 13 03:53:58 2026] 127.0.0.1:50584 Accepted
+[Wed May 13 03:53:58 2026] 127.0.0.1:50584 [204]: OPTIONS /api/v1/auth/register
+[Wed May 13 03:53:58 2026] 127.0.0.1:50584 Closing
+[Wed May 13 03:53:58 2026] 127.0.0.1:63624 Accepted
+[Wed May 13 03:53:58 2026] 127.0.0.1:63624 [201]: POST /api/v1/auth/register
+[Wed May 13 03:53:58 2026] 127.0.0.1:63624 Closing
+[Wed May 13 03:55:33 2026] 127.0.0.1:50407 Accepted
+[Wed May 13 03:55:33 2026] 127.0.0.1:50407 [204]: OPTIONS /api/v1/auth/resend-verification
+[Wed May 13 03:55:33 2026] 127.0.0.1:50407 Closing
+[Wed May 13 03:55:33 2026] 127.0.0.1:53374 Accepted
+[Wed May 13 03:55:33 2026] 127.0.0.1:53374 [200]: POST /api/v1/auth/resend-verification
+[Wed May 13 03:55:33 2026] 127.0.0.1:53374 Closing
+[Wed May 13 03:59:55 2026] 127.0.0.1:60767 Accepted
+[Wed May 13 03:59:56 2026] 127.0.0.1:60767 [201]: POST /api/v1/auth/register
+[Wed May 13 03:59:56 2026] 127.0.0.1:60767 Closing
+[Wed May 13 08:54:38 2026] 127.0.0.1:51726 Accepted
+[Wed May 13 08:54:38 2026] 127.0.0.1:51726 [204]: OPTIONS /api/v1/auth/login
+[Wed May 13 08:54:38 2026] 127.0.0.1:51726 Closing
+[Wed May 13 08:54:38 2026] 127.0.0.1:54261 Accepted
+[Wed May 13 08:54:39 2026] 127.0.0.1:54261 [200]: POST /api/v1/auth/login
+[Wed May 13 08:54:39 2026] 127.0.0.1:54261 Closing
+[Wed May 13 08:54:39 2026] 127.0.0.1:62973 Accepted
+[Wed May 13 08:54:39 2026] 127.0.0.1:62973 [204]: OPTIONS /api/v1/admin/dashboard
+[Wed May 13 08:54:39 2026] 127.0.0.1:62973 Closing
+[Wed May 13 08:54:39 2026] 127.0.0.1:60510 Accepted
+[Wed May 13 08:54:39 2026] 127.0.0.1:60510 [200]: GET /api/v1/admin/dashboard
+[Wed May 13 08:54:39 2026] 127.0.0.1:60510 Closing
+[Wed May 13 08:54:44 2026] 127.0.0.1:64845 Accepted
+[Wed May 13 08:54:44 2026] 127.0.0.1:64845 [204]: OPTIONS /api/v1/trips?per_page=3&status=active
+[Wed May 13 08:54:44 2026] 127.0.0.1:64845 Closing
+[Wed May 13 08:54:44 2026] 127.0.0.1:64199 Accepted
+[Wed May 13 08:54:44 2026] 127.0.0.1:64199 [200]: GET /api/v1/trips?per_page=3&status=active
+[Wed May 13 08:54:44 2026] 127.0.0.1:64199 Closing
+[Wed May 13 08:55:32 2026] 127.0.0.1:51417 Accepted
+[Wed May 13 08:55:32 2026] 127.0.0.1:51417 [204]: OPTIONS /api/v1/admin/dashboard
+[Wed May 13 08:55:32 2026] 127.0.0.1:51417 Closing
+[Wed May 13 08:55:32 2026] 127.0.0.1:51948 Accepted
+[Wed May 13 08:55:32 2026] 127.0.0.1:51948 [200]: GET /api/v1/admin/dashboard
+[Wed May 13 08:55:32 2026] 127.0.0.1:51948 Closing
+[Wed May 13 08:55:49 2026] 127.0.0.1:61399 Accepted
+[Wed May 13 08:55:49 2026] 127.0.0.1:61399 [204]: OPTIONS /api/v1/admin/users?page=1&per_page=15&sort_by=created_at
+[Wed May 13 08:55:49 2026] 127.0.0.1:61399 Closing
+[Wed May 13 08:55:49 2026] 127.0.0.1:54653 Accepted
+[Wed May 13 08:55:49 2026] 127.0.0.1:54653 [200]: GET /api/v1/admin/users?page=1&per_page=15&sort_by=created_at
+[Wed May 13 08:55:49 2026] 127.0.0.1:54653 Closing
+[Wed May 13 08:56:25 2026] 127.0.0.1:60846 Accepted
+[Wed May 13 08:56:25 2026] 127.0.0.1:60846 [204]: OPTIONS /api/v1/admin/trips?search=&status=&per_page=30
+[Wed May 13 08:56:25 2026] 127.0.0.1:60846 Closing
+[Wed May 13 08:56:25 2026] 127.0.0.1:58721 Accepted
+[Wed May 13 08:56:25 2026] 127.0.0.1:58721 [200]: GET /api/v1/admin/trips?search=&status=&per_page=30
+[Wed May 13 08:56:25 2026] 127.0.0.1:58721 Closing
+[Wed May 13 08:56:47 2026] 127.0.0.1:62834 Accepted
+[Wed May 13 08:56:47 2026] 127.0.0.1:62834 [204]: OPTIONS /api/v1/admin/logs?search=&action=&per_page=40
+[Wed May 13 08:56:47 2026] 127.0.0.1:62834 Closing
+[Wed May 13 08:56:47 2026] 127.0.0.1:53434 Accepted
+[Wed May 13 08:56:47 2026] 127.0.0.1:53434 [200]: GET /api/v1/admin/logs?search=&action=&per_page=40
+[Wed May 13 08:56:47 2026] 127.0.0.1:53434 Closing
+[Wed May 13 08:57:14 2026] 127.0.0.1:55043 Accepted
+[Wed May 13 08:57:14 2026] 127.0.0.1:55043 [204]: OPTIONS /api/v1/trips?per_page=3&status=active
+[Wed May 13 08:57:14 2026] 127.0.0.1:55043 Closing
+[Wed May 13 08:57:14 2026] 127.0.0.1:60295 Accepted
+[Wed May 13 08:57:15 2026] 127.0.0.1:60295 [200]: GET /api/v1/trips?per_page=3&status=active
+[Wed May 13 08:57:15 2026] 127.0.0.1:60295 Closing
+[Wed May 13 09:13:50 2026] 127.0.0.1:62931 Accepted
+[Wed May 13 09:13:50 2026] 127.0.0.1:62931 [200]: GET /api/v1/trips?per_page=3&status=active
+[Wed May 13 09:13:50 2026] 127.0.0.1:62931 Closing
+[Wed May 13 09:15:13 2026] 127.0.0.1:50265 Accepted
+[Wed May 13 09:15:13 2026] 127.0.0.1:50265 [204]: OPTIONS /api/v1/auth/register
+[Wed May 13 09:15:13 2026] 127.0.0.1:50265 Closing
+[Wed May 13 09:15:13 2026] 127.0.0.1:55139 Accepted
+[Wed May 13 09:15:14 2026] 127.0.0.1:55139 [201]: POST /api/v1/auth/register
+[Wed May 13 09:15:14 2026] 127.0.0.1:55139 Closing
+[Wed May 13 09:16:29 2026] 127.0.0.1:58338 Accepted
+[Wed May 13 09:16:29 2026] 127.0.0.1:58338 [204]: OPTIONS /api/v1/trips?per_page=3&status=active
+[Wed May 13 09:16:29 2026] 127.0.0.1:58338 Closing
+[Wed May 13 09:16:29 2026] 127.0.0.1:61924 Accepted
+[Wed May 13 09:16:29 2026] 127.0.0.1:61924 [200]: GET /api/v1/trips?per_page=3&status=active
+[Wed May 13 09:16:29 2026] 127.0.0.1:61924 Closing
+[Wed May 13 10:14:36 2026] 127.0.0.1:52740 Accepted
+[Wed May 13 10:14:36 2026] 127.0.0.1:52740 [204]: OPTIONS /api/v1/trips?per_page=3&status=active
+[Wed May 13 10:14:36 2026] 127.0.0.1:52740 Closing
+[Wed May 13 10:14:36 2026] 127.0.0.1:63532 Accepted
+[Wed May 13 10:14:36 2026] 127.0.0.1:63532 [200]: GET /api/v1/trips?per_page=3&status=active
+[Wed May 13 10:14:36 2026] 127.0.0.1:63532 Closing
+[Wed May 13 10:24:38 2026] 127.0.0.1:64492 Accepted
+[Wed May 13 10:24:38 2026] 127.0.0.1:64492 [204]: OPTIONS /api/v1/notifications
+[Wed May 13 10:24:38 2026] 127.0.0.1:64492 Closing
+[Wed May 13 10:24:38 2026] 127.0.0.1:52597 Accepted
+[Wed May 13 10:24:39 2026] 127.0.0.1:52597 [401]: GET /api/v1/notifications
+[Wed May 13 10:24:39 2026] 127.0.0.1:52597 Closing
+[Wed May 13 10:24:39 2026] 127.0.0.1:54977 Accepted
+[Wed May 13 10:24:39 2026] 127.0.0.1:54977 [204]: OPTIONS /api/v1/auth/refresh
+[Wed May 13 10:24:39 2026] 127.0.0.1:54977 Closing
+[Wed May 13 10:24:39 2026] 127.0.0.1:51566 Accepted
+[Wed May 13 10:24:39 2026] 127.0.0.1:51566 [500]: POST /api/v1/auth/refresh
+[Wed May 13 10:24:39 2026] 127.0.0.1:51566 Closing
+[Wed May 13 10:24:44 2026] 127.0.0.1:54210 Accepted
+[Wed May 13 10:24:44 2026] 127.0.0.1:54210 [204]: OPTIONS /api/v1/auth/login
+[Wed May 13 10:24:44 2026] 127.0.0.1:54210 Closing
+[Wed May 13 10:24:44 2026] 127.0.0.1:52288 Accepted
+[Wed May 13 10:24:44 2026] 127.0.0.1:52288 [200]: POST /api/v1/auth/login
+[Wed May 13 10:24:44 2026] 127.0.0.1:52288 Closing
+[Wed May 13 10:24:44 2026] 127.0.0.1:62396 Accepted
+[Wed May 13 10:24:44 2026] 127.0.0.1:62396 [204]: OPTIONS /api/v1/admin/dashboard
+[Wed May 13 10:24:44 2026] 127.0.0.1:62396 Closing
+[Wed May 13 10:24:44 2026] 127.0.0.1:52713 Accepted
+[Wed May 13 10:24:44 2026] 127.0.0.1:52713 [200]: GET /api/v1/admin/dashboard
+[Wed May 13 10:24:44 2026] 127.0.0.1:52713 Closing
+[Wed May 13 10:24:49 2026] 127.0.0.1:57125 Accepted
+[Wed May 13 10:24:49 2026] 127.0.0.1:57125 [204]: OPTIONS /api/v1/users/fa116359-4e6f-11f1-abfc-025095172dcb
+[Wed May 13 10:24:49 2026] 127.0.0.1:57125 Closing
+[Wed May 13 10:24:49 2026] 127.0.0.1:60086 Accepted
+[Wed May 13 10:24:49 2026] 127.0.0.1:60086 [200]: GET /api/v1/users/fa116359-4e6f-11f1-abfc-025095172dcb
+[Wed May 13 10:24:49 2026] 127.0.0.1:60086 Closing
+[Wed May 13 10:24:51 2026] 127.0.0.1:51417 Accepted
+[Wed May 13 10:24:51 2026] 127.0.0.1:51417 [204]: OPTIONS /api/v1/notifications
+[Wed May 13 10:24:51 2026] 127.0.0.1:51417 Closing
+[Wed May 13 10:24:51 2026] 127.0.0.1:54644 Accepted
+[Wed May 13 10:24:51 2026] 127.0.0.1:54644 [200]: GET /api/v1/notifications
+[Wed May 13 10:24:51 2026] 127.0.0.1:54644 Closing
+[Wed May 13 10:24:52 2026] 127.0.0.1:63094 Accepted
+[Wed May 13 10:24:52 2026] 127.0.0.1:63094 [200]: GET /api/v1/users/fa116359-4e6f-11f1-abfc-025095172dcb
+[Wed May 13 10:24:52 2026] 127.0.0.1:63094 Closing
+[Wed May 13 10:25:00 2026] 127.0.0.1:58866 Accepted
+[Wed May 13 10:25:00 2026] 127.0.0.1:58866 [204]: OPTIONS /api/v1/admin/dashboard
+[Wed May 13 10:25:00 2026] 127.0.0.1:58866 Closing
+[Wed May 13 10:25:00 2026] 127.0.0.1:53761 Accepted
+[Wed May 13 10:25:00 2026] 127.0.0.1:53761 [200]: GET /api/v1/admin/dashboard
+[Wed May 13 10:25:00 2026] 127.0.0.1:53761 Closing
+[Wed May 13 10:25:39 2026] 127.0.0.1:50454 Accepted
+[Wed May 13 10:25:39 2026] 127.0.0.1:50454 [204]: OPTIONS /api/v1/admin/users?page=1&per_page=15&sort_by=created_at
+[Wed May 13 10:25:39 2026] 127.0.0.1:50454 Closing
+[Wed May 13 10:25:39 2026] 127.0.0.1:60105 Accepted
+[Wed May 13 10:25:39 2026] 127.0.0.1:60105 [200]: GET /api/v1/admin/users?page=1&per_page=15&sort_by=created_at
+[Wed May 13 10:25:39 2026] 127.0.0.1:60105 Closing
+[Wed May 13 10:25:48 2026] 127.0.0.1:61231 Accepted
+[Wed May 13 10:25:48 2026] 127.0.0.1:61231 [204]: OPTIONS /api/v1/admin/users/9e2e9e44-3450-47cd-8c43-8c237ba8c556
+[Wed May 13 10:25:48 2026] 127.0.0.1:61231 Closing
+[Wed May 13 10:25:48 2026] 127.0.0.1:64967 Accepted
+[Wed May 13 10:25:48 2026] 127.0.0.1:64967 [200]: DELETE /api/v1/admin/users/9e2e9e44-3450-47cd-8c43-8c237ba8c556
+[Wed May 13 10:25:48 2026] 127.0.0.1:64967 Closing
+[Wed May 13 10:25:54 2026] 127.0.0.1:57434 Accepted
+[Wed May 13 10:25:54 2026] 127.0.0.1:57434 [204]: OPTIONS /api/v1/admin/users/a051ef67-edd7-4880-af61-2ee1eab0ba5f
+[Wed May 13 10:25:54 2026] 127.0.0.1:57434 Closing
+[Wed May 13 10:25:54 2026] 127.0.0.1:59720 Accepted
+[Wed May 13 10:25:54 2026] 127.0.0.1:59720 [200]: DELETE /api/v1/admin/users/a051ef67-edd7-4880-af61-2ee1eab0ba5f
+[Wed May 13 10:25:54 2026] 127.0.0.1:59720 Closing
+[Wed May 13 10:25:59 2026] 127.0.0.1:60751 Accepted
+[Wed May 13 10:25:59 2026] 127.0.0.1:60751 [204]: OPTIONS /api/v1/admin/users/b503aaab-a6cf-4055-a191-fba639cd5991
+[Wed May 13 10:25:59 2026] 127.0.0.1:60751 Closing
+[Wed May 13 10:25:59 2026] 127.0.0.1:60885 Accepted
+[Wed May 13 10:25:59 2026] 127.0.0.1:60885 [200]: DELETE /api/v1/admin/users/b503aaab-a6cf-4055-a191-fba639cd5991
+[Wed May 13 10:25:59 2026] 127.0.0.1:60885 Closing
+[Wed May 13 10:26:04 2026] 127.0.0.1:51117 Accepted
+[Wed May 13 10:26:04 2026] 127.0.0.1:51117 [204]: OPTIONS /api/v1/admin/users/39739ab2-4fa0-40b6-9195-0685dc9dd96d
+[Wed May 13 10:26:04 2026] 127.0.0.1:51117 Closing
+[Wed May 13 10:26:04 2026] 127.0.0.1:49681 Accepted
+[Wed May 13 10:26:04 2026] 127.0.0.1:49681 [200]: DELETE /api/v1/admin/users/39739ab2-4fa0-40b6-9195-0685dc9dd96d
+[Wed May 13 10:26:04 2026] 127.0.0.1:49681 Closing
+[Wed May 13 10:26:07 2026] 127.0.0.1:50117 Accepted
+[Wed May 13 10:26:07 2026] 127.0.0.1:50117 [204]: OPTIONS /api/v1/users/a8849b17-3233-4634-9035-1a07e7de3f9e
+[Wed May 13 10:26:07 2026] 127.0.0.1:50117 Closing
+[Wed May 13 10:26:07 2026] 127.0.0.1:57971 Accepted
+[Wed May 13 10:26:07 2026] 127.0.0.1:57971 [200]: GET /api/v1/users/a8849b17-3233-4634-9035-1a07e7de3f9e
+[Wed May 13 10:26:07 2026] 127.0.0.1:57971 Closing
+[Wed May 13 10:26:12 2026] 127.0.0.1:52446 Accepted
+[Wed May 13 10:26:12 2026] 127.0.0.1:52446 [204]: OPTIONS /api/v1/admin/users?page=1&per_page=15&sort_by=created_at
+[Wed May 13 10:26:12 2026] 127.0.0.1:52446 Closing
+[Wed May 13 10:26:12 2026] 127.0.0.1:55920 Accepted
+[Wed May 13 10:26:12 2026] 127.0.0.1:55920 [200]: GET /api/v1/admin/users?page=1&per_page=15&sort_by=created_at
+[Wed May 13 10:26:12 2026] 127.0.0.1:55920 Closing
+[Wed May 13 10:26:15 2026] 127.0.0.1:52806 Accepted
+[Wed May 13 10:26:15 2026] 127.0.0.1:52806 [204]: OPTIONS /api/v1/users/a8849b17-3233-4634-9035-1a07e7de3f9e
+[Wed May 13 10:26:15 2026] 127.0.0.1:52806 Closing
+[Wed May 13 10:26:15 2026] 127.0.0.1:54376 Accepted
+[Wed May 13 10:26:15 2026] 127.0.0.1:54376 [200]: GET /api/v1/users/a8849b17-3233-4634-9035-1a07e7de3f9e
+[Wed May 13 10:26:15 2026] 127.0.0.1:54376 Closing
+[Wed May 13 10:26:22 2026] 127.0.0.1:63856 Accepted
+[Wed May 13 10:26:22 2026] 127.0.0.1:63856 [204]: OPTIONS /api/v1/admin/users?page=1&per_page=15&sort_by=created_at
+[Wed May 13 10:26:22 2026] 127.0.0.1:63856 Closing
+[Wed May 13 10:26:22 2026] 127.0.0.1:52297 Accepted
+[Wed May 13 10:26:22 2026] 127.0.0.1:52297 [200]: GET /api/v1/admin/users?page=1&per_page=15&sort_by=created_at
+[Wed May 13 10:26:22 2026] 127.0.0.1:52297 Closing
+[Wed May 13 10:26:36 2026] 127.0.0.1:64864 Accepted
+[Wed May 13 10:26:36 2026] 127.0.0.1:64864 [204]: OPTIONS /api/v1/admin/users/a8849b17-3233-4634-9035-1a07e7de3f9e
+[Wed May 13 10:26:36 2026] 127.0.0.1:64864 Closing
+[Wed May 13 10:26:36 2026] 127.0.0.1:52411 Accepted
+[Wed May 13 10:26:36 2026] 127.0.0.1:52411 [200]: DELETE /api/v1/admin/users/a8849b17-3233-4634-9035-1a07e7de3f9e
+[Wed May 13 10:26:36 2026] 127.0.0.1:52411 Closing
+[Wed May 13 10:48:20 2026] 127.0.0.1:61043 Accepted
+[Wed May 13 10:48:20 2026] 127.0.0.1:61043 [204]: OPTIONS /api/v1/admin/trips?search=&status=&per_page=30
+[Wed May 13 10:48:20 2026] 127.0.0.1:61043 Closing
+[Wed May 13 10:48:20 2026] 127.0.0.1:62996 Accepted
+[Wed May 13 10:48:20 2026] 127.0.0.1:62996 [200]: GET /api/v1/admin/trips?search=&status=&per_page=30
+[Wed May 13 10:48:20 2026] 127.0.0.1:62996 Closing
+[Wed May 13 10:48:22 2026] 127.0.0.1:49399 Accepted
+[Wed May 13 10:48:22 2026] 127.0.0.1:49399 [204]: OPTIONS /api/v1/admin/dashboard
+[Wed May 13 10:48:22 2026] 127.0.0.1:49399 Closing
+[Wed May 13 10:48:22 2026] 127.0.0.1:61897 Accepted
+[Wed May 13 10:48:22 2026] 127.0.0.1:61897 [200]: GET /api/v1/admin/dashboard
+[Wed May 13 10:48:22 2026] 127.0.0.1:61897 Closing
+[Wed May 13 10:48:27 2026] 127.0.0.1:53072 Accepted
+[Wed May 13 10:48:27 2026] 127.0.0.1:53072 [204]: OPTIONS /api/v1/admin/users?page=1&per_page=15&sort_by=created_at
+[Wed May 13 10:48:27 2026] 127.0.0.1:53072 Closing
+[Wed May 13 10:48:27 2026] 127.0.0.1:64335 Accepted
+[Wed May 13 10:48:27 2026] 127.0.0.1:64335 [200]: GET /api/v1/admin/users?page=1&per_page=15&sort_by=created_at
+[Wed May 13 10:48:27 2026] 127.0.0.1:64335 Closing
+[Wed May 13 10:48:29 2026] 127.0.0.1:65449 Accepted
+[Wed May 13 10:48:29 2026] 127.0.0.1:65449 [204]: OPTIONS /api/v1/admin/dashboard
+[Wed May 13 10:48:29 2026] 127.0.0.1:65449 Closing
+[Wed May 13 10:48:29 2026] 127.0.0.1:55560 Accepted
+[Wed May 13 10:48:29 2026] 127.0.0.1:55560 [200]: GET /api/v1/admin/dashboard
+[Wed May 13 10:48:29 2026] 127.0.0.1:55560 Closing
+[Wed May 13 10:48:32 2026] 127.0.0.1:56136 Accepted
+[Wed May 13 10:48:32 2026] 127.0.0.1:56136 [204]: OPTIONS /api/v1/trips?per_page=3&status=active
+[Wed May 13 10:48:32 2026] 127.0.0.1:56136 Closing
+[Wed May 13 10:48:32 2026] 127.0.0.1:49677 Accepted
+[Wed May 13 10:48:32 2026] 127.0.0.1:49677 [200]: GET /api/v1/trips?per_page=3&status=active
+[Wed May 13 10:48:32 2026] 127.0.0.1:49677 Closing
+[Wed May 13 10:52:46 2026] 127.0.0.1:64435 Accepted
+[Wed May 13 10:52:46 2026] 127.0.0.1:64435 [204]: OPTIONS /api/v1/users/fa116359-4e6f-11f1-abfc-025095172dcb
+[Wed May 13 10:52:46 2026] 127.0.0.1:64435 Closing
+[Wed May 13 10:52:46 2026] 127.0.0.1:52144 Accepted
+[Wed May 13 10:52:46 2026] 127.0.0.1:52144 [200]: GET /api/v1/users/fa116359-4e6f-11f1-abfc-025095172dcb
+[Wed May 13 10:52:46 2026] 127.0.0.1:52144 Closing
+[Wed May 13 10:52:49 2026] 127.0.0.1:52832 Accepted
+[Wed May 13 10:52:49 2026] 127.0.0.1:52832 [204]: OPTIONS /api/v1/auth/logout
+[Wed May 13 10:52:49 2026] 127.0.0.1:52832 Closing
+[Wed May 13 10:52:49 2026] 127.0.0.1:50334 Accepted
+[Wed May 13 10:52:50 2026] 127.0.0.1:50334 [200]: POST /api/v1/auth/logout
+[Wed May 13 10:52:50 2026] 127.0.0.1:50334 Closing
+[Wed May 13 10:53:56 2026] 127.0.0.1:52177 Accepted
+[Wed May 13 10:53:56 2026] 127.0.0.1:52177 [204]: OPTIONS /api/v1/auth/register
+[Wed May 13 10:53:56 2026] 127.0.0.1:52177 Closing
+[Wed May 13 10:53:56 2026] 127.0.0.1:57268 Accepted
+[Wed May 13 10:53:57 2026] 127.0.0.1:57268 [201]: POST /api/v1/auth/register
+[Wed May 13 10:53:57 2026] 127.0.0.1:57268 Closing
+[Wed May 13 10:54:42 2026] 127.0.0.1:53083 Accepted
+[Wed May 13 10:54:42 2026] 127.0.0.1:53083 [204]: OPTIONS /api/v1/auth/login
+[Wed May 13 10:54:42 2026] 127.0.0.1:53083 Closing
+[Wed May 13 10:54:42 2026] 127.0.0.1:52396 Accepted
+[Wed May 13 10:54:43 2026] 127.0.0.1:52396 [200]: POST /api/v1/auth/login
+[Wed May 13 10:54:43 2026] 127.0.0.1:52396 Closing
+[Wed May 13 10:54:43 2026] 127.0.0.1:52576 Accepted
+[Wed May 13 10:54:43 2026] 127.0.0.1:52576 [204]: OPTIONS /api/v1/admin/dashboard
+[Wed May 13 10:54:43 2026] 127.0.0.1:52576 Closing
+[Wed May 13 10:54:43 2026] 127.0.0.1:59654 Accepted
+[Wed May 13 10:54:43 2026] 127.0.0.1:59654 [200]: GET /api/v1/admin/dashboard
+[Wed May 13 10:54:43 2026] 127.0.0.1:59654 Closing
+[Wed May 13 10:54:45 2026] 127.0.0.1:53884 Accepted
+[Wed May 13 10:54:45 2026] 127.0.0.1:53884 [204]: OPTIONS /api/v1/admin/users?page=1&per_page=15&sort_by=created_at
+[Wed May 13 10:54:45 2026] 127.0.0.1:53884 Closing
+[Wed May 13 10:54:45 2026] 127.0.0.1:51417 Accepted
+[Wed May 13 10:54:46 2026] 127.0.0.1:51417 [200]: GET /api/v1/admin/users?page=1&per_page=15&sort_by=created_at
+[Wed May 13 10:54:46 2026] 127.0.0.1:51417 Closing
+[Wed May 13 10:55:44 2026] 127.0.0.1:64728 Accepted
+[Wed May 13 10:55:44 2026] 127.0.0.1:64728 [204]: OPTIONS /api/v1/trips?per_page=3&status=active
+[Wed May 13 10:55:44 2026] 127.0.0.1:64728 Closing
+[Wed May 13 10:55:44 2026] 127.0.0.1:57280 Accepted
+[Wed May 13 10:55:44 2026] 127.0.0.1:57280 [200]: GET /api/v1/trips?per_page=3&status=active
+[Wed May 13 10:55:44 2026] 127.0.0.1:57280 Closing
+[Wed May 13 10:59:18 2026] 127.0.0.1:64917 Accepted
+[Wed May 13 10:59:18 2026] 127.0.0.1:64917 [204]: OPTIONS /api/v1/trips?per_page=3&status=active
+[Wed May 13 10:59:18 2026] 127.0.0.1:64917 Closing
+[Wed May 13 10:59:18 2026] 127.0.0.1:56861 Accepted
+[Wed May 13 10:59:18 2026] 127.0.0.1:56861 [200]: GET /api/v1/trips?per_page=3&status=active
+[Wed May 13 10:59:18 2026] 127.0.0.1:56861 Closing
+[Wed May 13 10:59:21 2026] 127.0.0.1:65235 Accepted
+[Wed May 13 10:59:21 2026] 127.0.0.1:65235 [204]: OPTIONS /api/v1/users/fa116359-4e6f-11f1-abfc-025095172dcb
+[Wed May 13 10:59:21 2026] 127.0.0.1:65235 Closing
+[Wed May 13 10:59:21 2026] 127.0.0.1:63267 Accepted
+[Wed May 13 10:59:21 2026] 127.0.0.1:63267 [200]: GET /api/v1/users/fa116359-4e6f-11f1-abfc-025095172dcb
+[Wed May 13 10:59:21 2026] 127.0.0.1:63267 Closing
+[Wed May 13 10:59:23 2026] 127.0.0.1:52637 Accepted
+[Wed May 13 10:59:23 2026] 127.0.0.1:52637 [204]: OPTIONS /api/v1/auth/logout
+[Wed May 13 10:59:23 2026] 127.0.0.1:52637 Closing
+[Wed May 13 10:59:23 2026] 127.0.0.1:57902 Accepted
+[Wed May 13 10:59:23 2026] 127.0.0.1:57902 [200]: POST /api/v1/auth/logout
+[Wed May 13 10:59:23 2026] 127.0.0.1:57902 Closing
+[Wed May 13 10:59:29 2026] 127.0.0.1:50093 Accepted
+[Wed May 13 10:59:29 2026] 127.0.0.1:50093 [204]: OPTIONS /api/v1/auth/login
+[Wed May 13 10:59:29 2026] 127.0.0.1:50093 Closing
+[Wed May 13 10:59:29 2026] 127.0.0.1:63992 Accepted
+[Wed May 13 10:59:30 2026] 127.0.0.1:63992 [200]: POST /api/v1/auth/login
+[Wed May 13 10:59:30 2026] 127.0.0.1:63992 Closing
+[Wed May 13 10:59:30 2026] 127.0.0.1:62838 Accepted
+[Wed May 13 10:59:30 2026] 127.0.0.1:62838 [204]: OPTIONS /api/v1/trips?seats=1&sort_by=departure_time&per_page=20
+[Wed May 13 10:59:30 2026] 127.0.0.1:62838 Closing
+[Wed May 13 10:59:30 2026] 127.0.0.1:65265 Accepted
+[Wed May 13 10:59:30 2026] 127.0.0.1:65265 [200]: GET /api/v1/trips?seats=1&sort_by=departure_time&per_page=20
+[Wed May 13 10:59:30 2026] 127.0.0.1:65265 Closing
+[Wed May 13 11:00:16 2026] 127.0.0.1:59972 Accepted
+[Wed May 13 11:00:16 2026] 127.0.0.1:59972 [204]: OPTIONS /api/v1/trips?origin=Luanda&destination=Viana&date=2026-05-20&seats=1&sort_by=departure_time&per_page=20
+[Wed May 13 11:00:16 2026] 127.0.0.1:59972 Closing
+[Wed May 13 11:00:16 2026] 127.0.0.1:54191 Accepted
+[Wed May 13 11:00:16 2026] 127.0.0.1:54191 [200]: GET /api/v1/trips?origin=Luanda&destination=Viana&date=2026-05-20&seats=1&sort_by=departure_time&per_page=20
+[Wed May 13 11:00:16 2026] 127.0.0.1:54191 Closing
+[Wed May 13 11:00:22 2026] 127.0.0.1:55626 Accepted
+[Wed May 13 11:00:22 2026] 127.0.0.1:55626 [204]: OPTIONS /api/v1/trips?origin=Luanda&destination=Viana&date=2026-05-20&max_price=2000&seats=1&sort_by=departure_time&per_page=20
+[Wed May 13 11:00:22 2026] 127.0.0.1:55626 Closing
+[Wed May 13 11:00:22 2026] 127.0.0.1:56362 Accepted
+[Wed May 13 11:00:22 2026] 127.0.0.1:56362 [200]: GET /api/v1/trips?origin=Luanda&destination=Viana&date=2026-05-20&max_price=2000&seats=1&sort_by=departure_time&per_page=20
+[Wed May 13 11:00:22 2026] 127.0.0.1:56362 Closing
+[Wed May 13 11:00:24 2026] 127.0.0.1:63148 Accepted
+[Wed May 13 11:00:24 2026] 127.0.0.1:63148 [200]: GET /api/v1/trips?origin=Luanda&destination=Viana&date=2026-05-20&max_price=2000&seats=1&sort_by=departure_time&per_page=20
+[Wed May 13 11:00:24 2026] 127.0.0.1:63148 Closing
+[Wed May 13 11:00:39 2026] 127.0.0.1:65139 Accepted
+[Wed May 13 11:00:39 2026] 127.0.0.1:65139 [204]: OPTIONS /api/v1/users/050f2797-cbb3-4479-81e8-1616d9b9a5e3
+[Wed May 13 11:00:39 2026] 127.0.0.1:65139 Closing
+[Wed May 13 11:00:39 2026] 127.0.0.1:62591 Accepted
+[Wed May 13 11:00:39 2026] 127.0.0.1:62591 [200]: GET /api/v1/users/050f2797-cbb3-4479-81e8-1616d9b9a5e3
+[Wed May 13 11:00:39 2026] 127.0.0.1:62591 Closing
+[Wed May 13 11:00:46 2026] 127.0.0.1:58178 Accepted
+[Wed May 13 11:00:46 2026] 127.0.0.1:58178 [204]: OPTIONS /api/v1/auth/logout
+[Wed May 13 11:00:46 2026] 127.0.0.1:58178 Closing
+[Wed May 13 11:00:46 2026] 127.0.0.1:50857 Accepted
+[Wed May 13 11:00:46 2026] 127.0.0.1:50857 [200]: POST /api/v1/auth/logout
+[Wed May 13 11:00:46 2026] 127.0.0.1:50857 Closing
+[Wed May 13 11:01:41 2026] 127.0.0.1:55728 Accepted
+[Wed May 13 11:01:41 2026] 127.0.0.1:55728 [204]: OPTIONS /api/v1/auth/register
+[Wed May 13 11:01:41 2026] 127.0.0.1:55728 Closing
+[Wed May 13 11:01:41 2026] 127.0.0.1:59412 Accepted
+[Wed May 13 11:01:42 2026] 127.0.0.1:59412 [201]: POST /api/v1/auth/register
+[Wed May 13 11:01:42 2026] 127.0.0.1:59412 Closing
+[Wed May 13 11:01:57 2026] 127.0.0.1:50324 Accepted
+[Wed May 13 11:01:57 2026] 127.0.0.1:50324 [204]: OPTIONS /api/v1/auth/resend-verification
+[Wed May 13 11:01:57 2026] 127.0.0.1:50324 Closing
+[Wed May 13 11:01:57 2026] 127.0.0.1:59736 Accepted
+[Wed May 13 11:01:57 2026] 127.0.0.1:59736 [404]: POST /api/v1/auth/resend-verification
+[Wed May 13 11:01:57 2026] 127.0.0.1:59736 Closing
+[Wed May 13 11:02:02 2026] 127.0.0.1:49579 Accepted
+[Wed May 13 11:02:02 2026] 127.0.0.1:49579 [204]: OPTIONS /api/v1/auth/login
+[Wed May 13 11:02:02 2026] 127.0.0.1:49579 Closing
+[Wed May 13 11:02:02 2026] 127.0.0.1:65401 Accepted
+[Wed May 13 11:02:03 2026] 127.0.0.1:65401 [200]: POST /api/v1/auth/login
+[Wed May 13 11:02:03 2026] 127.0.0.1:65401 Closing
+[Wed May 13 11:02:03 2026] 127.0.0.1:51417 Accepted
+[Wed May 13 11:02:03 2026] 127.0.0.1:51636 Accepted
+[Wed May 13 11:02:03 2026] 127.0.0.1:51417 [204]: OPTIONS /api/v1/trips/my?per_page=10
+[Wed May 13 11:02:03 2026] 127.0.0.1:51417 Closing
+[Wed May 13 11:02:03 2026] 127.0.0.1:51636 [204]: OPTIONS /api/v1/driver/earnings
+[Wed May 13 11:02:03 2026] 127.0.0.1:51636 Closing
+[Wed May 13 11:02:03 2026] 127.0.0.1:61539 Accepted
+[Wed May 13 11:02:03 2026] 127.0.0.1:61539 [404]: GET /api/v1/trips/my?per_page=10
+[Wed May 13 11:02:03 2026] 127.0.0.1:61539 Closing
+[Wed May 13 11:02:03 2026] 127.0.0.1:54975 Accepted
+[Wed May 13 11:02:03 2026] 127.0.0.1:54975 [404]: GET /api/v1/driver/earnings
+[Wed May 13 11:02:03 2026] 127.0.0.1:54975 Closing
+[Wed May 13 11:05:09 2026] 127.0.0.1:59214 Accepted
+[Wed May 13 11:05:09 2026] 127.0.0.1:59214 [204]: OPTIONS /api/v1/trips
+[Wed May 13 11:05:09 2026] 127.0.0.1:59214 Closing
+[Wed May 13 11:05:09 2026] 127.0.0.1:58182 Accepted
+[Wed May 13 11:05:09 2026] 127.0.0.1:58182 [422]: POST /api/v1/trips
+[Wed May 13 11:05:09 2026] 127.0.0.1:58182 Closing
+[Wed May 13 11:05:18 2026] 127.0.0.1:65389 Accepted
+[Wed May 13 11:05:18 2026] 127.0.0.1:65389 [204]: OPTIONS /api/v1/trips
+[Wed May 13 11:05:18 2026] 127.0.0.1:65389 Closing
+[Wed May 13 11:05:18 2026] 127.0.0.1:51533 Accepted
+[Wed May 13 11:05:19 2026] 127.0.0.1:51533 [422]: POST /api/v1/trips
+[Wed May 13 11:05:19 2026] 127.0.0.1:51533 Closing
+[Wed May 13 11:05:30 2026] 127.0.0.1:64485 Accepted
+[Wed May 13 11:05:30 2026] 127.0.0.1:64485 [204]: OPTIONS /api/v1/trips/my?per_page=30
+[Wed May 13 11:05:30 2026] 127.0.0.1:64485 Closing
+[Wed May 13 11:05:30 2026] 127.0.0.1:56409 Accepted
+[Wed May 13 11:05:30 2026] 127.0.0.1:56409 [404]: GET /api/v1/trips/my?per_page=30
+[Wed May 13 11:05:30 2026] 127.0.0.1:56409 Closing
+[Wed May 13 11:05:39 2026] 127.0.0.1:64709 Accepted
+[Wed May 13 11:05:39 2026] 127.0.0.1:63928 Accepted
+[Wed May 13 11:05:39 2026] 127.0.0.1:64709 [204]: OPTIONS /api/v1/trips/my?per_page=10
+[Wed May 13 11:05:39 2026] 127.0.0.1:64709 Closing
+[Wed May 13 11:05:39 2026] 127.0.0.1:63928 [204]: OPTIONS /api/v1/driver/earnings
+[Wed May 13 11:05:39 2026] 127.0.0.1:63928 Closing
+[Wed May 13 11:05:39 2026] 127.0.0.1:54406 Accepted
+[Wed May 13 11:05:39 2026] 127.0.0.1:54406 [404]: GET /api/v1/trips/my?per_page=10
+[Wed May 13 11:05:39 2026] 127.0.0.1:54406 Closing
+[Wed May 13 11:05:39 2026] 127.0.0.1:52602 Accepted
+[Wed May 13 11:05:39 2026] 127.0.0.1:52602 [404]: GET /api/v1/driver/earnings
+[Wed May 13 11:05:39 2026] 127.0.0.1:52602 Closing
+[Wed May 13 11:05:47 2026] 127.0.0.1:53071 Accepted
+[Wed May 13 11:05:47 2026] 127.0.0.1:53071 [204]: OPTIONS /api/v1/trips?per_page=3&status=active
+[Wed May 13 11:05:47 2026] 127.0.0.1:53071 Closing
+[Wed May 13 11:05:47 2026] 127.0.0.1:49582 Accepted
+[Wed May 13 11:05:47 2026] 127.0.0.1:49582 [200]: GET /api/v1/trips?per_page=3&status=active
+[Wed May 13 11:05:47 2026] 127.0.0.1:49582 Closing
+[Wed May 13 11:06:00 2026] 127.0.0.1:55086 Accepted
+[Wed May 13 11:06:00 2026] 127.0.0.1:55086 [204]: OPTIONS /api/v1/users/3fc4cacb-fd9d-4351-99ff-af425bf5d0df
+[Wed May 13 11:06:00 2026] 127.0.0.1:55086 Closing
+[Wed May 13 11:06:00 2026] 127.0.0.1:64581 Accepted
+[Wed May 13 11:06:00 2026] 127.0.0.1:64581 [200]: GET /api/v1/users/3fc4cacb-fd9d-4351-99ff-af425bf5d0df
+[Wed May 13 11:06:00 2026] 127.0.0.1:64581 Closing
+[Wed May 13 11:06:02 2026] 127.0.0.1:63522 Accepted
+[Wed May 13 11:06:02 2026] 127.0.0.1:63522 [204]: OPTIONS /api/v1/auth/logout
+[Wed May 13 11:06:02 2026] 127.0.0.1:63522 Closing
+[Wed May 13 11:06:02 2026] 127.0.0.1:64943 Accepted
+[Wed May 13 11:06:02 2026] 127.0.0.1:64943 [200]: POST /api/v1/auth/logout
+[Wed May 13 11:06:02 2026] 127.0.0.1:64943 Closing
+[Wed May 13 11:06:09 2026] 127.0.0.1:62349 Accepted
+[Wed May 13 11:06:09 2026] 127.0.0.1:62349 [204]: OPTIONS /api/v1/auth/login
+[Wed May 13 11:06:09 2026] 127.0.0.1:62349 Closing
+[Wed May 13 11:06:09 2026] 127.0.0.1:62987 Accepted
+[Wed May 13 11:06:10 2026] 127.0.0.1:62987 [200]: POST /api/v1/auth/login
+[Wed May 13 11:06:10 2026] 127.0.0.1:62987 Closing
+[Wed May 13 11:06:10 2026] 127.0.0.1:58079 Accepted
+[Wed May 13 11:06:10 2026] 127.0.0.1:58079 [204]: OPTIONS /api/v1/trips?seats=1&sort_by=departure_time&per_page=20
+[Wed May 13 11:06:10 2026] 127.0.0.1:58079 Closing
+[Wed May 13 11:06:10 2026] 127.0.0.1:55923 Accepted
+[Wed May 13 11:06:10 2026] 127.0.0.1:55923 [200]: GET /api/v1/trips?seats=1&sort_by=departure_time&per_page=20
+[Wed May 13 11:06:10 2026] 127.0.0.1:55923 Closing
+[Wed May 13 11:06:15 2026] 127.0.0.1:57191 Accepted
+[Wed May 13 11:06:15 2026] 127.0.0.1:57191 [204]: OPTIONS /api/v1/bookings
+[Wed May 13 11:06:15 2026] 127.0.0.1:57191 Closing
+[Wed May 13 11:06:15 2026] 127.0.0.1:50544 Accepted
+[Wed May 13 11:06:15 2026] 127.0.0.1:50544 [200]: GET /api/v1/bookings
+[Wed May 13 11:06:15 2026] 127.0.0.1:50544 Closing
+[Wed May 13 11:06:42 2026] 127.0.0.1:49410 Accepted
+[Wed May 13 11:06:42 2026] 127.0.0.1:49410 [204]: OPTIONS /api/v1/trips?seats=1&sort_by=departure_time&per_page=20
+[Wed May 13 11:06:42 2026] 127.0.0.1:49410 Closing
+[Wed May 13 11:06:42 2026] 127.0.0.1:56235 Accepted
+[Wed May 13 11:06:42 2026] 127.0.0.1:56235 [200]: GET /api/v1/trips?seats=1&sort_by=departure_time&per_page=20
+[Wed May 13 11:06:42 2026] 127.0.0.1:56235 Closing
+[Wed May 13 11:11:54 2026] 127.0.0.1:53530 Accepted
+[Wed May 13 11:11:54 2026] 127.0.0.1:53530 [204]: OPTIONS /api/v1/users/050f2797-cbb3-4479-81e8-1616d9b9a5e3
+[Wed May 13 11:11:54 2026] 127.0.0.1:53530 Closing
+[Wed May 13 11:11:54 2026] 127.0.0.1:54278 Accepted
+[Wed May 13 11:11:54 2026] 127.0.0.1:54278 [200]: GET /api/v1/users/050f2797-cbb3-4479-81e8-1616d9b9a5e3
+[Wed May 13 11:11:54 2026] 127.0.0.1:54278 Closing
+[Wed May 13 11:15:41 2026] 127.0.0.1:63465 Accepted
+[Wed May 13 11:15:41 2026] 127.0.0.1:63465 [204]: OPTIONS /api/v1/users/050f2797-cbb3-4479-81e8-1616d9b9a5e3
+[Wed May 13 11:15:41 2026] 127.0.0.1:63465 Closing
+[Wed May 13 11:15:41 2026] 127.0.0.1:52108 Accepted
+[Wed May 13 11:15:42 2026] 127.0.0.1:52108 [200]: GET /api/v1/users/050f2797-cbb3-4479-81e8-1616d9b9a5e3
+[Wed May 13 11:15:42 2026] 127.0.0.1:52108 Closing
+[Wed May 13 11:20:25 2026] 127.0.0.1:51533 Accepted
+[Wed May 13 11:20:25 2026] 127.0.0.1:51533 [204]: OPTIONS /api/v1/trips?per_page=3&status=active
+[Wed May 13 11:20:25 2026] 127.0.0.1:51533 Closing
+[Wed May 13 11:20:25 2026] 127.0.0.1:50498 Accepted
+[Wed May 13 11:20:25 2026] 127.0.0.1:50498 [200]: GET /api/v1/trips?per_page=3&status=active
+[Wed May 13 11:20:25 2026] 127.0.0.1:50498 Closing
+[Wed May 13 11:50:07 2026] 127.0.0.1:51117 Accepted
+[Wed May 13 11:50:07 2026] 127.0.0.1:51117 [204]: OPTIONS /api/v1/trips?per_page=3&status=active
+[Wed May 13 11:50:07 2026] 127.0.0.1:51117 Closing
+[Wed May 13 11:50:07 2026] 127.0.0.1:56504 Accepted
+[Wed May 13 11:50:07 2026] 127.0.0.1:56504 [200]: GET /api/v1/trips?per_page=3&status=active
+[Wed May 13 11:50:07 2026] 127.0.0.1:56504 Closing
+[Wed May 13 11:52:11 2026] 127.0.0.1:56670 Accepted
+[Wed May 13 11:52:11 2026] 127.0.0.1:56670 [204]: OPTIONS /api/v1/trips?per_page=3&status=active
+[Wed May 13 11:52:11 2026] 127.0.0.1:56670 Closing
+[Wed May 13 11:52:11 2026] 127.0.0.1:49968 Accepted
+[Wed May 13 11:52:11 2026] 127.0.0.1:49968 [200]: GET /api/v1/trips?per_page=3&status=active
+[Wed May 13 11:52:11 2026] 127.0.0.1:49968 Closing
+[Wed May 13 11:52:27 2026] 127.0.0.1:52601 Accepted
+[Wed May 13 11:52:27 2026] 127.0.0.1:52601 [204]: OPTIONS /api/v1/trips?per_page=3&status=active
+[Wed May 13 11:52:27 2026] 127.0.0.1:52601 Closing
+[Wed May 13 11:52:27 2026] 127.0.0.1:59896 Accepted
+[Wed May 13 11:52:27 2026] 127.0.0.1:59896 [200]: GET /api/v1/trips?per_page=3&status=active
+[Wed May 13 11:52:27 2026] 127.0.0.1:59896 Closing
+[Wed May 13 11:56:13 2026] 127.0.0.1:55205 Accepted
+[Wed May 13 11:56:13 2026] 127.0.0.1:55205 [204]: OPTIONS /api/v1/users/050f2797-cbb3-4479-81e8-1616d9b9a5e3
+[Wed May 13 11:56:13 2026] 127.0.0.1:55205 Closing
+[Wed May 13 11:56:13 2026] 127.0.0.1:56620 Accepted
+[Wed May 13 11:56:13 2026] 127.0.0.1:56620 [200]: GET /api/v1/users/050f2797-cbb3-4479-81e8-1616d9b9a5e3
+[Wed May 13 11:56:13 2026] 127.0.0.1:56620 Closing
+[Wed May 13 11:56:31 2026] 127.0.0.1:64180 Accepted
+[Wed May 13 11:56:31 2026] 127.0.0.1:64180 [204]: OPTIONS /api/v1/trips?seats=1&sort_by=departure_time&per_page=20
+[Wed May 13 11:56:31 2026] 127.0.0.1:64180 Closing
+[Wed May 13 11:56:31 2026] 127.0.0.1:60553 Accepted
+[Wed May 13 11:56:31 2026] 127.0.0.1:60553 [200]: GET /api/v1/trips?seats=1&sort_by=departure_time&per_page=20
+[Wed May 13 11:56:31 2026] 127.0.0.1:60553 Closing
+[Wed May 13 11:57:03 2026] 127.0.0.1:53500 Accepted
+[Wed May 13 11:57:03 2026] 127.0.0.1:53500 [204]: OPTIONS /api/v1/bookings
+[Wed May 13 11:57:03 2026] 127.0.0.1:53500 Closing
+[Wed May 13 11:57:03 2026] 127.0.0.1:56102 Accepted
+[Wed May 13 11:57:03 2026] 127.0.0.1:56102 [200]: GET /api/v1/bookings
+[Wed May 13 11:57:03 2026] 127.0.0.1:56102 Closing
+[Wed May 13 12:01:40 2026] 127.0.0.1:51117 Accepted
+[Wed May 13 12:01:40 2026] 127.0.0.1:51117 [204]: OPTIONS /api/v1/trips?per_page=3&status=active
+[Wed May 13 12:01:40 2026] 127.0.0.1:51117 Closing
+[Wed May 13 12:01:40 2026] 127.0.0.1:54951 Accepted
+[Wed May 13 12:01:41 2026] 127.0.0.1:54951 [200]: GET /api/v1/trips?per_page=3&status=active
+[Wed May 13 12:01:41 2026] 127.0.0.1:54951 Closing
+[Wed May 13 12:17:27 2026] 127.0.0.1:53184 Accepted
+[Wed May 13 12:17:27 2026] 127.0.0.1:53184 [204]: OPTIONS /api/v1/trips?per_page=3&status=active
+[Wed May 13 12:17:27 2026] 127.0.0.1:53184 Closing
+[Wed May 13 12:17:27 2026] 127.0.0.1:62385 Accepted
+[Wed May 13 12:17:27 2026] 127.0.0.1:62385 [200]: GET /api/v1/trips?per_page=3&status=active
+[Wed May 13 12:17:27 2026] 127.0.0.1:62385 Closing
+[Wed May 13 12:17:40 2026] 127.0.0.1:63184 Accepted
+[Wed May 13 12:17:40 2026] 127.0.0.1:63184 [204]: OPTIONS /api/v1/users/050f2797-cbb3-4479-81e8-1616d9b9a5e3
+[Wed May 13 12:17:40 2026] 127.0.0.1:63184 Closing
+[Wed May 13 12:17:40 2026] 127.0.0.1:65517 Accepted
+[Wed May 13 12:17:40 2026] 127.0.0.1:65517 [401]: GET /api/v1/users/050f2797-cbb3-4479-81e8-1616d9b9a5e3
+[Wed May 13 12:17:40 2026] 127.0.0.1:65517 Closing
+[Wed May 13 12:17:40 2026] 127.0.0.1:50129 Accepted
+[Wed May 13 12:17:40 2026] 127.0.0.1:50129 [204]: OPTIONS /api/v1/auth/refresh
+[Wed May 13 12:17:40 2026] 127.0.0.1:50129 Closing
+[Wed May 13 12:17:40 2026] 127.0.0.1:59950 Accepted
+[Wed May 13 12:17:41 2026] 127.0.0.1:59950 [500]: POST /api/v1/auth/refresh
+[Wed May 13 12:17:41 2026] 127.0.0.1:59950 Closing
+[Wed May 13 12:29:07 2026] 127.0.0.1:55139 Accepted
+[Wed May 13 12:29:07 2026] 127.0.0.1:55139 [204]: OPTIONS /api/v1/auth/login
+[Wed May 13 12:29:07 2026] 127.0.0.1:55139 Closing
+[Wed May 13 12:29:07 2026] 127.0.0.1:59617 Accepted
+[Wed May 13 12:29:07 2026] 127.0.0.1:59617 [200]: POST /api/v1/auth/login
+[Wed May 13 12:29:07 2026] 127.0.0.1:59617 Closing
+[Wed May 13 12:29:07 2026] 127.0.0.1:64991 Accepted
+[Wed May 13 12:29:07 2026] 127.0.0.1:64991 [204]: OPTIONS /api/v1/trips?seats=1&sort_by=departure_time&per_page=20
+[Wed May 13 12:29:07 2026] 127.0.0.1:64991 Closing
+[Wed May 13 12:29:07 2026] 127.0.0.1:60518 Accepted
+[Wed May 13 12:29:07 2026] 127.0.0.1:60518 [200]: GET /api/v1/trips?seats=1&sort_by=departure_time&per_page=20
+[Wed May 13 12:29:07 2026] 127.0.0.1:60518 Closing
+[Wed May 13 12:29:17 2026] 127.0.0.1:61599 Accepted
+[Wed May 13 12:29:17 2026] 127.0.0.1:61599 [204]: OPTIONS /api/v1/trips?per_page=3&status=active
+[Wed May 13 12:29:17 2026] 127.0.0.1:61599 Closing
+[Wed May 13 12:29:17 2026] 127.0.0.1:50623 Accepted
+[Wed May 13 12:29:17 2026] 127.0.0.1:50623 [200]: GET /api/v1/trips?per_page=3&status=active
+[Wed May 13 12:29:17 2026] 127.0.0.1:50623 Closing
+[Wed May 13 12:29:32 2026] 127.0.0.1:53071 Accepted
+[Wed May 13 12:29:32 2026] 127.0.0.1:53071 [204]: OPTIONS /api/v1/users/me
+[Wed May 13 12:29:32 2026] 127.0.0.1:53071 Closing
+[Wed May 13 12:29:32 2026] 127.0.0.1:59849 Accepted
+[Wed May 13 12:29:32 2026] 127.0.0.1:59849 [200]: GET /api/v1/users/me
+[Wed May 13 12:29:32 2026] 127.0.0.1:59849 Closing
+[Wed May 13 12:29:56 2026] 127.0.0.1:64796 Accepted
+[Wed May 13 12:29:56 2026] 127.0.0.1:64796 [204]: OPTIONS /api/v1/trips?seats=1&sort_by=departure_time&per_page=20
+[Wed May 13 12:29:56 2026] 127.0.0.1:64796 Closing
+[Wed May 13 12:29:56 2026] 127.0.0.1:55787 Accepted
+[Wed May 13 12:29:56 2026] 127.0.0.1:55787 [200]: GET /api/v1/trips?seats=1&sort_by=departure_time&per_page=20
+[Wed May 13 12:29:56 2026] 127.0.0.1:55787 Closing
+[Wed May 13 12:30:10 2026] 127.0.0.1:55871 Accepted
+[Wed May 13 12:30:10 2026] 127.0.0.1:55871 [204]: OPTIONS /api/v1/geo/reverse?lat=-8.92412841257009&lng=13.184162023471119
+[Wed May 13 12:30:10 2026] 127.0.0.1:55871 Closing
+[Wed May 13 12:30:10 2026] 127.0.0.1:51117 Accepted
+[Wed May 13 12:30:11 2026] 127.0.0.1:51117 [200]: GET /api/v1/geo/reverse?lat=-8.92412841257009&lng=13.184162023471119
+[Wed May 13 12:30:11 2026] 127.0.0.1:51117 Closing
+[Wed May 13 12:30:26 2026] 127.0.0.1:52204 Accepted
+[Wed May 13 12:30:26 2026] 127.0.0.1:52204 [204]: OPTIONS /api/v1/geo/search?q=Ja&limit=6
+[Wed May 13 12:30:26 2026] 127.0.0.1:52204 Closing
+[Wed May 13 12:30:26 2026] 127.0.0.1:53220 Accepted
+[Wed May 13 12:30:27 2026] 127.0.0.1:53220 [200]: GET /api/v1/geo/search?q=Ja&limit=6
+[Wed May 13 12:30:27 2026] 127.0.0.1:53220 Closing
+[Wed May 13 12:30:27 2026] 127.0.0.1:52289 Accepted
+[Wed May 13 12:30:27 2026] 127.0.0.1:52289 [204]: OPTIONS /api/v1/geo/search?q=Jar&limit=6
+[Wed May 13 12:30:27 2026] 127.0.0.1:52289 Closing
+[Wed May 13 12:30:27 2026] 127.0.0.1:51871 Accepted
+[Wed May 13 12:30:28 2026] 127.0.0.1:51871 [200]: GET /api/v1/geo/search?q=Jar&limit=6
+[Wed May 13 12:30:28 2026] 127.0.0.1:51871 Closing
+[Wed May 13 12:30:28 2026] 127.0.0.1:52843 Accepted
+[Wed May 13 12:30:28 2026] 127.0.0.1:52843 [204]: OPTIONS /api/v1/geo/search?q=Jardi&limit=6
+[Wed May 13 12:30:28 2026] 127.0.0.1:52843 Closing
+[Wed May 13 12:30:28 2026] 127.0.0.1:54503 Accepted
+[Wed May 13 12:30:29 2026] 127.0.0.1:54503 [200]: GET /api/v1/geo/search?q=Jardi&limit=6
+[Wed May 13 12:30:29 2026] 127.0.0.1:54503 Closing
+[Wed May 13 12:30:31 2026] 127.0.0.1:56996 Accepted
+[Wed May 13 12:30:31 2026] 127.0.0.1:56996 [204]: OPTIONS /api/v1/geo/search?q=Jardin&limit=6
+[Wed May 13 12:30:31 2026] 127.0.0.1:56996 Closing
+[Wed May 13 12:30:31 2026] 127.0.0.1:49757 Accepted
+[Wed May 13 12:30:33 2026] 127.0.0.1:49757 [200]: GET /api/v1/geo/search?q=Jardin&limit=6
+[Wed May 13 12:30:33 2026] 127.0.0.1:49757 Closing
+[Wed May 13 12:30:33 2026] 127.0.0.1:64685 Accepted
+[Wed May 13 12:30:33 2026] 127.0.0.1:64685 [200]: GET /api/v1/geo/search?q=Jardi&limit=6
+[Wed May 13 12:30:33 2026] 127.0.0.1:64685 Closing
+[Wed May 13 12:30:33 2026] 127.0.0.1:55826 Accepted
+[Wed May 13 12:30:33 2026] 127.0.0.1:55826 [204]: OPTIONS /api/v1/geo/search?q=Jardim%20&limit=6
+[Wed May 13 12:30:33 2026] 127.0.0.1:55826 Closing
+[Wed May 13 12:30:33 2026] 127.0.0.1:53701 Accepted
+[Wed May 13 12:30:35 2026] 127.0.0.1:53701 [200]: GET /api/v1/geo/search?q=Jardim%20&limit=6
+[Wed May 13 12:30:35 2026] 127.0.0.1:53701 Closing
+[Wed May 13 12:30:35 2026] 127.0.0.1:51826 Accepted
+[Wed May 13 12:30:35 2026] 127.0.0.1:51826 [204]: OPTIONS /api/v1/geo/search?q=Jardim%20do&limit=6
+[Wed May 13 12:30:35 2026] 127.0.0.1:51826 Closing
+[Wed May 13 12:30:35 2026] 127.0.0.1:62420 Accepted
+[Wed May 13 12:30:36 2026] 127.0.0.1:62420 [200]: GET /api/v1/geo/search?q=Jardim%20do&limit=6
+[Wed May 13 12:30:36 2026] 127.0.0.1:62420 Closing
+[Wed May 13 12:30:38 2026] 127.0.0.1:52574 Accepted
+[Wed May 13 12:30:38 2026] 127.0.0.1:52574 [204]: OPTIONS /api/v1/geo/search?q=Jardim%20do%20&limit=6
+[Wed May 13 12:30:38 2026] 127.0.0.1:52574 Closing
+[Wed May 13 12:30:38 2026] 127.0.0.1:61681 Accepted
+[Wed May 13 12:30:39 2026] 127.0.0.1:61681 [200]: GET /api/v1/geo/search?q=Jardim%20do%20&limit=6
+[Wed May 13 12:30:39 2026] 127.0.0.1:61681 Closing
+[Wed May 13 12:30:39 2026] 127.0.0.1:61748 Accepted
+[Wed May 13 12:30:39 2026] 127.0.0.1:61748 [204]: OPTIONS /api/v1/geo/search?q=Jardim%20do%20E&limit=6
+[Wed May 13 12:30:39 2026] 127.0.0.1:61748 Closing
+[Wed May 13 12:30:39 2026] 127.0.0.1:60495 Accepted
+[Wed May 13 12:30:41 2026] 127.0.0.1:60495 [200]: GET /api/v1/geo/search?q=Jardim%20do%20E&limit=6
+[Wed May 13 12:30:41 2026] 127.0.0.1:60495 Closing
+[Wed May 13 12:30:41 2026] 127.0.0.1:56683 Accepted
+[Wed May 13 12:30:41 2026] 127.0.0.1:56683 [204]: OPTIONS /api/v1/geo/search?q=Jardim%20do%20Ed&limit=6
+[Wed May 13 12:30:41 2026] 127.0.0.1:56683 Closing
+[Wed May 13 12:30:41 2026] 127.0.0.1:62385 Accepted
+[Wed May 13 12:30:43 2026] 127.0.0.1:62385 [200]: GET /api/v1/geo/search?q=Jardim%20do%20Ed&limit=6
+[Wed May 13 12:30:43 2026] 127.0.0.1:62385 Closing
+[Wed May 13 12:31:00 2026] 127.0.0.1:54940 Accepted
+[Wed May 13 12:31:00 2026] 127.0.0.1:54940 [204]: OPTIONS /api/v1/trips?origin=Instituto%20Superior%20Polit%C3%A9cnico%20de%20Tecnologias%20e%20Ci%C3%AAncias%20(ISPTC),%20Via%20Luanda%20Sul,%20Talatona,%20Munic%C3%ADpio%20do%20Talatona,%20Luanda,%20Angola&destination=Condom%C3%ADnio%20Jardim%20do%20%C3%89den,%20Chimbicato,%20Munic%C3%ADpio%20do%20Talatona,%20Luanda,%20Angola&date=2026-05-14&max_price=1500&seats=1&sort_by=departure_time&per_page=20
+[Wed May 13 12:31:00 2026] 127.0.0.1:54940 Closing
+[Wed May 13 12:31:00 2026] 127.0.0.1:56203 Accepted
+[Wed May 13 12:31:00 2026] 127.0.0.1:56203 [200]: GET /api/v1/trips?origin=Instituto%20Superior%20Polit%C3%A9cnico%20de%20Tecnologias%20e%20Ci%C3%AAncias%20(ISPTC),%20Via%20Luanda%20Sul,%20Talatona,%20Munic%C3%ADpio%20do%20Talatona,%20Luanda,%20Angola&destination=Condom%C3%ADnio%20Jardim%20do%20%C3%89den,%20Chimbicato,%20Munic%C3%ADpio%20do%20Talatona,%20Luanda,%20Angola&date=2026-05-14&max_price=1500&seats=1&sort_by=departure_time&per_page=20
+[Wed May 13 12:31:00 2026] 127.0.0.1:56203 Closing
+[Wed May 13 12:31:44 2026] 127.0.0.1:54478 Accepted
+[Wed May 13 12:31:44 2026] 127.0.0.1:54478 [204]: OPTIONS /api/v1/notifications
+[Wed May 13 12:31:44 2026] 127.0.0.1:54478 Closing
+[Wed May 13 12:31:44 2026] 127.0.0.1:50870 Accepted
+[Wed May 13 12:31:44 2026] 127.0.0.1:50870 [200]: GET /api/v1/notifications
+[Wed May 13 12:31:44 2026] 127.0.0.1:50870 Closing
+[Wed May 13 12:31:58 2026] 127.0.0.1:64577 Accepted
+[Wed May 13 12:31:58 2026] 127.0.0.1:64577 [204]: OPTIONS /api/v1/users/me
+[Wed May 13 12:31:58 2026] 127.0.0.1:64577 Closing
+[Wed May 13 12:31:58 2026] 127.0.0.1:57678 Accepted
+[Wed May 13 12:31:58 2026] 127.0.0.1:57678 [200]: GET /api/v1/users/me
+[Wed May 13 12:31:58 2026] 127.0.0.1:57678 Closing
+[Wed May 13 12:32:23 2026] 127.0.0.1:60542 Accepted
+[Wed May 13 12:32:23 2026] 127.0.0.1:60542 [204]: OPTIONS /api/v1/users/me/avatar
+[Wed May 13 12:32:23 2026] 127.0.0.1:60542 Closing
+[Wed May 13 12:32:23 2026] 127.0.0.1:49222 Accepted
+[Wed May 13 12:32:23 2026] 127.0.0.1:49222 [500]: POST /api/v1/users/me/avatar
+[Wed May 13 12:32:23 2026] 127.0.0.1:49222 Closing
+[Wed May 13 12:32:29 2026] 127.0.0.1:62287 Accepted
+[Wed May 13 12:32:29 2026] 127.0.0.1:62287 [204]: OPTIONS /api/v1/users/me
+[Wed May 13 12:32:29 2026] 127.0.0.1:62287 Closing
+[Wed May 13 12:32:29 2026] 127.0.0.1:61627 Accepted
+[Wed May 13 12:32:29 2026] 127.0.0.1:61627 [200]: GET /api/v1/users/me
+[Wed May 13 12:32:29 2026] 127.0.0.1:61627 Closing
+[Wed May 13 12:32:52 2026] 127.0.0.1:64877 Accepted
+[Wed May 13 12:32:52 2026] 127.0.0.1:64877 [204]: OPTIONS /api/v1/users/me
+[Wed May 13 12:32:52 2026] 127.0.0.1:64877 Closing
+[Wed May 13 12:32:52 2026] 127.0.0.1:55796 Accepted
+[Wed May 13 12:32:52 2026] 127.0.0.1:55796 [200]: PUT /api/v1/users/me
+[Wed May 13 12:32:52 2026] 127.0.0.1:55796 Closing
+[Wed May 13 12:33:21 2026] 127.0.0.1:58595 Accepted
+[Wed May 13 12:33:21 2026] 127.0.0.1:58595 [204]: OPTIONS /api/v1/trips?per_page=3&status=active
+[Wed May 13 12:33:21 2026] 127.0.0.1:58595 Closing
+[Wed May 13 12:33:21 2026] 127.0.0.1:61651 Accepted
+[Wed May 13 12:33:21 2026] 127.0.0.1:61651 [200]: GET /api/v1/trips?per_page=3&status=active
+[Wed May 13 12:33:21 2026] 127.0.0.1:61651 Closing
+[Wed May 13 12:33:56 2026] 127.0.0.1:60962 Accepted
+[Wed May 13 12:33:56 2026] 127.0.0.1:60962 [204]: OPTIONS /api/v1/auth/login
+[Wed May 13 12:33:56 2026] 127.0.0.1:60962 Closing
+[Wed May 13 12:33:56 2026] 127.0.0.1:53761 Accepted
+[Wed May 13 12:33:56 2026] 127.0.0.1:53761 [200]: POST /api/v1/auth/login
+[Wed May 13 12:33:56 2026] 127.0.0.1:53761 Closing
+[Wed May 13 12:33:56 2026] 127.0.0.1:63406 Accepted
+[Wed May 13 12:33:56 2026] 127.0.0.1:63406 [204]: OPTIONS /api/v1/trips/my?per_page=10
+[Wed May 13 12:33:56 2026] 127.0.0.1:63406 Closing
+[Wed May 13 12:33:56 2026] 127.0.0.1:51421 Accepted
+[Wed May 13 12:33:56 2026] 127.0.0.1:51421 [204]: OPTIONS /api/v1/driver/earnings
+[Wed May 13 12:33:56 2026] 127.0.0.1:51421 Closing
+[Wed May 13 12:33:56 2026] 127.0.0.1:64346 Accepted
+[Wed May 13 12:33:56 2026] 127.0.0.1:64346 [200]: GET /api/v1/trips/my?per_page=10
+[Wed May 13 12:33:56 2026] 127.0.0.1:64346 Closing
+[Wed May 13 12:33:56 2026] 127.0.0.1:54033 Accepted
+[Wed May 13 12:33:56 2026] 127.0.0.1:54033 [404]: GET /api/v1/driver/earnings
+[Wed May 13 12:33:56 2026] 127.0.0.1:54033 Closing
+[Wed May 13 12:34:11 2026] 127.0.0.1:54727 Accepted
+[Wed May 13 12:34:11 2026] 127.0.0.1:54727 [204]: OPTIONS /api/v1/notifications
+[Wed May 13 12:34:11 2026] 127.0.0.1:54727 Closing
+[Wed May 13 12:34:11 2026] 127.0.0.1:65122 Accepted
+[Wed May 13 12:34:11 2026] 127.0.0.1:65122 [200]: GET /api/v1/notifications
+[Wed May 13 12:34:11 2026] 127.0.0.1:65122 Closing
+[Wed May 13 12:34:16 2026] 127.0.0.1:61052 Accepted
+[Wed May 13 12:34:16 2026] 127.0.0.1:61052 [204]: OPTIONS /api/v1/users/me
+[Wed May 13 12:34:16 2026] 127.0.0.1:61052 Closing
+[Wed May 13 12:34:16 2026] 127.0.0.1:65216 Accepted
+[Wed May 13 12:34:16 2026] 127.0.0.1:65216 [200]: GET /api/v1/users/me
+[Wed May 13 12:34:16 2026] 127.0.0.1:65216 Closing
+[Wed May 13 12:34:29 2026] 127.0.0.1:60546 Accepted
+[Wed May 13 12:34:29 2026] 127.0.0.1:60546 [204]: OPTIONS /api/v1/reviews/mine
+[Wed May 13 12:34:29 2026] 127.0.0.1:60546 Closing
+[Wed May 13 12:34:29 2026] 127.0.0.1:51118 Accepted
+[Wed May 13 12:34:29 2026] 127.0.0.1:51118 [404]: GET /api/v1/reviews/mine
+[Wed May 13 12:34:29 2026] 127.0.0.1:51118 Closing
+[Wed May 13 12:34:30 2026] 127.0.0.1:65286 Accepted
+[Wed May 13 12:34:30 2026] 127.0.0.1:65286 [204]: OPTIONS /api/v1/driver/earnings
+[Wed May 13 12:34:30 2026] 127.0.0.1:65286 Closing
+[Wed May 13 12:34:30 2026] 127.0.0.1:65220 Accepted
+[Wed May 13 12:34:30 2026] 127.0.0.1:65220 [404]: GET /api/v1/driver/earnings
+[Wed May 13 12:34:30 2026] 127.0.0.1:65220 Closing
+[Wed May 13 12:34:58 2026] 127.0.0.1:60672 Accepted
+[Wed May 13 12:34:58 2026] 127.0.0.1:60672 [204]: OPTIONS /api/v1/trips/my?per_page=30
+[Wed May 13 12:34:58 2026] 127.0.0.1:60672 Closing
+[Wed May 13 12:34:58 2026] 127.0.0.1:52800 Accepted
+[Wed May 13 12:34:58 2026] 127.0.0.1:52800 [200]: GET /api/v1/trips/my?per_page=30
+[Wed May 13 12:34:58 2026] 127.0.0.1:52800 Closing
+[Wed May 13 12:35:03 2026] 127.0.0.1:55830 Accepted
+[Wed May 13 12:35:03 2026] 127.0.0.1:55830 [200]: GET /api/v1/trips/my?per_page=30
+[Wed May 13 12:35:03 2026] 127.0.0.1:55830 Closing
+[Wed May 13 12:35:08 2026] 127.0.0.1:53368 Accepted
+[Wed May 13 12:35:08 2026] 127.0.0.1:53368 [204]: OPTIONS /api/v1/trips/my?per_page=30
+[Wed May 13 12:35:08 2026] 127.0.0.1:53368 Closing
+[Wed May 13 12:35:08 2026] 127.0.0.1:62064 Accepted
+[Wed May 13 12:35:08 2026] 127.0.0.1:62064 [200]: GET /api/v1/trips/my?per_page=30
+[Wed May 13 12:35:08 2026] 127.0.0.1:62064 Closing
+[Wed May 13 12:35:20 2026] 127.0.0.1:54271 Accepted
+[Wed May 13 12:35:20 2026] 127.0.0.1:54271 [204]: OPTIONS /api/v1/geo/reverse?lat=-8.92412841257009&lng=13.184162023471119
+[Wed May 13 12:35:20 2026] 127.0.0.1:54271 Closing
+[Wed May 13 12:35:20 2026] 127.0.0.1:50377 Accepted
+[Wed May 13 12:35:21 2026] 127.0.0.1:50377 [200]: GET /api/v1/geo/reverse?lat=-8.92412841257009&lng=13.184162023471119
+[Wed May 13 12:35:21 2026] 127.0.0.1:50377 Closing
+[Wed May 13 12:35:30 2026] 127.0.0.1:51535 Accepted
+[Wed May 13 12:35:30 2026] 127.0.0.1:51535 [204]: OPTIONS /api/v1/geo/search?q=Cond&limit=6
+[Wed May 13 12:35:30 2026] 127.0.0.1:51535 Closing
+[Wed May 13 12:35:30 2026] 127.0.0.1:55476 Accepted
+[Wed May 13 12:35:32 2026] 127.0.0.1:55476 [200]: GET /api/v1/geo/search?q=Cond&limit=6
+[Wed May 13 12:35:32 2026] 127.0.0.1:55476 Closing
+[Wed May 13 12:35:32 2026] 127.0.0.1:51436 Accepted
+[Wed May 13 12:35:32 2026] 127.0.0.1:51436 [204]: OPTIONS /api/v1/geo/search?q=Condom&limit=6
+[Wed May 13 12:35:32 2026] 127.0.0.1:51436 Closing
+[Wed May 13 12:35:32 2026] 127.0.0.1:65034 Accepted
+[Wed May 13 12:35:33 2026] 127.0.0.1:65034 [200]: GET /api/v1/geo/search?q=Condom&limit=6
+[Wed May 13 12:35:33 2026] 127.0.0.1:65034 Closing
+[Wed May 13 12:35:33 2026] 127.0.0.1:61726 Accepted
+[Wed May 13 12:35:33 2026] 127.0.0.1:61726 [204]: OPTIONS /api/v1/geo/search?q=Condom%C3%AD&limit=6
+[Wed May 13 12:35:33 2026] 127.0.0.1:61726 Closing
+[Wed May 13 12:35:33 2026] 127.0.0.1:53834 Accepted
+[Wed May 13 12:35:34 2026] 127.0.0.1:53834 [200]: GET /api/v1/geo/search?q=Condom%C3%AD&limit=6
+[Wed May 13 12:35:34 2026] 127.0.0.1:53834 Closing
+[Wed May 13 12:35:36 2026] 127.0.0.1:49884 Accepted
+[Wed May 13 12:35:36 2026] 127.0.0.1:49884 [204]: OPTIONS /api/v1/geo/search?q=Condom%C3%ADnio&limit=6
+[Wed May 13 12:35:36 2026] 127.0.0.1:49884 Closing
+[Wed May 13 12:35:36 2026] 127.0.0.1:63042 Accepted
+[Wed May 13 12:35:38 2026] 127.0.0.1:63042 [200]: GET /api/v1/geo/search?q=Condom%C3%ADnio&limit=6
+[Wed May 13 12:35:38 2026] 127.0.0.1:63042 Closing
+[Wed May 13 12:35:40 2026] 127.0.0.1:56655 Accepted
+[Wed May 13 12:35:40 2026] 127.0.0.1:56655 [204]: OPTIONS /api/v1/geo/search?q=Condom%C3%ADnio%20Ja&limit=6
+[Wed May 13 12:35:40 2026] 127.0.0.1:56655 Closing
+[Wed May 13 12:35:40 2026] 127.0.0.1:51421 Accepted
+[Wed May 13 12:35:42 2026] 127.0.0.1:51421 [200]: GET /api/v1/geo/search?q=Condom%C3%ADnio%20Ja&limit=6
+[Wed May 13 12:35:42 2026] 127.0.0.1:51421 Closing
+[Wed May 13 12:35:42 2026] 127.0.0.1:49846 Accepted
+[Wed May 13 12:35:42 2026] 127.0.0.1:58732 Accepted
+[Wed May 13 12:35:42 2026] 127.0.0.1:49846 [204]: OPTIONS /api/v1/geo/search?q=Condom%C3%ADnio%20Jar&limit=6
+[Wed May 13 12:35:42 2026] 127.0.0.1:49846 Closing
+[Wed May 13 12:35:42 2026] 127.0.0.1:58732 [204]: OPTIONS /api/v1/geo/search?q=Condom%C3%ADnio%20Jardi&limit=6
+[Wed May 13 12:35:42 2026] 127.0.0.1:58732 Closing
+[Wed May 13 12:35:42 2026] 127.0.0.1:49652 Accepted
+[Wed May 13 12:35:43 2026] 127.0.0.1:49652 [200]: GET /api/v1/geo/search?q=Condom%C3%ADnio%20Jar&limit=6
+[Wed May 13 12:35:43 2026] 127.0.0.1:49652 Closing
+[Wed May 13 12:35:43 2026] 127.0.0.1:49991 Accepted
+[Wed May 13 12:35:43 2026] 127.0.0.1:62263 Accepted
+[Wed May 13 12:35:44 2026] 127.0.0.1:49991 [200]: GET /api/v1/geo/search?q=Condom%C3%ADnio%20Jardi&limit=6
+[Wed May 13 12:35:44 2026] 127.0.0.1:49991 Closing
+[Wed May 13 12:35:44 2026] 127.0.0.1:62263 [204]: OPTIONS /api/v1/geo/search?q=Condom%C3%ADnio%20Jardim&limit=6
+[Wed May 13 12:35:44 2026] 127.0.0.1:62263 Closing
+[Wed May 13 12:35:44 2026] 127.0.0.1:55805 Accepted
+[Wed May 13 12:35:46 2026] 127.0.0.1:55805 [200]: GET /api/v1/geo/search?q=Condom%C3%ADnio%20Jardim&limit=6
+[Wed May 13 12:35:46 2026] 127.0.0.1:55805 Closing
+[Wed May 13 12:35:46 2026] 127.0.0.1:63177 Accepted
+[Wed May 13 12:35:47 2026] 127.0.0.1:63177 [200]: GET /api/v1/geo/search?q=Condom%C3%ADnio%20Jardi&limit=6
+[Wed May 13 12:35:47 2026] 127.0.0.1:63177 Closing
+[Wed May 13 12:35:47 2026] 127.0.0.1:65161 Accepted
+[Wed May 13 12:35:47 2026] 127.0.0.1:65161 [204]: OPTIONS /api/v1/geo/search?q=Condom%C3%ADnio%20Jardin&limit=6
+[Wed May 13 12:35:47 2026] 127.0.0.1:65161 Closing
+[Wed May 13 12:35:47 2026] 127.0.0.1:60921 Accepted
+[Wed May 13 12:35:50 2026] 127.0.0.1:60921 [200]: GET /api/v1/geo/search?q=Condom%C3%ADnio%20Jardin&limit=6
+[Wed May 13 12:35:50 2026] 127.0.0.1:60921 Closing
+[Wed May 13 12:35:50 2026] 127.0.0.1:50842 Accepted
+[Wed May 13 12:35:50 2026] 127.0.0.1:50087 Accepted
+[Wed May 13 12:35:50 2026] 127.0.0.1:50842 [204]: OPTIONS /api/v1/geo/search?q=Condom%C3%ADnio%20Jardi&limit=6
+[Wed May 13 12:35:50 2026] 127.0.0.1:50842 Closing
+[Wed May 13 12:35:50 2026] 127.0.0.1:50087 [204]: OPTIONS /api/v1/geo/search?q=Condom%C3%ADnio%20Jardim&limit=6
+[Wed May 13 12:35:50 2026] 127.0.0.1:50087 Closing
+[Wed May 13 12:35:50 2026] 127.0.0.1:49926 Accepted
+[Wed May 13 12:35:51 2026] 127.0.0.1:49926 [200]: GET /api/v1/geo/search?q=Condom%C3%ADnio%20Jardi&limit=6
+[Wed May 13 12:35:51 2026] 127.0.0.1:49926 Closing
+[Wed May 13 12:35:51 2026] 127.0.0.1:63679 Accepted
+[Wed May 13 12:35:51 2026] 127.0.0.1:63679 [200]: GET /api/v1/geo/search?q=Condom%C3%ADnio%20Jardim&limit=6
+[Wed May 13 12:35:51 2026] 127.0.0.1:63679 Closing
+[Wed May 13 12:35:51 2026] 127.0.0.1:49685 Accepted
+[Wed May 13 12:35:51 2026] 127.0.0.1:49685 [204]: OPTIONS /api/v1/geo/search?q=Condom%C3%ADnio%20Jardim%20do&limit=6
+[Wed May 13 12:35:51 2026] 127.0.0.1:49685 Closing
+[Wed May 13 12:35:51 2026] 127.0.0.1:50200 Accepted
+[Wed May 13 12:35:54 2026] 127.0.0.1:50200 [200]: GET /api/v1/geo/search?q=Condom%C3%ADnio%20Jardim%20do&limit=6
+[Wed May 13 12:35:54 2026] 127.0.0.1:50200 Closing
+[Wed May 13 12:35:54 2026] 127.0.0.1:53856 Accepted
+[Wed May 13 12:35:54 2026] 127.0.0.1:53856 [204]: OPTIONS /api/v1/geo/search?q=Condom%C3%ADnio%20Jardim%20do%20E&limit=6
+[Wed May 13 12:35:54 2026] 127.0.0.1:53856 Closing
+[Wed May 13 12:35:54 2026] 127.0.0.1:54960 Accepted
+[Wed May 13 12:35:55 2026] 127.0.0.1:54960 [200]: GET /api/v1/geo/search?q=Condom%C3%ADnio%20Jardim%20do%20E&limit=6
+[Wed May 13 12:35:55 2026] 127.0.0.1:54960 Closing
+[Wed May 13 12:35:58 2026] 127.0.0.1:65216 Accepted
+[Wed May 13 12:35:58 2026] 127.0.0.1:65216 [204]: OPTIONS /api/v1/geo/search?q=Condom%C3%ADnio%20Jardim%20do&limit=6
+[Wed May 13 12:35:58 2026] 127.0.0.1:65216 Closing
+[Wed May 13 12:35:58 2026] 127.0.0.1:61820 Accepted
+[Wed May 13 12:35:59 2026] 127.0.0.1:61820 [200]: GET /api/v1/geo/search?q=Condom%C3%ADnio%20Jardim%20do&limit=6
+[Wed May 13 12:35:59 2026] 127.0.0.1:61820 Closing
+[Wed May 13 12:36:01 2026] 127.0.0.1:60513 Accepted
+[Wed May 13 12:36:01 2026] 127.0.0.1:60513 [204]: OPTIONS /api/v1/geo/route?olat=-8.92412841257009&olng=13.184162023471119&dlat=-8.9361464&dlng=13.2454682
+[Wed May 13 12:36:01 2026] 127.0.0.1:60513 Closing
+[Wed May 13 12:36:01 2026] 127.0.0.1:49644 Accepted
+[Wed May 13 12:36:02 2026] 127.0.0.1:49644 [200]: GET /api/v1/geo/route?olat=-8.92412841257009&olng=13.184162023471119&dlat=-8.9361464&dlng=13.2454682
+[Wed May 13 12:36:02 2026] 127.0.0.1:49644 Closing
+[Wed May 13 12:37:04 2026] 127.0.0.1:63444 Accepted
+[Wed May 13 12:37:04 2026] 127.0.0.1:63444 [204]: OPTIONS /api/v1/trips
+[Wed May 13 12:37:04 2026] 127.0.0.1:63444 Closing
+[Wed May 13 12:37:04 2026] 127.0.0.1:57831 Accepted
+[Wed May 13 12:37:05 2026] 127.0.0.1:57831 [422]: POST /api/v1/trips
+[Wed May 13 12:37:05 2026] 127.0.0.1:57831 Closing
+[Wed May 13 12:37:06 2026] 127.0.0.1:50589 Accepted
+[Wed May 13 12:37:06 2026] 127.0.0.1:50589 [422]: POST /api/v1/trips
+[Wed May 13 12:37:06 2026] 127.0.0.1:50589 Closing
+[Wed May 13 12:37:42 2026] 127.0.0.1:61483 Accepted
+[Wed May 13 12:37:42 2026] 127.0.0.1:61483 [204]: OPTIONS /api/v1/trips
+[Wed May 13 12:37:42 2026] 127.0.0.1:61483 Closing
+[Wed May 13 12:37:42 2026] 127.0.0.1:60649 Accepted
+[Wed May 13 12:37:42 2026] 127.0.0.1:60649 [422]: POST /api/v1/trips
+[Wed May 13 12:37:42 2026] 127.0.0.1:60649 Closing
+[Wed May 13 12:37:49 2026] 127.0.0.1:52534 Accepted
+[Wed May 13 12:37:49 2026] 127.0.0.1:52534 [204]: OPTIONS /api/v1/users/me
+[Wed May 13 12:37:49 2026] 127.0.0.1:52534 Closing
+[Wed May 13 12:37:49 2026] 127.0.0.1:63557 Accepted
+[Wed May 13 12:37:49 2026] 127.0.0.1:63557 [200]: GET /api/v1/users/me
+[Wed May 13 12:37:49 2026] 127.0.0.1:63557 Closing
+[Wed May 13 12:38:09 2026] 127.0.0.1:52512 Accepted
+[Wed May 13 12:38:09 2026] 127.0.0.1:52512 [204]: OPTIONS /api/v1/driver/earnings
+[Wed May 13 12:38:09 2026] 127.0.0.1:52512 Closing
+[Wed May 13 12:38:09 2026] 127.0.0.1:61454 Accepted
+[Wed May 13 12:38:09 2026] 127.0.0.1:61454 [404]: GET /api/v1/driver/earnings
+[Wed May 13 12:38:09 2026] 127.0.0.1:61454 Closing
+[Wed May 13 12:38:11 2026] 127.0.0.1:54163 Accepted
+[Wed May 13 12:38:11 2026] 127.0.0.1:54163 [204]: OPTIONS /api/v1/trips/my?per_page=30
+[Wed May 13 12:38:11 2026] 127.0.0.1:54163 Closing
+[Wed May 13 12:38:11 2026] 127.0.0.1:62689 Accepted
+[Wed May 13 12:38:11 2026] 127.0.0.1:62689 [200]: GET /api/v1/trips/my?per_page=30
+[Wed May 13 12:38:11 2026] 127.0.0.1:62689 Closing
+[Wed May 13 12:38:13 2026] 127.0.0.1:52029 Accepted
+[Wed May 13 12:38:13 2026] 127.0.0.1:54699 Accepted
+[Wed May 13 12:38:13 2026] 127.0.0.1:52029 [204]: OPTIONS /api/v1/trips/my?per_page=10
+[Wed May 13 12:38:13 2026] 127.0.0.1:52029 Closing
+[Wed May 13 12:38:13 2026] 127.0.0.1:54699 [404]: GET /api/v1/driver/earnings
+[Wed May 13 12:38:13 2026] 127.0.0.1:54699 Closing
+[Wed May 13 12:38:13 2026] 127.0.0.1:65066 Accepted
+[Wed May 13 12:38:13 2026] 127.0.0.1:65066 [200]: GET /api/v1/trips/my?per_page=10
+[Wed May 13 12:38:13 2026] 127.0.0.1:65066 Closing
+[Wed May 13 12:38:42 2026] 127.0.0.1:50060 Accepted
+[Wed May 13 12:38:42 2026] 127.0.0.1:50060 [204]: OPTIONS /api/v1/reviews/mine
+[Wed May 13 12:38:42 2026] 127.0.0.1:50060 Closing
+[Wed May 13 12:38:42 2026] 127.0.0.1:62051 Accepted
+[Wed May 13 12:38:42 2026] 127.0.0.1:62051 [404]: GET /api/v1/reviews/mine
+[Wed May 13 12:38:42 2026] 127.0.0.1:62051 Closing
+[Wed May 13 12:38:49 2026] 127.0.0.1:64847 Accepted
+[Wed May 13 12:38:49 2026] 127.0.0.1:64847 [204]: OPTIONS /api/v1/trips?per_page=3&status=active
+[Wed May 13 12:38:49 2026] 127.0.0.1:64847 Closing
+[Wed May 13 12:38:49 2026] 127.0.0.1:50818 Accepted
+[Wed May 13 12:38:49 2026] 127.0.0.1:50818 [200]: GET /api/v1/trips?per_page=3&status=active
+[Wed May 13 12:38:49 2026] 127.0.0.1:50818 Closing
+[Wed May 13 12:39:14 2026] 127.0.0.1:51420 Accepted
+[Wed May 13 12:39:14 2026] 127.0.0.1:51420 [204]: OPTIONS /api/v1/notifications
+[Wed May 13 12:39:14 2026] 127.0.0.1:51420 Closing
+[Wed May 13 12:39:14 2026] 127.0.0.1:59511 Accepted
+[Wed May 13 12:39:14 2026] 127.0.0.1:59511 [200]: GET /api/v1/notifications
+[Wed May 13 12:39:14 2026] 127.0.0.1:59511 Closing
+[Wed May 13 12:39:44 2026] 127.0.0.1:62141 Accepted
+[Wed May 13 12:39:44 2026] 127.0.0.1:62141 [204]: OPTIONS /api/v1/users/me
+[Wed May 13 12:39:44 2026] 127.0.0.1:62141 Closing
+[Wed May 13 12:39:44 2026] 127.0.0.1:60826 Accepted
+[Wed May 13 12:39:44 2026] 127.0.0.1:60826 [200]: GET /api/v1/users/me
+[Wed May 13 12:39:44 2026] 127.0.0.1:60826 Closing
+[Wed May 13 12:39:52 2026] 127.0.0.1:63562 Accepted
+[Wed May 13 12:39:52 2026] 127.0.0.1:63562 [204]: OPTIONS /api/v1/trips/my?per_page=10
+[Wed May 13 12:39:52 2026] 127.0.0.1:63562 Closing
+[Wed May 13 12:39:52 2026] 127.0.0.1:51700 Accepted
+[Wed May 13 12:39:52 2026] 127.0.0.1:51700 [204]: OPTIONS /api/v1/driver/earnings
+[Wed May 13 12:39:52 2026] 127.0.0.1:51700 Closing
+[Wed May 13 12:39:52 2026] 127.0.0.1:50890 Accepted
+[Wed May 13 12:39:52 2026] 127.0.0.1:50890 [200]: GET /api/v1/trips/my?per_page=10
+[Wed May 13 12:39:52 2026] 127.0.0.1:50890 Closing
+[Wed May 13 12:39:52 2026] 127.0.0.1:49806 Accepted
+[Wed May 13 12:39:52 2026] 127.0.0.1:49806 [404]: GET /api/v1/driver/earnings
+[Wed May 13 12:39:52 2026] 127.0.0.1:49806 Closing
+[Wed May 13 12:39:59 2026] 127.0.0.1:64485 Accepted
+[Wed May 13 12:39:59 2026] 127.0.0.1:64485 [204]: OPTIONS /api/v1/auth/logout
+[Wed May 13 12:39:59 2026] 127.0.0.1:64485 Closing
+[Wed May 13 12:39:59 2026] 127.0.0.1:55379 Accepted
+[Wed May 13 12:39:59 2026] 127.0.0.1:55379 [200]: POST /api/v1/auth/logout
+[Wed May 13 12:39:59 2026] 127.0.0.1:55379 Closing
+[Wed May 13 12:45:44 2026] 127.0.0.1:63195 Accepted
+[Wed May 13 12:45:44 2026] 127.0.0.1:63195 [204]: OPTIONS /api/v1/auth/login
+[Wed May 13 12:45:44 2026] 127.0.0.1:63195 Closing
+[Wed May 13 12:45:44 2026] 127.0.0.1:58758 Accepted
+[Wed May 13 12:45:44 2026] 127.0.0.1:58758 [200]: POST /api/v1/auth/login
+[Wed May 13 12:45:44 2026] 127.0.0.1:58758 Closing
+[Wed May 13 12:45:44 2026] 127.0.0.1:51417 Accepted
+[Wed May 13 12:45:44 2026] 127.0.0.1:51417 [204]: OPTIONS /api/v1/trips/my?per_page=10
+[Wed May 13 12:45:44 2026] 127.0.0.1:51417 Closing
+[Wed May 13 12:45:44 2026] 127.0.0.1:60447 Accepted
+[Wed May 13 12:45:44 2026] 127.0.0.1:60447 [204]: OPTIONS /api/v1/driver/earnings
+[Wed May 13 12:45:44 2026] 127.0.0.1:60447 Closing
+[Wed May 13 12:45:44 2026] 127.0.0.1:64381 Accepted
+[Wed May 13 12:45:44 2026] 127.0.0.1:64381 [200]: GET /api/v1/trips/my?per_page=10
+[Wed May 13 12:45:44 2026] 127.0.0.1:64381 Closing
+[Wed May 13 12:45:44 2026] 127.0.0.1:49266 Accepted
+[Wed May 13 12:45:44 2026] 127.0.0.1:49266 [404]: GET /api/v1/driver/earnings
+[Wed May 13 12:45:44 2026] 127.0.0.1:49266 Closing
+[Wed May 13 12:46:05 2026] 127.0.0.1:53731 Accepted
+[Wed May 13 12:46:05 2026] 127.0.0.1:53731 [204]: OPTIONS /api/v1/trips?per_page=3&status=active
+[Wed May 13 12:46:05 2026] 127.0.0.1:53731 Closing
+[Wed May 13 12:46:05 2026] 127.0.0.1:52634 Accepted
+[Wed May 13 12:46:05 2026] 127.0.0.1:52634 [200]: GET /api/v1/trips?per_page=3&status=active
+[Wed May 13 12:46:05 2026] 127.0.0.1:52634 Closing
+[Wed May 13 12:46:48 2026] 127.0.0.1:53614 Accepted
+[Wed May 13 12:46:48 2026] 127.0.0.1:53614 [204]: OPTIONS /api/v1/auth/login
+[Wed May 13 12:46:48 2026] 127.0.0.1:53614 Closing
+[Wed May 13 12:46:48 2026] 127.0.0.1:51529 Accepted
+[Wed May 13 12:46:48 2026] 127.0.0.1:51529 [200]: POST /api/v1/auth/login
+[Wed May 13 12:46:48 2026] 127.0.0.1:51529 Closing
+[Wed May 13 12:46:48 2026] 127.0.0.1:61218 Accepted
+[Wed May 13 12:46:48 2026] 127.0.0.1:61218 [204]: OPTIONS /api/v1/admin/dashboard
+[Wed May 13 12:46:48 2026] 127.0.0.1:61218 Closing
+[Wed May 13 12:46:48 2026] 127.0.0.1:59694 Accepted
+[Wed May 13 12:46:48 2026] 127.0.0.1:59694 [200]: GET /api/v1/admin/dashboard
+[Wed May 13 12:46:48 2026] 127.0.0.1:59694 Closing
+[Wed May 13 12:47:00 2026] 127.0.0.1:61285 Accepted
+[Wed May 13 12:47:00 2026] 127.0.0.1:61285 [204]: OPTIONS /api/v1/reports/pdf
+[Wed May 13 12:47:00 2026] 127.0.0.1:61285 Closing
+[Wed May 13 12:47:00 2026] 127.0.0.1:63437 Accepted
+[Wed May 13 12:47:00 2026] 127.0.0.1:63437 [200]: GET /api/v1/reports/pdf
+[Wed May 13 12:47:00 2026] 127.0.0.1:63437 Closing
+[Wed May 13 12:47:03 2026] 127.0.0.1:59313 Accepted
+[Wed May 13 12:47:03 2026] 127.0.0.1:59313 [200]: GET /api/v1/reports/pdf
+[Wed May 13 12:47:03 2026] 127.0.0.1:59313 Closing
+[Wed May 13 12:47:04 2026] 127.0.0.1:52097 Accepted
+[Wed May 13 12:47:04 2026] 127.0.0.1:52097 [200]: GET /api/v1/reports/pdf
+[Wed May 13 12:47:04 2026] 127.0.0.1:52097 Closing
+[Wed May 13 12:47:05 2026] 127.0.0.1:65135 Accepted
+[Wed May 13 12:47:05 2026] 127.0.0.1:65135 [200]: GET /api/v1/reports/pdf
+[Wed May 13 12:47:05 2026] 127.0.0.1:65135 Closing
+[Wed May 13 12:47:05 2026] 127.0.0.1:52629 Accepted
+[Wed May 13 12:47:05 2026] 127.0.0.1:52629 [204]: OPTIONS /api/v1/reports/pdf
+[Wed May 13 12:47:05 2026] 127.0.0.1:52629 Closing
+[Wed May 13 12:47:05 2026] 127.0.0.1:63751 Accepted
+[Wed May 13 12:47:05 2026] 127.0.0.1:63751 [200]: GET /api/v1/reports/pdf
+[Wed May 13 12:47:05 2026] 127.0.0.1:63751 Closing
+[Wed May 13 12:47:06 2026] 127.0.0.1:59497 Accepted
+[Wed May 13 12:47:06 2026] 127.0.0.1:59497 [200]: GET /api/v1/reports/pdf
+[Wed May 13 12:47:06 2026] 127.0.0.1:59497 Closing
+[Wed May 13 12:47:06 2026] 127.0.0.1:63751 Accepted
+[Wed May 13 12:47:06 2026] 127.0.0.1:63751 [200]: GET /api/v1/reports/pdf
+[Wed May 13 12:47:06 2026] 127.0.0.1:63751 Closing
+[Wed May 13 12:47:06 2026] 127.0.0.1:52348 Accepted
+[Wed May 13 12:47:06 2026] 127.0.0.1:52348 [200]: GET /api/v1/reports/pdf
+[Wed May 13 12:47:06 2026] 127.0.0.1:52348 Closing
+[Wed May 13 12:47:06 2026] 127.0.0.1:65059 Accepted
+[Wed May 13 12:47:06 2026] 127.0.0.1:65059 [200]: GET /api/v1/reports/pdf
+[Wed May 13 12:47:06 2026] 127.0.0.1:65059 Closing
+[Wed May 13 12:47:06 2026] 127.0.0.1:52545 Accepted
+[Wed May 13 12:47:06 2026] 127.0.0.1:52545 [200]: GET /api/v1/reports/pdf
+[Wed May 13 12:47:06 2026] 127.0.0.1:52545 Closing
+[Wed May 13 12:47:20 2026] 127.0.0.1:55107 Accepted
+[Wed May 13 12:47:20 2026] 127.0.0.1:55107 [204]: OPTIONS /api/v1/admin/users?page=1&per_page=15&sort_by=created_at
+[Wed May 13 12:47:20 2026] 127.0.0.1:55107 Closing
+[Wed May 13 12:47:20 2026] 127.0.0.1:65455 Accepted
+[Wed May 13 12:47:20 2026] 127.0.0.1:65455 [200]: GET /api/v1/admin/users?page=1&per_page=15&sort_by=created_at
+[Wed May 13 12:47:20 2026] 127.0.0.1:65455 Closing
+[Wed May 13 12:47:29 2026] 127.0.0.1:62774 Accepted
+[Wed May 13 12:47:29 2026] 127.0.0.1:62774 [204]: OPTIONS /api/v1/users/3fc4cacb-fd9d-4351-99ff-af425bf5d0df
+[Wed May 13 12:47:29 2026] 127.0.0.1:62774 Closing
+[Wed May 13 12:47:29 2026] 127.0.0.1:51453 Accepted
+[Wed May 13 12:47:29 2026] 127.0.0.1:51453 [200]: GET /api/v1/users/3fc4cacb-fd9d-4351-99ff-af425bf5d0df
+[Wed May 13 12:47:29 2026] 127.0.0.1:51453 Closing
+[Wed May 13 12:47:52 2026] 127.0.0.1:64529 Accepted
+[Wed May 13 12:47:52 2026] 127.0.0.1:64529 [204]: OPTIONS /api/v1/admin/users?page=1&per_page=15&sort_by=created_at
+[Wed May 13 12:47:52 2026] 127.0.0.1:64529 Closing
+[Wed May 13 12:47:52 2026] 127.0.0.1:61925 Accepted
+[Wed May 13 12:47:52 2026] 127.0.0.1:61925 [200]: GET /api/v1/admin/users?page=1&per_page=15&sort_by=created_at
+[Wed May 13 12:47:52 2026] 127.0.0.1:61925 Closing
+[Wed May 13 12:47:56 2026] 127.0.0.1:52551 Accepted
+[Wed May 13 12:47:56 2026] 127.0.0.1:52551 [204]: OPTIONS /api/v1/admin/users/3fc4cacb-fd9d-4351-99ff-af425bf5d0df/block
+[Wed May 13 12:47:56 2026] 127.0.0.1:52551 Closing
+[Wed May 13 12:47:56 2026] 127.0.0.1:49564 Accepted
+[Wed May 13 12:47:56 2026] 127.0.0.1:49564 [200]: PUT /api/v1/admin/users/3fc4cacb-fd9d-4351-99ff-af425bf5d0df/block
+[Wed May 13 12:47:56 2026] 127.0.0.1:49564 Closing
+[Wed May 13 12:48:00 2026] 127.0.0.1:61222 Accepted
+[Wed May 13 12:48:00 2026] 127.0.0.1:61222 [204]: OPTIONS /api/v1/admin/users/3fc4cacb-fd9d-4351-99ff-af425bf5d0df/unblock
+[Wed May 13 12:48:00 2026] 127.0.0.1:61222 Closing
+[Wed May 13 12:48:00 2026] 127.0.0.1:52395 Accepted
+[Wed May 13 12:48:00 2026] 127.0.0.1:52395 [200]: PUT /api/v1/admin/users/3fc4cacb-fd9d-4351-99ff-af425bf5d0df/unblock
+[Wed May 13 12:48:00 2026] 127.0.0.1:52395 Closing
+[Wed May 13 12:48:07 2026] 127.0.0.1:61625 Accepted
+[Wed May 13 12:48:07 2026] 127.0.0.1:61625 [204]: OPTIONS /api/v1/users/050f2797-cbb3-4479-81e8-1616d9b9a5e3
+[Wed May 13 12:48:07 2026] 127.0.0.1:61625 Closing
+[Wed May 13 12:48:07 2026] 127.0.0.1:51420 Accepted
+[Wed May 13 12:48:07 2026] 127.0.0.1:51420 [200]: GET /api/v1/users/050f2797-cbb3-4479-81e8-1616d9b9a5e3
+[Wed May 13 12:48:07 2026] 127.0.0.1:51420 Closing
+[Wed May 13 12:48:27 2026] 127.0.0.1:64914 Accepted
+[Wed May 13 12:48:27 2026] 127.0.0.1:64914 [204]: OPTIONS /api/v1/admin/dashboard
+[Wed May 13 12:48:27 2026] 127.0.0.1:64914 Closing
+[Wed May 13 12:48:27 2026] 127.0.0.1:50552 Accepted
+[Wed May 13 12:48:27 2026] 127.0.0.1:50552 [200]: GET /api/v1/admin/dashboard
+[Wed May 13 12:48:27 2026] 127.0.0.1:50552 Closing
+[Wed May 13 12:48:48 2026] 127.0.0.1:55390 Accepted
+[Wed May 13 12:48:48 2026] 127.0.0.1:55390 [204]: OPTIONS /api/v1/admin/users?page=1&per_page=15&sort_by=created_at
+[Wed May 13 12:48:48 2026] 127.0.0.1:55390 Closing
+[Wed May 13 12:48:48 2026] 127.0.0.1:51496 Accepted
+[Wed May 13 12:48:48 2026] 127.0.0.1:51496 [200]: GET /api/v1/admin/users?page=1&per_page=15&sort_by=created_at
+[Wed May 13 12:48:48 2026] 127.0.0.1:51496 Closing
+[Wed May 13 12:48:51 2026] 127.0.0.1:60354 Accepted
+[Wed May 13 12:48:51 2026] 127.0.0.1:60354 [204]: OPTIONS /api/v1/admin/dashboard
+[Wed May 13 12:48:51 2026] 127.0.0.1:60354 Closing
+[Wed May 13 12:48:51 2026] 127.0.0.1:63636 Accepted
+[Wed May 13 12:48:51 2026] 127.0.0.1:63636 [200]: GET /api/v1/admin/dashboard
+[Wed May 13 12:48:51 2026] 127.0.0.1:63636 Closing
+[Wed May 13 12:48:58 2026] 127.0.0.1:51118 Accepted
+[Wed May 13 12:48:58 2026] 127.0.0.1:51118 [204]: OPTIONS /api/v1/admin/logs?search=&action=&per_page=40
+[Wed May 13 12:48:58 2026] 127.0.0.1:51118 Closing
+[Wed May 13 12:48:58 2026] 127.0.0.1:51433 Accepted
+[Wed May 13 12:48:58 2026] 127.0.0.1:51433 [200]: GET /api/v1/admin/logs?search=&action=&per_page=40
+[Wed May 13 12:48:58 2026] 127.0.0.1:51433 Closing
+[Wed May 13 12:53:08 2026] 127.0.0.1:52816 Accepted
+[Wed May 13 12:53:08 2026] 127.0.0.1:52816 [204]: OPTIONS /api/v1/trips?per_page=3&status=active
+[Wed May 13 12:53:08 2026] 127.0.0.1:52816 Closing
+[Wed May 13 12:53:08 2026] 127.0.0.1:62699 Accepted
+[Wed May 13 12:53:08 2026] 127.0.0.1:62699 [200]: GET /api/v1/trips?per_page=3&status=active
+[Wed May 13 12:53:08 2026] 127.0.0.1:62699 Closing
+[Wed May 13 12:54:50 2026] 127.0.0.1:63513 Accepted
+[Wed May 13 12:54:50 2026] 127.0.0.1:63513 [204]: OPTIONS /api/v1/trips?per_page=3&status=active
+[Wed May 13 12:54:50 2026] 127.0.0.1:63513 Closing
+[Wed May 13 12:54:50 2026] 127.0.0.1:63606 Accepted
+[Wed May 13 12:54:50 2026] 127.0.0.1:63606 [200]: GET /api/v1/trips?per_page=3&status=active
+[Wed May 13 12:54:50 2026] 127.0.0.1:63606 Closing
+[Wed May 13 12:55:56 2026] 127.0.0.1:64631 Accepted
+[Wed May 13 12:55:56 2026] 127.0.0.1:64631 [204]: OPTIONS /api/v1/notifications
+[Wed May 13 12:55:56 2026] 127.0.0.1:64631 Closing
+[Wed May 13 12:55:56 2026] 127.0.0.1:56464 Accepted
+[Wed May 13 12:55:57 2026] 127.0.0.1:56464 [200]: GET /api/v1/notifications
+[Wed May 13 12:55:57 2026] 127.0.0.1:56464 Closing
+[Wed May 13 12:56:18 2026] 127.0.0.1:62809 Accepted
+[Wed May 13 12:56:18 2026] 127.0.0.1:62809 [204]: OPTIONS /api/v1/users/me
+[Wed May 13 12:56:18 2026] 127.0.0.1:62809 Closing
+[Wed May 13 12:56:18 2026] 127.0.0.1:53092 Accepted
+[Wed May 13 12:56:18 2026] 127.0.0.1:53092 [200]: GET /api/v1/users/me
+[Wed May 13 12:56:18 2026] 127.0.0.1:53092 Closing
+[Wed May 13 13:24:44 2026] 127.0.0.1:58395 Accepted
+[Wed May 13 13:24:44 2026] 127.0.0.1:58395 [204]: OPTIONS /api/v1/trips?per_page=3&status=active
+[Wed May 13 13:24:44 2026] 127.0.0.1:58395 Closing
+[Wed May 13 13:24:44 2026] 127.0.0.1:59861 Accepted
+[Wed May 13 13:24:45 2026] 127.0.0.1:59861 [500]: GET /api/v1/trips?per_page=3&status=active
+[Wed May 13 13:24:45 2026] 127.0.0.1:59861 Closing
+[Wed May 13 13:25:10 2026] 127.0.0.1:62999 Accepted
+[Wed May 13 13:25:10 2026] 127.0.0.1:62999 [204]: OPTIONS /api/v1/geo/reverse?lat=-8.92421464675778&lng=13.184035399557015
+[Wed May 13 13:25:10 2026] 127.0.0.1:62999 Closing
+[Wed May 13 13:25:10 2026] 127.0.0.1:53465 Accepted
+[Wed May 13 13:25:11 2026] 127.0.0.1:53465 [200]: GET /api/v1/geo/reverse?lat=-8.92421464675778&lng=13.184035399557015
+[Wed May 13 13:25:11 2026] 127.0.0.1:53465 Closing
+[Wed May 13 13:25:51 2026] 127.0.0.1:64492 Accepted
+[Wed May 13 13:25:51 2026] 127.0.0.1:64492 [204]: OPTIONS /api/v1/geo/search?q=Ja&limit=6
+[Wed May 13 13:25:51 2026] 127.0.0.1:64492 Closing
+[Wed May 13 13:25:51 2026] 127.0.0.1:53962 Accepted
+[Wed May 13 13:25:52 2026] 127.0.0.1:53962 [200]: GET /api/v1/geo/search?q=Ja&limit=6
+[Wed May 13 13:25:52 2026] 127.0.0.1:53962 Closing
+[Wed May 13 13:25:52 2026] 127.0.0.1:57570 Accepted
+[Wed May 13 13:25:52 2026] 127.0.0.1:57570 [204]: OPTIONS /api/v1/geo/search?q=Jar&limit=6
+[Wed May 13 13:25:52 2026] 127.0.0.1:57570 Closing
+[Wed May 13 13:25:52 2026] 127.0.0.1:59552 Accepted
+[Wed May 13 13:25:53 2026] 127.0.0.1:59552 [200]: GET /api/v1/geo/search?q=Jar&limit=6
+[Wed May 13 13:25:53 2026] 127.0.0.1:59552 Closing
+[Wed May 13 13:25:53 2026] 127.0.0.1:57408 Accepted
+[Wed May 13 13:25:53 2026] 127.0.0.1:57408 [204]: OPTIONS /api/v1/geo/search?q=Jardi&limit=6
+[Wed May 13 13:25:53 2026] 127.0.0.1:57408 Closing
+[Wed May 13 13:25:53 2026] 127.0.0.1:62406 Accepted
+[Wed May 13 13:25:53 2026] 127.0.0.1:62406 [200]: GET /api/v1/geo/search?q=Jardi&limit=6
+[Wed May 13 13:25:53 2026] 127.0.0.1:62406 Closing
+[Wed May 13 13:25:56 2026] 127.0.0.1:49404 Accepted
+[Wed May 13 13:25:56 2026] 127.0.0.1:49404 [200]: GET /api/v1/geo/search?q=Jardi&limit=6
+[Wed May 13 13:25:56 2026] 127.0.0.1:49404 Closing
+[Wed May 13 13:25:56 2026] 127.0.0.1:64688 Accepted
+[Wed May 13 13:25:57 2026] 127.0.0.1:64688 [200]: GET /api/v1/geo/search?q=Jardi&limit=6
+[Wed May 13 13:25:57 2026] 127.0.0.1:64688 Closing
+[Wed May 13 13:25:58 2026] 127.0.0.1:60902 Accepted
+[Wed May 13 13:25:58 2026] 127.0.0.1:60902 [204]: OPTIONS /api/v1/geo/search?q=Jardim%20do&limit=6
+[Wed May 13 13:25:58 2026] 127.0.0.1:60902 Closing
+[Wed May 13 13:25:58 2026] 127.0.0.1:49531 Accepted
+[Wed May 13 13:25:59 2026] 127.0.0.1:49531 [200]: GET /api/v1/geo/search?q=Jardim%20do&limit=6
+[Wed May 13 13:25:59 2026] 127.0.0.1:49531 Closing
+[Wed May 13 13:25:59 2026] 127.0.0.1:57823 Accepted
+[Wed May 13 13:25:59 2026] 127.0.0.1:57823 [204]: OPTIONS /api/v1/geo/search?q=Jardim%20do%20E&limit=6
+[Wed May 13 13:25:59 2026] 127.0.0.1:57823 Closing
+[Wed May 13 13:25:59 2026] 127.0.0.1:50371 Accepted
+[Wed May 13 13:25:59 2026] 127.0.0.1:50371 [200]: GET /api/v1/geo/search?q=Jardim%20do%20E&limit=6
+[Wed May 13 13:25:59 2026] 127.0.0.1:50371 Closing
+[Wed May 13 13:26:04 2026] 127.0.0.1:58282 Accepted
+[Wed May 13 13:26:04 2026] 127.0.0.1:58282 [204]: OPTIONS /api/v1/geo/route?olat=-8.92421464675778&olng=13.184035399557015&dlat=-8.9361464&dlng=13.2454682
+[Wed May 13 13:26:04 2026] 127.0.0.1:58282 Closing
+[Wed May 13 13:26:04 2026] 127.0.0.1:51464 Accepted
+[Wed May 13 13:26:05 2026] 127.0.0.1:51464 [200]: GET /api/v1/geo/route?olat=-8.92421464675778&olng=13.184035399557015&dlat=-8.9361464&dlng=13.2454682
+[Wed May 13 13:26:05 2026] 127.0.0.1:51464 Closing
+[Wed May 13 13:26:28 2026] 127.0.0.1:56263 Accepted
+[Wed May 13 13:26:28 2026] 127.0.0.1:56263 [204]: OPTIONS /api/v1/trips
+[Wed May 13 13:26:28 2026] 127.0.0.1:56263 Closing
+[Wed May 13 13:26:28 2026] 127.0.0.1:49913 Accepted
+[Wed May 13 13:26:28 2026] 127.0.0.1:49913 [422]: POST /api/v1/trips
+[Wed May 13 13:26:28 2026] 127.0.0.1:49913 Closing
+[Wed May 13 13:26:31 2026] 127.0.0.1:64729 Accepted
+[Wed May 13 13:26:31 2026] 127.0.0.1:64729 [422]: POST /api/v1/trips
+[Wed May 13 13:26:31 2026] 127.0.0.1:64729 Closing
+[Wed May 13 13:28:41 2026] 127.0.0.1:50907 Accepted
+[Wed May 13 13:28:41 2026] 127.0.0.1:50907 [204]: OPTIONS /api/v1/users/me
+[Wed May 13 13:28:41 2026] 127.0.0.1:50907 Closing
+[Wed May 13 13:28:41 2026] 127.0.0.1:59474 Accepted
+[Wed May 13 13:28:41 2026] 127.0.0.1:59474 [500]: GET /api/v1/users/me
+[Wed May 13 13:28:41 2026] 127.0.0.1:59474 Closing
+[Wed May 13 13:29:19 2026] 127.0.0.1:65022 Accepted
+[Wed May 13 13:29:19 2026] 127.0.0.1:65022 [204]: OPTIONS /api/v1/trips?per_page=3&status=active
+[Wed May 13 13:29:19 2026] 127.0.0.1:65022 Closing
+[Wed May 13 13:29:19 2026] 127.0.0.1:63979 Accepted
+[Wed May 13 13:29:19 2026] 127.0.0.1:63979 [500]: GET /api/v1/trips?per_page=3&status=active
+[Wed May 13 13:29:19 2026] 127.0.0.1:63979 Closing
+[Wed May 13 13:30:02 2026] 127.0.0.1:60911 Accepted
+[Wed May 13 13:30:02 2026] 127.0.0.1:60911 [204]: OPTIONS /api/v1/trips?per_page=3&status=active
+[Wed May 13 13:30:02 2026] 127.0.0.1:60911 Closing
+[Wed May 13 13:30:02 2026] 127.0.0.1:55804 Accepted
+[Wed May 13 13:30:02 2026] 127.0.0.1:55804 [500]: GET /api/v1/trips?per_page=3&status=active
+[Wed May 13 13:30:02 2026] 127.0.0.1:55804 Closing
+[Wed May 13 13:30:03 2026] 127.0.0.1:59463 Accepted
+[Wed May 13 13:30:03 2026] 127.0.0.1:59463 [204]: OPTIONS /api/v1/users/me
+[Wed May 13 13:30:03 2026] 127.0.0.1:59463 Closing
+[Wed May 13 13:30:03 2026] 127.0.0.1:53441 Accepted
+[Wed May 13 13:30:03 2026] 127.0.0.1:53441 [401]: GET /api/v1/users/me
+[Wed May 13 13:30:03 2026] 127.0.0.1:53441 Closing
+[Wed May 13 13:30:03 2026] 127.0.0.1:52791 Accepted
+[Wed May 13 13:30:03 2026] 127.0.0.1:52791 [204]: OPTIONS /api/v1/auth/refresh
+[Wed May 13 13:30:03 2026] 127.0.0.1:52791 Closing
+[Wed May 13 13:30:03 2026] 127.0.0.1:57803 Accepted
+[Wed May 13 13:30:03 2026] 127.0.0.1:57803 [500]: POST /api/v1/auth/refresh
+[Wed May 13 13:30:03 2026] 127.0.0.1:57803 Closing
+[Wed May 13 13:31:53 2026] 127.0.0.1:61309 Accepted
+[Wed May 13 13:31:53 2026] 127.0.0.1:61309 [204]: OPTIONS /api/v1/notifications
+[Wed May 13 13:31:53 2026] 127.0.0.1:61309 Closing
+[Wed May 13 13:31:53 2026] 127.0.0.1:62393 Accepted
+[Wed May 13 13:31:53 2026] 127.0.0.1:62393 [200]: GET /api/v1/notifications
+[Wed May 13 13:31:53 2026] 127.0.0.1:62393 Closing
+[Wed May 13 13:31:55 2026] 127.0.0.1:58082 Accepted
+[Wed May 13 13:31:55 2026] 127.0.0.1:58082 [204]: OPTIONS /api/v1/admin/dashboard
+[Wed May 13 13:31:55 2026] 127.0.0.1:58082 Closing
+[Wed May 13 13:31:55 2026] 127.0.0.1:56696 Accepted
+[Wed May 13 13:31:55 2026] 127.0.0.1:56696 [200]: GET /api/v1/admin/dashboard
+[Wed May 13 13:31:55 2026] 127.0.0.1:56696 Closing
+[Wed May 13 13:31:57 2026] 127.0.0.1:62259 Accepted
+[Wed May 13 13:31:57 2026] 127.0.0.1:62259 [204]: OPTIONS /api/v1/admin/users?page=1&per_page=15&sort_by=created_at
+[Wed May 13 13:31:57 2026] 127.0.0.1:62259 Closing
+[Wed May 13 13:31:57 2026] 127.0.0.1:63212 Accepted
+[Wed May 13 13:31:57 2026] 127.0.0.1:63212 [500]: GET /api/v1/admin/users?page=1&per_page=15&sort_by=created_at
+[Wed May 13 13:31:57 2026] 127.0.0.1:63212 Closing
+[Wed May 13 13:31:59 2026] 127.0.0.1:57441 Accepted
+[Wed May 13 13:31:59 2026] 127.0.0.1:57441 [204]: OPTIONS /api/v1/admin/trips?search=&status=&per_page=30
+[Wed May 13 13:31:59 2026] 127.0.0.1:57441 Closing
+[Wed May 13 13:31:59 2026] 127.0.0.1:61118 Accepted
+[Wed May 13 13:31:59 2026] 127.0.0.1:61118 [500]: GET /api/v1/admin/trips?search=&status=&per_page=30
+[Wed May 13 13:31:59 2026] 127.0.0.1:61118 Closing
+[Wed May 13 13:34:20 2026] 127.0.0.1:64586 Accepted
+[Wed May 13 13:34:20 2026] 127.0.0.1:64586 [204]: OPTIONS /api/v1/admin/trips?search=&status=&per_page=30
+[Wed May 13 13:34:20 2026] 127.0.0.1:64586 Closing
+[Wed May 13 13:34:20 2026] 127.0.0.1:57559 Accepted
+[Wed May 13 13:34:20 2026] 127.0.0.1:57559 [500]: GET /api/v1/admin/trips?search=&status=&per_page=30
+[Wed May 13 13:34:20 2026] 127.0.0.1:57559 Closing
+[Wed May 13 13:34:20 2026] 127.0.0.1:61744 Accepted
+[Wed May 13 13:34:20 2026] 127.0.0.1:61744 [204]: OPTIONS /api/v1/trips?per_page=3&status=active
+[Wed May 13 13:34:20 2026] 127.0.0.1:61744 Closing
+[Wed May 13 13:34:20 2026] 127.0.0.1:51420 Accepted
+[Wed May 13 13:34:20 2026] 127.0.0.1:51420 [500]: GET /api/v1/trips?per_page=3&status=active
+[Wed May 13 13:34:20 2026] 127.0.0.1:51420 Closing
+[Wed May 13 13:34:56 2026] 127.0.0.1:60662 Accepted
+[Wed May 13 13:34:56 2026] 127.0.0.1:60662 [204]: OPTIONS /api/v1/admin/trips?search=&status=&per_page=30
+[Wed May 13 13:34:56 2026] 127.0.0.1:60662 Closing
+[Wed May 13 13:34:56 2026] 127.0.0.1:59580 Accepted
+[Wed May 13 13:34:56 2026] 127.0.0.1:59580 [500]: GET /api/v1/admin/trips?search=&status=&per_page=30
+[Wed May 13 13:34:56 2026] 127.0.0.1:59580 Closing
+[Wed May 13 13:34:56 2026] 127.0.0.1:52010 Accepted
+[Wed May 13 13:34:56 2026] 127.0.0.1:52010 [204]: OPTIONS /api/v1/trips?per_page=3&status=active
+[Wed May 13 13:34:56 2026] 127.0.0.1:52010 Closing
+[Wed May 13 13:34:56 2026] 127.0.0.1:54304 Accepted
+[Wed May 13 13:34:56 2026] 127.0.0.1:54304 [500]: GET /api/v1/trips?per_page=3&status=active
+[Wed May 13 13:34:56 2026] 127.0.0.1:54304 Closing
+[Wed May 13 13:35:09 2026] 127.0.0.1:63170 Accepted
+[Wed May 13 13:35:09 2026] 127.0.0.1:63170 [204]: OPTIONS /api/v1/admin/trips?search=&status=&per_page=30
+[Wed May 13 13:35:09 2026] 127.0.0.1:63170 Closing
+[Wed May 13 13:35:09 2026] 127.0.0.1:51981 Accepted
+[Wed May 13 13:35:09 2026] 127.0.0.1:51981 [500]: GET /api/v1/admin/trips?search=&status=&per_page=30
+[Wed May 13 13:35:09 2026] 127.0.0.1:51981 Closing
+[Wed May 13 13:35:09 2026] 127.0.0.1:50101 Accepted
+[Wed May 13 13:35:09 2026] 127.0.0.1:50101 [204]: OPTIONS /api/v1/trips?per_page=3&status=active
+[Wed May 13 13:35:09 2026] 127.0.0.1:50101 Closing
+[Wed May 13 13:35:09 2026] 127.0.0.1:57967 Accepted
+[Wed May 13 13:35:09 2026] 127.0.0.1:57967 [500]: GET /api/v1/trips?per_page=3&status=active
+[Wed May 13 13:35:09 2026] 127.0.0.1:57967 Closing
+[Wed May 13 13:38:43 2026] 127.0.0.1:62383 Accepted
+[Wed May 13 13:38:43 2026] 127.0.0.1:62383 [204]: OPTIONS /api/v1/auth/login
+[Wed May 13 13:38:43 2026] 127.0.0.1:62383 Closing
+[Wed May 13 13:38:43 2026] 127.0.0.1:56249 Accepted
+[Wed May 13 13:38:43 2026] 127.0.0.1:56249 [200]: POST /api/v1/auth/login
+[Wed May 13 13:38:43 2026] 127.0.0.1:56249 Closing
+[Wed May 13 13:38:43 2026] 127.0.0.1:56750 Accepted
+[Wed May 13 13:38:43 2026] 127.0.0.1:56750 [204]: OPTIONS /api/v1/trips?seats=1&sort_by=departure_time&per_page=20
+[Wed May 13 13:38:43 2026] 127.0.0.1:56750 Closing
+[Wed May 13 13:38:43 2026] 127.0.0.1:49673 Accepted
+[Wed May 13 13:38:43 2026] 127.0.0.1:49673 [500]: GET /api/v1/trips?seats=1&sort_by=departure_time&per_page=20
+[Wed May 13 13:38:43 2026] 127.0.0.1:49673 Closing
+[Wed May 13 13:38:57 2026] 127.0.0.1:56283 Accepted
+[Wed May 13 13:38:57 2026] 127.0.0.1:56283 [204]: OPTIONS /api/v1/trips?per_page=3&status=active
+[Wed May 13 13:38:57 2026] 127.0.0.1:56283 Closing
+[Wed May 13 13:38:57 2026] 127.0.0.1:63581 Accepted
+[Wed May 13 13:38:57 2026] 127.0.0.1:63581 [500]: GET /api/v1/trips?per_page=3&status=active
+[Wed May 13 13:38:57 2026] 127.0.0.1:63581 Closing
+[Wed May 13 13:39:03 2026] 127.0.0.1:62267 Accepted
+[Wed May 13 13:39:03 2026] 127.0.0.1:62267 [204]: OPTIONS /api/v1/trips?per_page=3&status=active
+[Wed May 13 13:39:03 2026] 127.0.0.1:62267 Closing
+[Wed May 13 13:39:03 2026] 127.0.0.1:55634 Accepted
+[Wed May 13 13:39:03 2026] 127.0.0.1:55634 [500]: GET /api/v1/trips?per_page=3&status=active
+[Wed May 13 13:39:03 2026] 127.0.0.1:55634 Closing
+[Wed May 13 13:39:04 2026] 127.0.0.1:64135 Accepted
+[Wed May 13 13:39:05 2026] 127.0.0.1:64135 [500]: GET /api/v1/trips?per_page=3&status=active
+[Wed May 13 13:39:05 2026] 127.0.0.1:64135 Closing
+[Wed May 13 13:39:15 2026] 127.0.0.1:65198 Accepted
+[Wed May 13 13:39:15 2026] 127.0.0.1:65198 [204]: OPTIONS /api/v1/trips?per_page=3&status=active
+[Wed May 13 13:39:15 2026] 127.0.0.1:65198 Closing
+[Wed May 13 13:39:15 2026] 127.0.0.1:51117 Accepted
+[Wed May 13 13:39:15 2026] 127.0.0.1:51117 [500]: GET /api/v1/trips?per_page=3&status=active
+[Wed May 13 13:39:15 2026] 127.0.0.1:51117 Closing
+[Wed May 13 15:41:06 2026] 127.0.0.1:56054 Accepted
+[Wed May 13 15:41:06 2026] 127.0.0.1:56054 [204]: OPTIONS /api/v1/trips?per_page=3&status=active
+[Wed May 13 15:41:06 2026] 127.0.0.1:56054 Closing
+[Wed May 13 15:41:06 2026] 127.0.0.1:51122 Accepted
+[Wed May 13 15:41:06 2026] 127.0.0.1:51122 [500]: GET /api/v1/trips?per_page=3&status=active
+[Wed May 13 15:41:06 2026] 127.0.0.1:51122 Closing
+[Wed May 13 15:42:21 2026] 127.0.0.1:59560 Accepted
+[Wed May 13 15:42:21 2026] 127.0.0.1:59560 [204]: OPTIONS /api/v1/users/me
+[Wed May 13 15:42:21 2026] 127.0.0.1:59560 Closing
+[Wed May 13 15:42:21 2026] 127.0.0.1:62127 Accepted
+[Wed May 13 15:42:21 2026] 127.0.0.1:62127 [401]: GET /api/v1/users/me
+[Wed May 13 15:42:21 2026] 127.0.0.1:62127 Closing
+[Wed May 13 15:42:21 2026] 127.0.0.1:54124 Accepted
+[Wed May 13 15:42:21 2026] 127.0.0.1:54124 [204]: OPTIONS /api/v1/auth/refresh
+[Wed May 13 15:42:21 2026] 127.0.0.1:54124 Closing
+[Wed May 13 15:42:21 2026] 127.0.0.1:53348 Accepted
+[Wed May 13 15:42:21 2026] 127.0.0.1:53348 [500]: POST /api/v1/auth/refresh
+[Wed May 13 15:42:21 2026] 127.0.0.1:53348 Closing
+[Wed May 13 15:44:57 2026] 127.0.0.1:63269 Accepted
+[Wed May 13 15:44:57 2026] 127.0.0.1:63269 [204]: OPTIONS /api/v1/trips?per_page=3&status=active
+[Wed May 13 15:44:57 2026] 127.0.0.1:63269 Closing
+[Wed May 13 15:44:57 2026] 127.0.0.1:53087 Accepted
+[Wed May 13 15:44:58 2026] 127.0.0.1:53087 [500]: GET /api/v1/trips?per_page=3&status=active
+[Wed May 13 15:44:58 2026] 127.0.0.1:53087 Closing
+[Wed May 13 15:54:57 2026] 127.0.0.1:64091 Accepted
+[Wed May 13 15:54:57 2026] 127.0.0.1:64091 [204]: OPTIONS /api/v1/notifications
+[Wed May 13 15:54:57 2026] 127.0.0.1:64091 Closing
+[Wed May 13 15:54:57 2026] 127.0.0.1:61742 Accepted
+[Wed May 13 15:54:57 2026] 127.0.0.1:61742 [401]: GET /api/v1/notifications
+[Wed May 13 15:54:57 2026] 127.0.0.1:61742 Closing
+[Wed May 13 15:54:57 2026] 127.0.0.1:59409 Accepted
+[Wed May 13 15:54:57 2026] 127.0.0.1:59409 [204]: OPTIONS /api/v1/auth/refresh
+[Wed May 13 15:54:57 2026] 127.0.0.1:59409 Closing
+[Wed May 13 15:54:57 2026] 127.0.0.1:58257 Accepted
+[Wed May 13 15:54:57 2026] 127.0.0.1:58257 [500]: POST /api/v1/auth/refresh
+[Wed May 13 15:54:57 2026] 127.0.0.1:58257 Closing

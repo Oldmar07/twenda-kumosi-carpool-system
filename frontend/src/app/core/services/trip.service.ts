@@ -24,8 +24,8 @@ export class TripService {
     );
   }
 
-  getTripById(id: number): Observable<Trip> {
-    return this.http.get<{ data: Trip } | Trip>(`${this.API}/trips/${id}`).pipe(map(res => this.normalizeTrip(this.unwrap<Trip>(res) as any)));
+  getTripById(id: number | string): Observable<Trip> {
+    return this.http.get<{ data: Trip } | Trip>(`${this.API}/trips/${encodeURIComponent(String(id))}`).pipe(map(res => this.normalizeTrip(this.unwrap<Trip>(res) as any)));
   }
 
   getPopularTrips(): Observable<Trip[]> {
@@ -60,7 +60,9 @@ export class TripService {
   }
 
   cancelTrip(id: number): Observable<Trip> {
-    return this.http.post<{ data: Trip } | Trip>(`${this.API}/trips/${id}/cancel`, {}).pipe(map(res => this.unwrap<Trip>(res)));
+    return this.http.post<{ data: Trip } | Trip>(`${this.API}/trips/${id}/cancel`, {}).pipe(
+      map(res => this.normalizeTrip(this.unwrap<Trip>(res) as any))
+    );
   }
 
   startTrip(id: number): Observable<Trip> {
@@ -68,11 +70,15 @@ export class TripService {
   }
 
   completeTrip(id: number): Observable<Trip> {
-    return this.http.post<Trip>(`${this.API}/driver/trips/${id}/complete`, {});
+    return this.http.post<{ data: Trip } | Trip>(`${this.API}/trips/${id}/complete`, {}).pipe(
+      map(res => this.normalizeTrip(this.unwrap<Trip>(res) as any))
+    );
   }
 
-  getTripPassengers(tripId: number): Observable<Booking[]> {
-    return this.http.get<Booking[]>(`${this.API}/driver/trips/${tripId}/passengers`);
+  getTripPassengers(tripId: number | string): Observable<Booking[]> {
+    return this.http.get<PaginatedResponse<Booking>>(`${this.API}/bookings`, { params: { trip_id: String(tripId), per_page: 100 } as any }).pipe(
+      map(res => res.data.map(booking => this.normalizeBooking(booking as any)))
+    );
   }
 
   // Passenger
@@ -101,13 +107,18 @@ export class TripService {
       .pipe(map(res => this.unwrap<Booking>(res)));
   }
 
+  rejectPassenger(bookingId: number): Observable<Booking> {
+    return this.http.post<{ data: Booking } | Booking>(`${this.API}/bookings/${bookingId}/reject`, {})
+      .pipe(map(res => this.unwrap<Booking>(res)));
+  }
+
   private normalizeBooking(raw: any): Booking {
     const statusMap: Record<string, Booking['status']> = {
       accepted: 'confirmed',
       pending: 'pending',
       cancelled: 'cancelled',
       completed: 'completed',
-      rejected: 'cancelled'
+      rejected: 'rejected'
     };
 
     return {
@@ -117,6 +128,7 @@ export class TripService {
       status: statusMap[raw.status] || raw.status,
       trip: raw.trip ? this.normalizeTrip(raw.trip) : {
         id: Number(raw.trip_id || 0),
+        uuid: raw.trip_uuid,
         driver_id: Number(raw.driver_id || 0),
         origin: raw.origin_address || raw.origin || '',
         destination: raw.dest_address || raw.destination || '',
@@ -124,9 +136,10 @@ export class TripService {
         seats_available: 0,
         seats_total: 0,
         price: Number(raw.price_per_seat || 0),
-        status: 'active',
+        status: this.normalizeTripStatus(raw.trip_status || 'scheduled'),
         driver: raw.driver || {
           id: Number(raw.driver_id || 0),
+          uuid: raw.driver_uuid,
           name: raw.driver_name || 'Motorista',
           email: '',
           role: 'driver'
@@ -137,7 +150,8 @@ export class TripService {
         name: raw.passenger_name || 'Passageiro',
         email: '',
         role: 'passenger',
-        avatar: raw.passenger_avatar
+        avatar: raw.passenger_avatar,
+        phone: raw.passenger_phone
       }
     };
   }
@@ -150,7 +164,6 @@ export class TripService {
     const departure = raw.departure_time?.includes('T')
       ? raw.departure_time
       : `${raw.departure_date || ''}T${raw.departure_time || '00:00:00'}`;
-
     return {
       ...raw,
       origin: raw.origin || raw.origin_address || raw.origin_city || '',
@@ -164,8 +177,10 @@ export class TripService {
       origin_lng: raw.origin_lng !== null && raw.origin_lng !== undefined ? Number(raw.origin_lng) : undefined,
       destination_lat: raw.destination_lat ?? raw.dest_lat,
       destination_lng: raw.destination_lng ?? raw.dest_lng,
+      status: this.normalizeTripStatus(raw.status),
       driver: raw.driver || {
         id: Number(raw.driver_id || 0),
+        uuid: raw.driver_uuid,
         name: raw.driver_name || 'Motorista',
         email: '',
         role: 'driver',
@@ -182,20 +197,34 @@ export class TripService {
     } as Trip;
   }
 
+  private normalizeTripStatus(status?: string): Trip['status'] {
+    return ({
+      scheduled: 'scheduled',
+      in_progress: 'ongoing',
+      active: 'active',
+      ongoing: 'ongoing',
+      completed: 'completed',
+      cancelled: 'cancelled',
+      pending: 'pending'
+    } as Record<string, Trip['status']>)[status || ''] || 'scheduled';
+  }
+
   private toBackendTrip(data: Partial<Trip>): Record<string, unknown> {
     const departure = data.departure_time ? new Date(data.departure_time) : null;
     const date = data.departure_date || (departure && !Number.isNaN(departure.getTime()) ? data.departure_time!.slice(0, 10) : undefined);
     const time = departure && !Number.isNaN(departure.getTime()) ? data.departure_time!.slice(11, 16) : undefined;
     const amenities = (data as any).amenities || {};
     const smokingAllowed = (data as any).smoking_allowed ?? (amenities.smoking === true ? 0 : 1);
+    const originAddress = this.limitText(data.origin_address || data.origin, 255);
+    const destAddress = this.limitText(data.dest_address || data.destination, 255);
 
     return {
-      origin_address: data.origin_address || data.origin,
-      origin_city: data.origin_city || data.origin,
+      origin_address: originAddress,
+      origin_city: this.cityFrom(data.origin_city || originAddress),
       origin_lat: data.origin_lat,
       origin_lng: data.origin_lng,
-      dest_address: data.dest_address || data.destination,
-      dest_city: data.dest_city || data.destination,
+      dest_address: destAddress,
+      dest_city: this.cityFrom(data.dest_city || destAddress),
       dest_lat: data.dest_lat ?? data.destination_lat,
       dest_lng: data.dest_lng ?? data.destination_lng,
       departure_date: date,
@@ -216,5 +245,18 @@ export class TripService {
       distance_km: data.distance_km,
       duration_minutes: data.duration_minutes ?? data.duration_min
     };
+  }
+
+  private cityFrom(value?: string): string | undefined {
+    const text = String(value || '').trim();
+    if (!text) return undefined;
+    const parts = text.split(',').map(part => part.trim()).filter(Boolean);
+    const city = parts.find(part => !/^\d+$/.test(part)) || parts[0] || text;
+    return this.limitText(city, 100);
+  }
+
+  private limitText(value: unknown, max: number): string | undefined {
+    const text = String(value || '').trim();
+    return text ? text.slice(0, max) : undefined;
   }
 }

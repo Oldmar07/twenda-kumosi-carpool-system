@@ -1,10 +1,10 @@
 import {
   DomRendererFactory2
-} from "./chunk-HJG46ZZ3.js";
-import "./chunk-THFPKOZ7.js";
+} from "./chunk-6MZBRZ54.js";
+import "./chunk-ZEGHIHRZ.js";
 import {
   DOCUMENT
-} from "./chunk-S5MQ5EBI.js";
+} from "./chunk-RU5QBMYY.js";
 import {
   ANIMATION_MODULE_TYPE,
   ChangeDetectionScheduler,
@@ -18,10 +18,10 @@ import {
   setClassMetadata,
   ɵɵdefineInjectable,
   ɵɵinvalidFactory
-} from "./chunk-3NY34RAC.js";
-import "./chunk-6O77X5R6.js";
-import "./chunk-ITNSOF2D.js";
-import "./chunk-7DGIAWOM.js";
+} from "./chunk-2DXLVW4Q.js";
+import "./chunk-LFVCTHGI.js";
+import "./chunk-4RMHXXWK.js";
+import "./chunk-AJN3JCM6.js";
 import "./chunk-WDMUDEB6.js";
 
 // node_modules/@angular/platform-browser/fesm2022/animations/async.mjs
@@ -50,7 +50,7 @@ var AsyncAnimationRendererFactory = class _AsyncAnimationRendererFactory {
    * @internal
    */
   loadImpl() {
-    const moduleImpl = this.moduleImpl ?? import("./browser-RRAC2553.js");
+    const moduleImpl = this.moduleImpl ?? import("./browser-3FK2RTQI.js");
     return moduleImpl.catch((e) => {
       throw new RuntimeError(5300, (typeof ngDevMode === "undefined" || ngDevMode) && "Async loading for animations package was enabled, but loading failed. Angular falls back to using regular rendering. No animations will be displayed and their styles won't be applied.");
     }).then(({

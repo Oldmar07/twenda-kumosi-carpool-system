@@ -4,6 +4,7 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
 import { AuthService } from '../../../core/services/auth.service';
 import { ThemeService } from '../../../core/services/theme.service';
+import { environment } from '../../../../environments/environment';
 
 @Component({
   selector: 'app-navbar',
@@ -22,10 +23,11 @@ import { ThemeService } from '../../../core/services/theme.service';
       border-bottom: 1px solid var(--border-default);
       display: flex;
       align-items: center;
-      padding: 0 var(--space-8);
+      padding: 0 clamp(12px, 2vw, var(--space-8));
       z-index: var(--z-navbar);
-      gap: var(--space-4);
+      gap: var(--space-3);
       transition: left var(--transition-base);
+      overflow: hidden;
 
       &.collapsed { left: var(--sidebar-collapsed); }
       &.no-sidebar { left: 0; }
@@ -36,15 +38,23 @@ import { ThemeService } from '../../../core/services/theme.service';
     .nav-title {
       font-family: var(--font-display);
       font-weight: 600;
-      font-size: 1.1rem;
+      font-size: clamp(0.95rem, 1.8vw, 1.1rem);
       color: var(--text-primary);
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      flex: 1 1 auto;
+
+      @media (max-width: 768px) { display: none; }
     }
 
     .brand-link {
       display: inline-flex;
       align-items: center;
-      min-width: 282px;
-      height: 74px;
+      flex: 0 1 214px;
+      min-width: 156px;
+      height: 64px;
       text-decoration: none;
       border-radius: var(--radius-md);
       padding: 4px 8px;
@@ -57,16 +67,17 @@ import { ThemeService } from '../../../core/services/theme.service';
 
       img {
         display: block;
-        width: 268px;
-        max-width: 38vw;
-        height: 68px;
+        width: 198px;
+        max-width: 28vw;
+        height: 56px;
         object-fit: contain;
         object-position: left center;
       }
 
       @media (max-width: 560px) {
         min-width: auto;
-        img { width: 188px; height: 56px; }
+        flex-basis: 126px;
+        img { width: 120px; height: 48px; }
       }
     }
 
@@ -75,6 +86,10 @@ import { ThemeService } from '../../../core/services/theme.service';
       display: flex;
       align-items: center;
       gap: var(--space-3);
+      min-width: 0;
+      flex: 0 0 auto;
+
+      @media (max-width: 640px) { gap: var(--space-2); }
     }
 
     .icon-btn {
@@ -106,6 +121,9 @@ import { ThemeService } from '../../../core/services/theme.service';
       background: var(--bg-surface);
       cursor: pointer;
       transition: all var(--transition-fast);
+      min-width: 0;
+      max-width: 220px;
+      overflow: hidden;
 
       &:hover { border-color: var(--border-strong); box-shadow: var(--shadow-sm); }
 
@@ -119,7 +137,13 @@ import { ThemeService } from '../../../core/services/theme.service';
         white-space: nowrap;
       }
 
-      @media (max-width: 480px) { .user-name { display: none; } }
+      > svg { flex-shrink: 0; }
+
+      @media (max-width: 640px) {
+        max-width: 64px;
+        padding-right: 6px;
+        .user-name, > svg { display: none; }
+      }
     }
 
     .hamburger {
@@ -205,7 +229,7 @@ import { ThemeService } from '../../../core/services/theme.service';
           <a class="user-menu" [routerLink]="profileLink()" title="Meu perfil">
             <div class="avatar avatar--sm">
               @if (auth.currentUser()?.avatar) {
-                <img [src]="auth.currentUser()?.avatar" [alt]="auth.currentUser()?.name">
+                <img [src]="avatarSrc(auth.currentUser()?.avatar)" [alt]="auth.currentUser()?.name">
               } @else {
                 {{ getInitials(auth.currentUser()?.name) }}
               }
@@ -236,6 +260,10 @@ export class NavbarComponent {
   }
 
   onMenuToggle(): void {
+    if (window.innerWidth <= 768) {
+      this.themeService.toggleMobileSidebar();
+      return;
+    }
     this.themeService.toggleSidebar();
   }
 
@@ -253,5 +281,12 @@ export class NavbarComponent {
     return this.themeService.isDark()
       ? 'assets/twenda_kumosi_logo.png'
       : 'assets/twenda_kumosi_logo_black_text.png';
+  }
+
+  avatarSrc(avatar?: string): string {
+    if (!avatar) return '';
+    if (/^https?:\/\//i.test(avatar) || avatar.startsWith('data:')) return avatar;
+    const apiRoot = environment.apiUrl.replace(/\/api\/v1\/?$/, '');
+    return `${apiRoot}/${avatar.replace(/^\/+/, '')}`;
   }
 }

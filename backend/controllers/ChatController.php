@@ -34,6 +34,6 @@ class ChatController
     {
         $user = AuthMiddleware::user();
         $data = Sanitizer::requestBody();
-        Response::created($this->chat->send($key, (int)$user['id']), 'Mensagem enviada.');
+        Response::created($this->chat->send($key, (int)$user['id'], $data), 'Mensagem enviada.');
     }
 }

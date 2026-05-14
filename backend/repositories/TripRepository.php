@@ -16,7 +16,7 @@ class TripRepository
     public function findById(int $id): ?array
     {
         $stmt = $this->db->prepare('
-            SELECT t.*, u.name AS driver_name, u.avatar AS driver_avatar,
+            SELECT t.*, u.uuid AS driver_uuid, u.name AS driver_name, u.avatar AS driver_avatar,
                    u.average_rating AS driver_rating, u.total_trips AS driver_total_trips,
                    u.cancellation_rate AS driver_cancellation_rate,
                    u.email_verified, u.phone_verified, u.identity_verified,
@@ -32,7 +32,7 @@ class TripRepository
     public function findByUuid(string $uuid): ?array
     {
         $stmt = $this->db->prepare('
-            SELECT t.*, u.name AS driver_name, u.avatar AS driver_avatar,
+            SELECT t.*, u.uuid AS driver_uuid, u.name AS driver_name, u.avatar AS driver_avatar,
                    u.average_rating AS driver_rating, u.total_trips AS driver_total_trips,
                    u.cancellation_rate AS driver_cancellation_rate,
                    u.email_verified, u.phone_verified, u.identity_verified,
@@ -202,7 +202,7 @@ class TripRepository
         $params[] = $offset;
 
         $stmt = $this->db->prepare("
-            SELECT t.*, u.name AS driver_name, u.avatar AS driver_avatar,
+            SELECT t.*, u.uuid AS driver_uuid, u.name AS driver_name, u.avatar AS driver_avatar,
                    u.average_rating AS driver_rating, u.total_trips AS driver_total_trips,
                    u.cancellation_rate AS driver_cancellation_rate,
                    u.email_verified, u.phone_verified, u.identity_verified,

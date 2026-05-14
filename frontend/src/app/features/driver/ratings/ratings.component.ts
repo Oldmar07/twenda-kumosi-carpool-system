@@ -2,6 +2,7 @@ import { Component, OnInit, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReviewService } from '../../../core/services/review.service';
 import { ThemeService } from '../../../core/services/theme.service';
+import { AuthService } from '../../../core/services/auth.service';
 import { Review } from '../../../core/models';
 import { NavbarComponent } from '../../../shared/components/navbar/navbar.component';
 import { SidebarComponent } from '../../../shared/components/sidebar/sidebar.component';
@@ -20,21 +21,29 @@ import { SidebarComponent } from '../../../shared/components/sidebar/sidebar.com
           <section class="rating-hero">
             <div class="rating-score">{{ averageRating() }}</div>
             <div>
-              <span class="stars text-2xl">★★★★★</span>
+              <span class="stars text-2xl">{{ stars(Math.round(Number(averageRating()))) }}</span>
               <h1>Reputacao do motorista</h1>
               <p>Feedback dos passageiros, confianca e qualidade das viagens.</p>
             </div>
           </section>
+
+          @if (!reviews().length) {
+            <div class="empty-state card">
+              <div class="empty-state__icon">★</div>
+              <div class="empty-state__title">Sem avaliacoes ainda</div>
+              <div class="empty-state__message">Quando passageiros avaliarem as suas viagens, o feedback aparece aqui.</div>
+            </div>
+          }
 
           <div class="cards-grid">
             @for (review of reviews(); track review.id) {
               <article class="review-card">
                 <div class="review-head">
                   <div class="avatar avatar--md">{{ initials(review.reviewer?.name || 'Passageiro') }}</div>
-                  <div><strong>{{ review.reviewer?.name || 'Passageiro' }}</strong><span>Viagem #{{ review.trip_id }}</span></div>
+                  <div><strong>{{ review.reviewer?.name || 'Passageiro' }}</strong><span>{{ review.created_at | date:'dd/MM/yyyy HH:mm' }}</span></div>
                   <span class="stars">{{ stars(review.rating) }}</span>
                 </div>
-                <p>{{ review.comment }}</p>
+                <p>{{ review.comment || 'Sem comentario.' }}</p>
               </article>
             }
           </div>
@@ -55,17 +64,36 @@ import { SidebarComponent } from '../../../shared/components/sidebar/sidebar.com
 export class RatingsComponent implements OnInit {
   theme = inject(ThemeService);
   private api = inject(ReviewService);
+  auth = inject(AuthService);
   reviews = signal<Review[]>([]);
+  Math = Math;
+  Number = Number;
 
   ngOnInit(): void {
-    this.api.getMyReviews().subscribe({ next: response => this.reviews.set(response.data), error: () => this.reviews.set([]) });
+    this.auth.me().subscribe({ error: () => undefined });
+    const userUuid = this.auth.currentUser()?.uuid;
+    if (!userUuid) {
+      this.reviews.set([]);
+      return;
+    }
+    this.api.getUserRatings(userUuid).subscribe({
+      next: response => this.reviews.set(response.data),
+      error: () => this.reviews.set([])
+    });
   }
 
-  initials(name: string): string { return name.split(' ').map(part => part[0]).slice(0, 2).join('').toUpperCase(); }
-  stars(count: number): string { return '★★★★★'.slice(0, count); }
+  initials(name: string): string {
+    return name.split(' ').map(part => part[0]).slice(0, 2).join('').toUpperCase();
+  }
+
+  stars(count: number): string {
+    return '★★★★★'.slice(0, Math.max(0, Math.min(5, count)));
+  }
 
   averageRating(): string {
-    const ratings = this.reviews().map(review => review.rating);
+    const userAverage = Number(this.auth.currentUser()?.average_rating || this.auth.currentUser()?.rating || 0);
+    if (userAverage) return userAverage.toFixed(1);
+    const ratings = this.reviews().map(review => review.rating).filter(Boolean);
     return ratings.length ? (ratings.reduce((sum, rating) => sum + rating, 0) / ratings.length).toFixed(1) : '0.0';
   }
 }

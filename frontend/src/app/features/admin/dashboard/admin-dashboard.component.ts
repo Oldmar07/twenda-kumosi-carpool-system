@@ -1,8 +1,11 @@
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, DestroyRef, OnInit, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { BaseChartDirective } from 'ng2-charts';
 import { ChartConfiguration } from 'chart.js';
+import { timer } from 'rxjs';
+import { switchMap } from 'rxjs/operators';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { AdminService } from '../../../core/services/admin.service';
 import { ThemeService } from '../../../core/services/theme.service';
 import { AdminStats } from '../../../core/models';
@@ -112,6 +115,7 @@ import { SidebarComponent } from '../../../shared/components/sidebar/sidebar.com
 export class AdminDashboardComponent implements OnInit {
   theme = inject(ThemeService);
   private admin = inject(AdminService);
+  private destroyRef = inject(DestroyRef);
   stats = signal<AdminStats | null>(null);
   loading = signal(true);
   skeleton = [1,2,3,4,5,6,7,8];
@@ -131,8 +135,11 @@ export class AdminDashboardComponent implements OnInit {
   };
 
   ngOnInit(): void {
-    this.admin.getStats().subscribe({
-      next: stats => { this.stats.set(stats); this.loading.set(false); },
+    timer(0, 30000).pipe(
+      switchMap(() => this.admin.getStats()),
+      takeUntilDestroyed(this.destroyRef)
+    ).subscribe({
+      next: stats => { this.stats.set(stats); this.updateCharts(stats); this.loading.set(false); },
       error: () => { this.stats.set(this.emptyStats()); this.loading.set(false); }
     });
   }
@@ -140,14 +147,14 @@ export class AdminDashboardComponent implements OnInit {
   statCards() {
     const s = this.stats() || this.emptyStats();
     return [
-      { label:'Total utilizadores', value:s.total_users.toLocaleString('pt-AO'), icon:'U', change:'+8.2%', kind:'stat-card--blue', bg:'var(--info-bg)', color:'var(--info)' },
-      { label:'Total viagens', value:s.total_trips.toLocaleString('pt-AO'), icon:'T', change:'+14%', kind:'stat-card--orange', bg:'rgba(255,213,0,.16)', color:'var(--brand-primary)' },
-      { label:'Viagens do dia', value:s.trips_today, icon:'D', change:'+6%', kind:'stat-card--green', bg:'var(--success-bg)', color:'var(--success)' },
-      { label:'Viagens do mes', value:s.trips_month, icon:'M', change:'+18%', kind:'stat-card--gold', bg:'rgba(244,162,97,.12)', color:'var(--brand-gold)' },
-      { label:'Faturamento diario', value:s.revenue_today.toLocaleString('pt-AO') + ' Kz', icon:'Kz', change:'+11%', kind:'stat-card--green', bg:'var(--success-bg)', color:'var(--success)' },
-      { label:'Faturamento mensal', value:s.revenue_month.toLocaleString('pt-AO') + ' Kz', icon:'Kz', change:'+21%', kind:'stat-card--orange', bg:'rgba(255,213,0,.16)', color:'var(--brand-primary)' },
+      { label:'Total utilizadores', value:s.total_users.toLocaleString('pt-AO'), icon:'U', change:'registados', kind:'stat-card--blue', bg:'var(--info-bg)', color:'var(--info)' },
+      { label:'Total viagens', value:s.total_trips.toLocaleString('pt-AO'), icon:'T', change:'base real', kind:'stat-card--orange', bg:'rgba(255,213,0,.16)', color:'var(--brand-primary)' },
+      { label:'Viagens do dia', value:s.trips_today, icon:'D', change:'hoje', kind:'stat-card--green', bg:'var(--success-bg)', color:'var(--success)' },
+      { label:'Viagens do mes', value:s.trips_month, icon:'M', change:'mes atual', kind:'stat-card--gold', bg:'rgba(244,162,97,.12)', color:'var(--brand-gold)' },
+      { label:'Faturamento diario', value:s.revenue_today.toLocaleString('pt-AO') + ' Kz', icon:'Kz', change:'pagamentos reais', kind:'stat-card--green', bg:'var(--success-bg)', color:'var(--success)' },
+      { label:'Faturamento mensal', value:s.revenue_month.toLocaleString('pt-AO') + ' Kz', icon:'Kz', change:'mes atual', kind:'stat-card--orange', bg:'rgba(255,213,0,.16)', color:'var(--brand-primary)' },
       { label:'Usuarios online', value:s.online_users, icon:'ON', change:'agora', kind:'stat-card--blue', bg:'var(--info-bg)', color:'var(--info)' },
-      { label:'Motoristas ativos', value:s.active_drivers, icon:'DR', change:'+4%', kind:'stat-card--gold', bg:'rgba(244,162,97,.12)', color:'var(--brand-gold)' }
+      { label:'Motoristas ativos', value:s.active_drivers, icon:'DR', change:'ativos', kind:'stat-card--gold', bg:'rgba(244,162,97,.12)', color:'var(--brand-gold)' }
     ];
   }
 
@@ -158,5 +165,24 @@ export class AdminDashboardComponent implements OnInit {
 
   private emptyStats(): AdminStats {
     return { total_users:0,total_drivers:0,total_passengers:0,users_today:0,online_users:0,active_drivers:0,total_trips:0,trips_today:0,trips_month:0,ongoing_trips:0,revenue_today:0,revenue_month:0,revenue_total:0,top_routes:[],daily_stats:[],monthly_stats:[] };
+  }
+
+  private updateCharts(stats: AdminStats): void {
+    const monthly = stats.monthly_stats || [];
+    const labels = monthly.map(item => item.month);
+    this.revenueChart.data = {
+      labels,
+      datasets: [
+        { ...this.revenueChart.data.datasets[0], data: monthly.map(item => item.trips) },
+        { ...this.revenueChart.data.datasets[1], data: monthly.map(item => Math.round(item.revenue / 1000)) }
+      ]
+    };
+    this.usersChart.data = {
+      labels: ['Passageiros','Motoristas','Admins'],
+      datasets: [{
+        ...this.usersChart.data.datasets[0],
+        data: [stats.total_passengers, stats.total_drivers, Math.max(0, stats.total_users - stats.total_passengers - stats.total_drivers)]
+      }]
+    };
   }
 }

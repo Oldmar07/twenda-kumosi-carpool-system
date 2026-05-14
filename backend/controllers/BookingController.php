@@ -28,7 +28,10 @@ class BookingController
     public function index(): void
     {
         $user    = AuthMiddleware::user();
-        $filters = ['status' => Sanitizer::string($_GET['status'] ?? '')];
+        $filters = [
+            'status' => Sanitizer::string($_GET['status'] ?? ''),
+            'trip_id' => isset($_GET['trip_id']) && $_GET['trip_id'] !== '' ? (int)$_GET['trip_id'] : 0,
+        ];
 
         if ($user['role'] === 'passenger') {
             $filters['passenger_id'] = $user['id'];
@@ -64,8 +67,8 @@ class BookingController
     {
         $user = AuthMiddleware::user();
 
-        if ($user['role'] === 'driver') {
-            Response::forbidden('Motoristas não podem reservar viagens.');
+        if ($user['role'] !== 'passenger') {
+            Response::forbidden('Apenas passageiros podem reservar viagens.');
         }
 
         $data = Sanitizer::requestBody();

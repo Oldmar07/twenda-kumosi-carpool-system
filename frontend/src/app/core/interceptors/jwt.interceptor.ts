@@ -45,7 +45,12 @@ export const jwtInterceptor: HttpInterceptorFn = (req, next) => {
       }
 
       if (error.status === 0) {
-        toast.error('Sem conexão', 'Verifique a sua ligação à internet.');
+        const isBrowserOffline = typeof navigator !== 'undefined' && navigator.onLine === false;
+        if (isBrowserOffline) {
+          toast.error('Sem conexão', 'Verifique a sua ligação à internet.');
+        } else {
+          toast.error('Servidor indisponível', 'Não foi possível contactar a API. Verifique se o backend está ligado.');
+        }
       }
 
       if (error.status >= 500) {

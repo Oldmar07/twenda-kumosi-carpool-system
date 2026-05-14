@@ -337,26 +337,28 @@ export class CreateTripComponent implements OnInit, AfterViewInit, OnDestroy {
       this.tripForm.markAllAsTouched();
       return;
     }
-    if (!this.selectedOrigin || !this.selectedDestination) {
-      this.toast.warning('Rota incompleta', 'Selecione origem e destino a partir das sugestões.');
-      return;
-    }
-
     this.loading.set(true);
     const { ac, music, luggage, wifi, pets, smoking, stops, ...data } = this.tripForm.value;
-    console.info('[CreateTrip] payload draft', { ...data, stops, origin: this.selectedOrigin, destination: this.selectedDestination });
-    this.tripService.createTrip({
+    const payload: any = {
       ...data,
-      origin_lat: this.selectedOrigin.lat,
-      origin_lng: this.selectedOrigin.lng,
-      destination_lat: this.selectedDestination.lat,
-      destination_lng: this.selectedDestination.lng,
-      distance_km: Number.parseFloat(this.estimatedDistance()),
-      duration_minutes: Number.parseInt(this.estimatedDuration(), 10),
       seats_total: data.seats_available,
       stops: stops ? String(stops).split(',').map(stop => stop.trim()).filter(Boolean) : [],
       amenities: { ac, music, luggage, wifi, pets, smoking }
-    } as any).subscribe({
+    };
+    if (this.selectedOrigin) {
+      payload.origin_lat = this.selectedOrigin.lat;
+      payload.origin_lng = this.selectedOrigin.lng;
+    }
+    if (this.selectedDestination) {
+      payload.destination_lat = this.selectedDestination.lat;
+      payload.destination_lng = this.selectedDestination.lng;
+    }
+    const distance = Number.parseFloat(this.estimatedDistance());
+    const duration = Number.parseInt(this.estimatedDuration(), 10);
+    if (Number.isFinite(distance)) payload.distance_km = distance;
+    if (Number.isFinite(duration)) payload.duration_minutes = duration;
+
+    this.tripService.createTrip(payload).subscribe({
       next: () => {
         this.toast.success('Viagem publicada', 'A sua viagem está agora disponível.');
         this.router.navigate(['/driver/dashboard']);
@@ -364,9 +366,18 @@ export class CreateTripComponent implements OnInit, AfterViewInit, OnDestroy {
       error: err => {
         console.error('[CreateTrip] API error', err);
         this.loading.set(false);
-        this.toast.error('Erro', err.error?.message || err.error?.error || 'Não foi possível criar a viagem.');
+        this.toast.error('Erro', this.apiErrorMessage(err));
       }
     });
+  }
+
+  private apiErrorMessage(err: any): string {
+    const errors = err?.error?.errors;
+    if (errors && typeof errors === 'object') {
+      const first = Object.values(errors)[0];
+      return Array.isArray(first) ? String(first[0]) : String(first);
+    }
+    return err?.error?.message || err?.error?.error || 'Não foi possível criar a viagem.';
   }
 
   private initMap(): void {

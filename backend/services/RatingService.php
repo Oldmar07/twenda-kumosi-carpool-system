@@ -38,7 +38,7 @@ class RatingService
         $isDriver    = (int)$trip['driver_id'] === (int)$rater['id'];
         $isPassenger = $this->db->prepare(
             "SELECT COUNT(*) FROM bookings
-             WHERE trip_id = ? AND passenger_id = ? AND status = 'completed'"
+             WHERE trip_id = ? AND passenger_id = ? AND status IN ('accepted', 'completed')"
         );
         $isPassenger->execute([(int)$trip['id'], (int)$rater['id']]);
         $passengerParticipated = (int)$isPassenger->fetchColumn() > 0;

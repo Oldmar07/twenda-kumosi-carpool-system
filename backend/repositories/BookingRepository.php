@@ -17,14 +17,16 @@ class BookingRepository
     {
         $stmt = $this->db->prepare('
             SELECT b.*,
-                   t.origin_address, t.dest_address, t.departure_date,
+                   t.uuid AS trip_uuid, t.origin_address, t.dest_address, t.departure_date, t.status AS trip_status,
                    t.departure_time, t.price_per_seat, t.driver_id,
                    p.name AS passenger_name, p.avatar AS passenger_avatar,
-                   d.name AS driver_name
+                   d.uuid AS driver_uuid, d.name AS driver_name,
+                   r.score AS rating_score, r.comment AS rating_comment
             FROM bookings b
             JOIN trips   t ON t.id = b.trip_id
             JOIN users   p ON p.id = b.passenger_id
             JOIN users   d ON d.id = t.driver_id
+            LEFT JOIN ratings r ON r.trip_id = t.id AND r.rater_id = b.passenger_id AND r.rated_id = t.driver_id
             WHERE b.id = ?
         ');
         $stmt->execute([$id]);
@@ -39,14 +41,16 @@ class BookingRepository
 
         $stmt = $this->db->prepare('
             SELECT b.*,
-                   t.origin_address, t.dest_address, t.departure_date,
+                   t.uuid AS trip_uuid, t.origin_address, t.dest_address, t.departure_date, t.status AS trip_status,
                    t.departure_time, t.price_per_seat, t.driver_id,
                    p.name AS passenger_name, p.avatar AS passenger_avatar,
-                   d.name AS driver_name
+                   d.uuid AS driver_uuid, d.name AS driver_name,
+                   r.score AS rating_score, r.comment AS rating_comment
             FROM bookings b
             JOIN trips   t ON t.id = b.trip_id
             JOIN users   p ON p.id = b.passenger_id
             JOIN users   d ON d.id = t.driver_id
+            LEFT JOIN ratings r ON r.trip_id = t.id AND r.rater_id = b.passenger_id AND r.rated_id = t.driver_id
             WHERE b.uuid = ?
         ');
         $stmt->execute([$uuid]);
@@ -117,6 +121,10 @@ class BookingRepository
             $where[]  = 't.driver_id = ?';
             $params[] = $filters['driver_id'];
         }
+        if (!empty($filters['trip_id'])) {
+            $where[]  = 'b.trip_id = ?';
+            $params[] = $filters['trip_id'];
+        }
         if (!empty($filters['status'])) {
             $where[]  = 'b.status = ?';
             $params[] = $filters['status'];
@@ -135,12 +143,16 @@ class BookingRepository
 
         $stmt = $this->db->prepare("
             SELECT b.*,
-                   t.origin_address, t.dest_address, t.departure_date, t.departure_time,
-                   t.driver_id, d.name AS driver_name, p.name AS passenger_name
+                   t.uuid AS trip_uuid, t.origin_address, t.dest_address, t.departure_date, t.departure_time, t.status AS trip_status,
+                   t.driver_id, d.uuid AS driver_uuid, d.name AS driver_name, d.avatar AS driver_avatar,
+                   p.name AS passenger_name, p.email AS passenger_email, p.phone AS passenger_phone,
+                   p.avatar AS passenger_avatar,
+                   r.score AS rating_score, r.comment AS rating_comment
             FROM bookings b
             JOIN trips t ON t.id = b.trip_id
             JOIN users d ON d.id = t.driver_id
             JOIN users p ON p.id = b.passenger_id
+            LEFT JOIN ratings r ON r.trip_id = t.id AND r.rater_id = b.passenger_id AND r.rated_id = t.driver_id
             $whereStr
             ORDER BY b.created_at DESC
             LIMIT ? OFFSET ?

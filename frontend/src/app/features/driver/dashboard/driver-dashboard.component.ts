@@ -1,13 +1,16 @@
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, DestroyRef, OnInit, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
+import { forkJoin, of, timer } from 'rxjs';
+import { switchMap } from 'rxjs/operators';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { AuthService } from '../../../core/services/auth.service';
 import { TripService } from '../../../core/services/trip.service';
 import { ReviewService } from '../../../core/services/review.service';
 import { ThemeService } from '../../../core/services/theme.service';
 import { NavbarComponent } from '../../../shared/components/navbar/navbar.component';
 import { SidebarComponent } from '../../../shared/components/sidebar/sidebar.component';
-import { Trip, DriverEarnings } from '../../../core/models';
+import { Trip, DriverEarnings, Review } from '../../../core/models';
 
 @Component({
   selector: 'app-driver-dashboard',
@@ -207,7 +210,7 @@ import { Trip, DriverEarnings } from '../../../core/models';
               </div>
               <div class="stat-value">{{ earnings()?.today | number:'1.0-0' }} Kz</div>
               <div class="stat-label">Ganhos hoje</div>
-              <div class="stat-change stat-change--up">↑ 12% vs ontem</div>
+              <div class="stat-change stat-change--up">dados reais</div>
             </div>
             <div class="stat-card stat-card--green">
               <div class="stat-icon" style="background:var(--success-bg);color:var(--success)">
@@ -227,7 +230,7 @@ import { Trip, DriverEarnings } from '../../../core/models';
               <div class="stat-icon" style="background:rgba(244,162,97,0.12);color:var(--brand-gold)">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8-6.2-3.3L5.8 21 7 14.2 2 9.3l6.9-1L12 2z"/></svg>
               </div>
-              <div class="stat-value">{{ auth.currentUser()?.rating?.toFixed(1) || '5.0' }}</div>
+              <div class="stat-value">{{ averageRating() }}</div>
               <div class="stat-label">Avaliação média</div>
             </div>
           </div>
@@ -250,7 +253,7 @@ import { Trip, DriverEarnings } from '../../../core/models';
               <div class="qa-desc">Ver relatório</div>
             </a>
             <a routerLink="/driver/ratings" class="qa-card">
-              <div class="qa-icon" style="background:rgba(244,162,97,0.12)">5.0</div>
+              <div class="qa-icon" style="background:rgba(244,162,97,0.12)">{{ averageRating() }}</div>
               <div class="qa-label">Avaliações</div>
               <div class="qa-desc">Ver feedback</div>
             </a>
@@ -307,13 +310,19 @@ import { Trip, DriverEarnings } from '../../../core/models';
                   <a routerLink="/driver/ratings" class="btn btn--ghost btn--sm" style="color:var(--brand-primary)">Ver todas</a>
                 </div>
                 <div class="reviews-list">
-                  @for (rev of mockReviews; track rev.name) {
+                  @if (!reviews().length) {
+                    <div class="empty-state" style="padding:var(--space-8)">
+                      <div class="empty-state__icon">★</div>
+                      <div class="empty-state__title">Sem avaliações ainda</div>
+                    </div>
+                  }
+                  @for (rev of reviews().slice(0, 3); track rev.id) {
                     <div class="review-item">
                       <div class="reviewer">
-                        <span>{{ rev.name }}</span>
-                        <span style="color:var(--brand-gold)">{{ '★'.repeat(rev.rating) }}</span>
+                        <span>{{ rev.reviewer?.name || 'Passageiro' }}</span>
+                        <span style="color:var(--brand-gold)">{{ stars(rev.rating) }}</span>
                       </div>
-                      <div class="comment">{{ rev.comment }}</div>
+                      <div class="comment">{{ rev.comment || 'Sem comentário.' }}</div>
                     </div>
                   }
                 </div>
@@ -331,27 +340,52 @@ export class DriverDashboardComponent implements OnInit {
   themeService = inject(ThemeService);
   private tripService = inject(TripService);
   private reviewService = inject(ReviewService);
+  private destroyRef = inject(DestroyRef);
 
   myTrips = signal<Trip[]>([]);
   earnings = signal<DriverEarnings | null>(null);
+  reviews = signal<Review[]>([]);
   totalPassengers = signal(0);
 
   get todayDate() {
     return new Date().toLocaleDateString('pt-AO', { weekday: 'long', day: 'numeric', month: 'long' });
   }
 
-  mockReviews: { name: string; rating: number; comment: string }[] = [];
-
   ngOnInit(): void {
-    this.tripService.getMyTrips({ per_page: 10 }).subscribe({
-      next: (res) => { this.myTrips.set(res.data); },
-      error: () => { this.myTrips.set([]); }
-    });
+    this.auth.me().subscribe({ error: () => undefined });
 
-    this.reviewService.getDriverEarnings().subscribe({
-      next: (e) => this.earnings.set(e),
-      error: () => this.earnings.set({ today: 0, this_week: 0, this_month: 0, total: 0, trips_completed: 0, average_per_trip: 0, chart_data: [] })
+    timer(0, 30000).pipe(
+      switchMap(() => {
+        const userUuid = this.auth.currentUser()?.uuid;
+        return forkJoin({
+          trips: this.tripService.getMyTrips({ per_page: 10 }),
+          earnings: this.reviewService.getDriverEarnings(),
+          reviews: userUuid ? this.reviewService.getUserRatings(userUuid) : of({ data: [] } as any)
+        });
+      }),
+      takeUntilDestroyed(this.destroyRef)
+    ).subscribe({
+      next: ({ trips, earnings, reviews }) => {
+        this.myTrips.set(trips.data);
+        this.earnings.set(earnings);
+        this.reviews.set(reviews.data);
+        this.totalPassengers.set(this.realPassengerCount(trips.data));
+      },
+      error: () => {
+        this.myTrips.set([]);
+        this.reviews.set([]);
+        this.totalPassengers.set(0);
+        this.earnings.set({ today: 0, this_week: 0, this_month: 0, total: 0, trips_completed: 0, average_per_trip: 0, chart_data: [] });
+      }
     });
+  }
+
+  private realPassengerCount(trips: Trip[]): number {
+    return trips.reduce((sum, trip) => {
+      const totalSeats = Number(trip.total_seats ?? trip.seats_total ?? 0);
+      const availableSeats = Number(trip.available_seats ?? trip.seats_available ?? 0);
+      return sum + Math.max(0, totalSeats - availableSeats);
+    }, 0);
   }
 
   getGreeting(): string {
@@ -384,6 +418,17 @@ export class DriverDashboardComponent implements OnInit {
   formatDate(dt?: string): string {
     if (!dt) return '--';
     return new Date(dt).toLocaleDateString('pt-AO', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
+  }
+
+  stars(count: number): string {
+    return '★★★★★'.slice(0, Math.max(0, Math.min(5, count)));
+  }
+
+  averageRating(): string {
+    const userAverage = Number(this.auth.currentUser()?.average_rating || this.auth.currentUser()?.rating || 0);
+    if (userAverage) return userAverage.toFixed(1);
+    const ratings = this.reviews().map(review => review.rating).filter(Boolean);
+    return ratings.length ? (ratings.reduce((sum, rating) => sum + rating, 0) / ratings.length).toFixed(1) : '0.0';
   }
 
 }

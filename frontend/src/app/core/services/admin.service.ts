@@ -103,9 +103,19 @@ export class AdminService {
       revenue_today: data.earnings?.today || 0,
       revenue_month: data.earnings?.month || 0,
       revenue_total: data.earnings?.total || 0,
-      top_routes: data.top_routes || [],
-      daily_stats: [],
-      monthly_stats: data.monthly_stats || []
+      top_routes: (data.top_routes || []).map((route: any) => ({
+        origin: route.origin || route.origin_city || '',
+        destination: route.destination || route.dest_city || '',
+        count: Number(route.count || route.trip_count || 0),
+        revenue: Number(route.revenue || (Number(route.booking_count || 0) * Number(route.avg_price || 0)) || 0)
+      })),
+      daily_stats: data.daily_stats || [],
+      monthly_stats: (data.monthly_stats || []).map((item: any) => ({
+        month: item.month,
+        trips: Number(item.trips || 0),
+        revenue: Number(item.revenue || 0),
+        new_users: Number(item.new_users || item.registrations || 0)
+      }))
     };
   }
 }

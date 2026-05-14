@@ -15,6 +15,8 @@ $requestUri = rtrim($requestUri, '/') ?: '/';
 $base = '/api/v1';
 if (str_starts_with($requestUri, $base)) {
     $requestUri = substr($requestUri, strlen($base)) ?: '/';
+} elseif (str_starts_with($requestUri, '/api')) {
+    $requestUri = substr($requestUri, strlen('/api')) ?: '/';
 }
 
 // ── Segmentos da rota ─────────────────────────────────────────
@@ -41,6 +43,7 @@ require_once __DIR__ . '/../controllers/BookingController.php';
 require_once __DIR__ . '/../controllers/RatingController.php';
 require_once __DIR__ . '/../controllers/NotificationController.php';
 require_once __DIR__ . '/../controllers/AdminController.php';
+require_once __DIR__ . '/../controllers/PassengerDashboardController.php';
 require_once __DIR__ . '/../controllers/GeoController.php';
 require_once __DIR__ . '/../controllers/ReportController.php';
 require_once __DIR__ . '/../controllers/ChatController.php';
@@ -101,6 +104,8 @@ switch ($resource) {
                 && AuthMiddleware::handle() !== false                    => $ctrl->destroy($param1),
             $requestMethod === 'POST'   && $param1 !== null && $param2 === 'cancel'
                 && AuthMiddleware::handle() !== false                    => $ctrl->cancel($param1),
+            $requestMethod === 'POST'   && $param1 !== null && $param2 === 'complete'
+                && AuthMiddleware::handle() !== false                    => $ctrl->complete($param1),
             default => Response::json(['error' => __('errors.route_not_found')], 404),
         };
         break;
@@ -116,6 +121,19 @@ switch ($resource) {
             $requestMethod === 'POST'   && $param1 !== null && $param2 === 'accept'  => $ctrl->accept($param1),
             $requestMethod === 'POST'   && $param1 !== null && $param2 === 'reject'  => $ctrl->reject($param1),
             $requestMethod === 'POST'   && $param1 !== null && $param2 === 'cancel'  => $ctrl->cancel($param1),
+            default => Response::json(['error' => __('errors.route_not_found')], 404),
+        };
+        break;
+
+    // Passenger dashboard
+    case 'passenger':
+        AuthMiddleware::handle();
+        $ctrl = new PassengerDashboardController();
+        match (true) {
+            $requestMethod === 'GET' && $param1 === 'dashboard' && $param2 === 'stats'    => $ctrl->stats(),
+            $requestMethod === 'GET' && $param1 === 'dashboard' && $param2 === 'charts'   => $ctrl->charts(),
+            $requestMethod === 'GET' && $param1 === 'dashboard' && $param2 === 'trips'    => $ctrl->trips(),
+            $requestMethod === 'GET' && $param1 === 'dashboard' && $param2 === 'bookings' => $ctrl->bookings(),
             default => Response::json(['error' => __('errors.route_not_found')], 404),
         };
         break;

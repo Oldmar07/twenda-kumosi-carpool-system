@@ -34,6 +34,10 @@ class BookingService
     {
         Logger::info('booking.create.payload', ['user_id' => $authUser['id'], 'payload' => $this->safeLogPayload($data)]);
 
+        if (($authUser['role'] ?? '') !== 'passenger') {
+            Response::forbidden('Apenas passageiros podem reservar viagens.');
+        }
+
         $tripKey = (string)($data['trip_uuid'] ?? $data['trip_id'] ?? '');
         $trip = ctype_digit($tripKey) ? $this->trips->findById((int)$tripKey) : $this->trips->findByUuid($tripKey);
         if (!$trip) Response::notFound(__('trips.not_found'));

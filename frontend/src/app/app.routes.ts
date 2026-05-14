@@ -108,6 +108,10 @@ export const routes: Routes = [
     canActivate: [verifiedGuard, passengerGuard],
     children: [
       {
+        path: 'dashboard',
+        loadComponent: () => import('./features/passenger/dashboard/passenger-dashboard.component').then(m => m.PassengerDashboardComponent)
+      },
+      {
         path: 'search',
         loadComponent: () => import('./features/passenger/search/search.component').then(m => m.SearchComponent)
       },
@@ -123,7 +127,7 @@ export const routes: Routes = [
         path: 'ratings',
         loadComponent: () => import('./features/passenger/ratings/passenger-ratings.component').then(m => m.PassengerRatingsComponent)
       },
-      { path: '', redirectTo: 'search', pathMatch: 'full' }
+      { path: '', redirectTo: 'dashboard', pathMatch: 'full' }
     ]
   },
 

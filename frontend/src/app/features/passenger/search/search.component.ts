@@ -129,8 +129,8 @@ import { SidebarComponent } from '../../../shared/components/sidebar/sidebar.com
                         <span class="ml-auto font-bold text-primary-color">{{ trip.price | number:'1.0-0' }} Kz</span>
                       </div>
                       <div class="trip-actions-row">
-                        <a class="btn btn--secondary btn--full mt-4" [routerLink]="['/trips', trip.uuid || trip.id]">Detalhes</a>
-                        <button class="btn btn--primary btn--full mt-4" (click)="book(trip)">Reservar</button>
+                        <a class="btn btn--secondary btn--full" [routerLink]="['/trips', trip.uuid || trip.id]">Detalhes</a>
+                        <button class="btn btn--primary btn--full" type="button" (click)="$event.stopPropagation(); book(trip)">Reservar</button>
                       </div>
                     </article>
                   }
@@ -171,8 +171,11 @@ import { SidebarComponent } from '../../../shared/components/sidebar/sidebar.com
     .advanced-filters { display:flex; align-items:center; gap:var(--space-3); flex-wrap:wrap; margin-bottom:var(--space-5); }
     .filter-control { display:flex; align-items:center; gap:var(--space-2); color:var(--text-secondary); font-size:.875rem; }
     .filter-control input { width:86px; }
+    .trip-card { display:flex; flex-direction:column; min-height:360px; }
     .trip-topline { display:flex; justify-content:space-between; align-items:center; gap:var(--space-3); margin-bottom:var(--space-5); }
-    .trip-actions-row { display:grid; grid-template-columns:1fr 1fr; gap:var(--space-3); }
+    .trip-card__route { flex:1; }
+    .trip-card__meta { flex-wrap:wrap; gap:var(--space-3); }
+    .trip-actions-row { display:grid; grid-template-columns:1fr 1fr; gap:var(--space-3); margin-top:var(--space-4); padding-top:var(--space-4); border-top:1px solid var(--border-default); }
     .driver-mini { display:flex; align-items:center; gap:var(--space-3); min-width:0; }
     .driver-mini strong { display:block; color:var(--text-primary); line-height:1.2; }
     .driver-mini span { color:var(--text-muted); font-size:.8rem; }

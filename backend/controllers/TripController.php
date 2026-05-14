@@ -61,7 +61,7 @@ class TripController
             Response::forbidden(__('trips.not_driver'));
         }
 
-        $data = Sanitizer::requestBody();
+        $data = $this->normalizeRouteFields(Sanitizer::requestBody());
         $validator = Validator::make($data, [
             'origin_address'    => 'required|max:255',
             'origin_city'       => 'required|max:100',
@@ -84,7 +84,7 @@ class TripController
     public function update(string $uuid): void
     {
         $user = AuthMiddleware::user();
-        $data = Sanitizer::requestBody();
+        $data = $this->normalizeRouteFields(Sanitizer::requestBody());
 
         $trip = $this->tripService->getByUuid($uuid);
         if (!$trip) Response::notFound(__('trips.not_found'));
@@ -136,7 +136,68 @@ class TripController
             Response::forbidden(__('trips.not_yours'));
         }
 
-        $this->tripService->cancel((int)$trip['id'], $reason);
-        Response::ok(null, __('trips.cancelled'));
+        $updated = $this->tripService->cancel((int)$trip['id'], $reason);
+        Response::ok($updated, __('trips.cancelled'));
+    }
+
+    // ── POST /trips/{uuid}/complete ───────────────────────────
+    public function complete(string $uuid): void
+    {
+        $user = AuthMiddleware::user();
+
+        $trip = $this->tripService->getByUuid($uuid);
+        if (!$trip) Response::notFound(__('trips.not_found'));
+
+        if ((int)$trip['driver_id'] !== (int)$user['id'] && $user['role'] !== 'admin') {
+            Response::forbidden(__('trips.not_yours'));
+        }
+
+        $updated = $this->tripService->complete((int)$trip['id']);
+        Response::ok($updated, 'Viagem concluída.');
+    }
+
+    private function normalizeRouteFields(array $data): array
+    {
+        if (empty($data['origin_address']) && !empty($data['origin'])) {
+            $data['origin_address'] = $data['origin'];
+        }
+        if (empty($data['dest_address']) && !empty($data['destination'])) {
+            $data['dest_address'] = $data['destination'];
+        }
+        if (empty($data['dest_lat']) && isset($data['destination_lat'])) {
+            $data['dest_lat'] = $data['destination_lat'];
+        }
+        if (empty($data['dest_lng']) && isset($data['destination_lng'])) {
+            $data['dest_lng'] = $data['destination_lng'];
+        }
+        if (empty($data['price_per_seat']) && isset($data['price'])) {
+            $data['price_per_seat'] = $data['price'];
+        }
+        if (empty($data['total_seats'])) {
+            $data['total_seats'] = $data['seats_total'] ?? $data['seats_available'] ?? null;
+        }
+        if (empty($data['description']) && isset($data['notes'])) {
+            $data['description'] = $data['notes'];
+        }
+        if (!empty($data['departure_time']) && str_contains((string)$data['departure_time'], 'T')) {
+            $dateTime = (string)$data['departure_time'];
+            $data['departure_date'] = $data['departure_date'] ?? substr($dateTime, 0, 10);
+            $data['departure_time'] = substr($dateTime, 11, 5);
+        }
+
+        foreach ([['origin_address', 'origin_city'], ['dest_address', 'dest_city']] as [$addressField, $cityField]) {
+            if (!empty($data[$addressField])) {
+                $data[$addressField] = mb_substr(trim((string)$data[$addressField]), 0, 255);
+            }
+
+            $citySource = trim((string)($data[$cityField] ?? $data[$addressField] ?? ''));
+            if ($citySource !== '') {
+                $parts = array_values(array_filter(array_map('trim', explode(',', $citySource))));
+                $city = $parts[0] ?? $citySource;
+                $data[$cityField] = mb_substr($city, 0, 100);
+            }
+        }
+
+        return $data;
     }
 }

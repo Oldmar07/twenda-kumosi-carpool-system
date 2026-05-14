@@ -12,10 +12,12 @@ export class ThemeService {
   private _theme = signal<Theme>(this.getStoredTheme());
   private _language = signal<Language>(this.getStoredLang());
   private _sidebarCollapsed = signal(false);
+  private _mobileSidebarOpen = signal(false);
 
   readonly theme = this._theme.asReadonly();
   readonly language = this._language.asReadonly();
   readonly sidebarCollapsed = this._sidebarCollapsed.asReadonly();
+  readonly mobileSidebarOpen = this._mobileSidebarOpen.asReadonly();
   readonly isDark = () => this._theme() === 'dark';
 
   constructor(private translate: TranslateService) {
@@ -43,6 +45,14 @@ export class ThemeService {
 
   toggleSidebar(): void {
     this._sidebarCollapsed.update(c => !c);
+  }
+
+  toggleMobileSidebar(): void {
+    this._mobileSidebarOpen.update(open => !open);
+  }
+
+  closeMobileSidebar(): void {
+    this._mobileSidebarOpen.set(false);
   }
 
   setSidebarCollapsed(collapsed: boolean): void {

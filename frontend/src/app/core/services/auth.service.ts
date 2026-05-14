@@ -175,7 +175,7 @@ export class AuthService {
     switch (user.role) {
       case 'admin': this.router.navigate(['/admin/dashboard']); break;
       case 'driver': this.router.navigate(['/driver/dashboard']); break;
-      case 'passenger': this.router.navigate(['/passenger/search']); break;
+      case 'passenger': this.router.navigate(['/passenger/dashboard']); break;
       default: this.router.navigate(['/']);
     }
   }

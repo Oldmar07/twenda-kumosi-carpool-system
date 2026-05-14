@@ -109,8 +109,12 @@ interface NavItem {
 
       .nav-icon {
         width: 20px; height: 20px;
+        min-width: 20px;
         flex-shrink: 0;
         opacity: 0.7;
+        color: currentColor;
+        stroke: currentColor;
+        overflow: visible;
         transition: opacity var(--transition-fast);
       }
 
@@ -156,8 +160,23 @@ interface NavItem {
     }
 
     .collapsed {
-      .nav-label, .nav-badge { opacity: 0; width: 0; }
-      .nav-item { justify-content: center; padding: 12px; }
+      .nav-label, .nav-badge { opacity: 0; width: 0; display: none; }
+      .nav-item {
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        margin: 0 auto 6px;
+        overflow: visible;
+      }
+      .nav-icon {
+        width: 22px;
+        height: 22px;
+        min-width: 22px;
+        opacity: 0.82;
+      }
+      .nav-item.active .nav-icon,
+      .nav-item:hover .nav-icon { opacity: 1; }
       .nav-section__label { opacity: 0; }
     }
 
@@ -189,6 +208,10 @@ interface NavItem {
       }
 
       .collapsed & .user-info { opacity: 0; width: 0; }
+      .collapsed & {
+        justify-content: center;
+        padding: var(--space-2) 0;
+      }
     }
 
     .logout-btn {
@@ -211,30 +234,47 @@ interface NavItem {
 
       &:hover { background: rgba(239, 68, 68, 0.15); color: #EF4444; }
 
-      .collapsed & { justify-content: center; }
+      .collapsed & {
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        margin: var(--space-2) auto 0;
+        overflow: visible;
+      }
+
+      .collapsed & span { display: none; }
+      .collapsed & svg { width: 21px; height: 21px; flex-shrink: 0; }
     }
+
+    .collapsed .logout-btn span { display: none; }
+    .collapsed .logout-btn svg { width: 21px; height: 21px; flex-shrink: 0; }
+    .collapsed .user-card .user-info { display: none; }
 
     .toggle-btn {
       position: absolute;
-      right: -12px;
-      top: calc(var(--navbar-height) - 20px);
-      width: 24px; height: 24px;
+      right: 12px;
+      top: calc(var(--navbar-height) - 18px);
+      width: 34px; height: 34px;
       border-radius: 50%;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-default);
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
       cursor: pointer;
       display: flex; align-items: center; justify-content: center;
-      color: var(--text-muted);
-      transition: all var(--transition-fast);
-      z-index: 10;
+      color: var(--text-primary);
+      box-shadow: var(--shadow-md);
+      transition: background var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
+      z-index: 20;
 
-      &:hover { background: var(--brand-primary); color: #111111; border-color: var(--brand-primary); }
+      &:hover { background: var(--brand-primary); color: #111111; border-color: var(--brand-primary); transform: translateY(-1px); }
+
+      .collapsed & { right: 11px; }
 
       @media (max-width: 768px) { display: none; }
     }
   `],
   template: `
-    <aside class="sidebar" [class.collapsed]="themeService.sidebarCollapsed()" [class.mobile-open]="mobileOpen">
+    <aside class="sidebar" [class.collapsed]="themeService.sidebarCollapsed()" [class.mobile-open]="mobileOpen || themeService.mobileSidebarOpen()">
       <!-- Toggle button -->
       <button class="toggle-btn" (click)="themeService.toggleSidebar()" [title]="themeService.sidebarCollapsed() ? 'Expandir' : 'Recolher'">
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
@@ -260,8 +300,62 @@ interface NavItem {
               <a class="nav-item"
                  [routerLink]="item.route"
                  routerLinkActive="active"
-                 [routerLinkActiveOptions]="{exact: item.route === '/home'}">
-                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" [innerHTML]="item.icon"></svg>
+                 [routerLinkActiveOptions]="{exact: item.route === '/home'}"
+                 (click)="themeService.closeMobileSidebar()">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  @switch (item.icon) {
+                    @case ('home') {
+                      <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                      <polyline points="9,22 9,12 15,12 15,22"/>
+                    }
+                    @case ('dashboard') {
+                      <rect x="3" y="3" width="7" height="7"/>
+                      <rect x="14" y="3" width="7" height="7"/>
+                      <rect x="14" y="14" width="7" height="7"/>
+                      <rect x="3" y="14" width="7" height="7"/>
+                    }
+                    @case ('plus') {
+                      <circle cx="12" cy="12" r="10"/>
+                      <line x1="12" y1="8" x2="12" y2="16"/>
+                      <line x1="8" y1="12" x2="16" y2="12"/>
+                    }
+                    @case ('chat') {
+                      <path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"/>
+                    }
+                    @case ('history') {
+                      <circle cx="12" cy="12" r="10"/>
+                      <polyline points="12,6 12,12 16,14"/>
+                    }
+                    @case ('money') {
+                      <line x1="12" y1="1" x2="12" y2="23"/>
+                      <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                    }
+                    @case ('star') {
+                      <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/>
+                    }
+                    @case ('search') {
+                      <circle cx="11" cy="11" r="8"/>
+                      <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                    }
+                    @case ('file') {
+                      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                      <polyline points="14,2 14,8 20,8"/>
+                    }
+                    @case ('users') {
+                      <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                      <circle cx="9" cy="7" r="4"/>
+                      <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                      <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                    }
+                    @case ('play') {
+                      <circle cx="12" cy="12" r="10"/>
+                      <polygon points="10,8 16,12 10,16"/>
+                    }
+                    @default {
+                      <circle cx="12" cy="12" r="9"/>
+                    }
+                  }
+                </svg>
                 <span class="nav-label">{{ item.label }}</span>
                 @if (item.badge) {
                   <span class="nav-badge">{{ item.badge }}</span>
@@ -308,7 +402,7 @@ export class SidebarComponent {
     sections.push({
       label: 'Principal',
       items: [
-        { label: 'Início', route: '/home', icon: '<path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/>' }
+        { label: 'Início', route: '/home', icon: 'home' }
       ]
     });
 
@@ -316,13 +410,12 @@ export class SidebarComponent {
       sections.push({
         label: 'Motorista',
         items: [
-          { label: 'Dashboard', route: '/driver/dashboard', icon: '<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>' },
-          { label: 'Nova Viagem', route: '/driver/trips/create', icon: '<circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/>' },
-          { label: 'Chat', route: '/chat', icon: '<path d="M21 15a4 4 0 01-4 4H8l-5 3V7a4 4 0 014-4h10a4 4 0 014 4z"/>' },
-          { label: 'Passageiros', route: '/driver/history', icon: '<path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/>' },
-          { label: 'Histórico', route: '/driver/history', icon: '<circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/>' },
-          { label: 'Ganhos', route: '/driver/earnings', icon: '<line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/>' },
-          { label: 'Avaliações', route: '/driver/ratings', icon: '<polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/>' }
+          { label: 'Dashboard', route: '/driver/dashboard', icon: 'dashboard' },
+          { label: 'Nova Viagem', route: '/driver/trips/create', icon: 'plus' },
+          { label: 'Chat', route: '/chat', icon: 'chat' },
+          { label: 'Histórico', route: '/driver/history', icon: 'history' },
+          { label: 'Ganhos', route: '/driver/earnings', icon: 'money' },
+          { label: 'Avaliações', route: '/driver/ratings', icon: 'star' }
         ]
       });
     }
@@ -331,11 +424,12 @@ export class SidebarComponent {
       sections.push({
         label: 'Passageiro',
         items: [
-          { label: 'Pesquisar', route: '/passenger/search', icon: '<circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>' },
-          { label: 'Reservas', route: '/passenger/bookings', icon: '<path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14,2 14,8 20,8"/>' },
-          { label: 'Chat', route: '/chat', icon: '<path d="M21 15a4 4 0 01-4 4H8l-5 3V7a4 4 0 014-4h10a4 4 0 014 4z"/>' },
-          { label: 'Histórico', route: '/passenger/history', icon: '<circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/>' },
-          { label: 'Avaliações', route: '/passenger/ratings', icon: '<polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/>' }
+          { label: 'Dashboard', route: '/passenger/dashboard', icon: 'dashboard' },
+          { label: 'Pesquisar', route: '/passenger/search', icon: 'search' },
+          { label: 'Reservas', route: '/passenger/bookings', icon: 'file' },
+          { label: 'Chat', route: '/chat', icon: 'chat' },
+          { label: 'Histórico', route: '/passenger/history', icon: 'history' },
+          { label: 'Avaliações', route: '/passenger/ratings', icon: 'star' }
         ]
       });
     }
@@ -344,10 +438,10 @@ export class SidebarComponent {
       sections.push({
         label: 'Administração',
         items: [
-          { label: 'Dashboard', route: '/admin/dashboard', icon: '<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>' },
-          { label: 'Utilizadores', route: '/admin/users', icon: '<path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/>' },
-          { label: 'Viagens', route: '/admin/trips', icon: '<circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16"/>' },
-          { label: 'Logs do Sistema', route: '/admin/logs', icon: '<path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14,2 14,8 20,8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>' }
+          { label: 'Dashboard', route: '/admin/dashboard', icon: 'dashboard' },
+          { label: 'Utilizadores', route: '/admin/users', icon: 'users' },
+          { label: 'Viagens', route: '/admin/trips', icon: 'play' },
+          { label: 'Logs do Sistema', route: '/admin/logs', icon: 'file' }
         ]
       });
     }

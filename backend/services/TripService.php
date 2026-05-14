@@ -140,10 +140,10 @@ class TripService
         $this->trips->softDelete($id);
     }
 
-    public function cancel(int $id, string $reason = ''): void
+    public function cancel(int $id, string $reason = ''): array
     {
         $trip = $this->trips->findById($id);
-        if (!$trip || !in_array($trip['status'], ['scheduled'], true)) {
+        if (!$trip || !in_array($trip['status'], ['scheduled', 'in_progress'], true)) {
             Response::badRequest(__('trips.cannot_cancel'));
         }
 
@@ -165,6 +165,25 @@ class TripService
         )->execute([$id]);
 
         $this->recalculateCancellationRate((int)$trip['driver_id']);
+        return $this->trips->findById($id);
+    }
+
+    public function complete(int $id): array
+    {
+        $trip = $this->trips->findById($id);
+        if (!$trip || !in_array($trip['status'], ['scheduled', 'in_progress'], true)) {
+            Response::badRequest('Esta viagem não pode ser concluída.');
+        }
+
+        $this->trips->update($id, ['status' => 'completed']);
+
+        $db = Database::getInstance();
+        $db->prepare(
+            "UPDATE bookings SET status='completed'
+             WHERE trip_id = ? AND status = 'accepted'"
+        )->execute([$id]);
+
+        return $this->trips->findById($id);
     }
 
     private function normalizeTripPayload(array $data): array
@@ -215,9 +234,9 @@ class TripService
         if (!empty($driver['is_blocked']) || empty($driver['is_active'])) {
             Response::forbidden('Conta sem permissão para publicar caronas.');
         }
-        foreach (['car_model', 'car_plate', 'driver_license'] as $field) {
+        foreach (['car_model', 'car_plate'] as $field) {
             if (empty($driver[$field])) {
-                Response::badRequest('Complete o perfil de motorista, veículo e carta de condução antes de publicar.');
+                Response::badRequest('Complete o perfil de motorista e os dados da viatura antes de publicar.');
             }
         }
         if (empty($driver['terms_accepted_at'])) {

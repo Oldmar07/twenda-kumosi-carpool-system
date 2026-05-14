@@ -2,7 +2,9 @@ import { CommonModule } from '@angular/common';
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { Trip } from '../../core/models';
+import { AuthService } from '../../core/services/auth.service';
 import { ThemeService } from '../../core/services/theme.service';
+import { ToastService } from '../../core/services/toast.service';
 import { TripService } from '../../core/services/trip.service';
 import { NavbarComponent } from '../../shared/components/navbar/navbar.component';
 import { SidebarComponent } from '../../shared/components/sidebar/sidebar.component';
@@ -29,8 +31,12 @@ import { SidebarComponent } from '../../shared/components/sidebar/sidebar.compon
                 <h1>{{ trip()!.origin }} até {{ trip()!.destination }}</h1>
                 <p>{{ trip()!.departure_time | date:'dd/MM/yyyy HH:mm' }} · {{ trip()!.seats_available }} lugares disponíveis</p>
                 <div class="trip-actions">
-                  <button class="btn btn--primary">Reservar viagem</button>
-                  <a [routerLink]="['/profiles', trip()!.driver?.uuid || trip()!.driver?.id || trip()!.driver_id]" class="btn btn--secondary">Ver motorista</a>
+                  @if (canBook()) {
+                    <button class="btn btn--primary" type="button" (click)="book(trip()!)" [disabled]="booking() || trip()!.seats_available < 1">
+                      {{ booking() ? 'A reservar...' : 'Reservar viagem' }}
+                    </button>
+                  }
+                  <a [routerLink]="driverProfileLink(trip()!)" class="btn btn--secondary">Ver motorista</a>
                 </div>
               </div>
             </section>
@@ -52,7 +58,7 @@ import { SidebarComponent } from '../../shared/components/sidebar/sidebar.compon
               </article>
               <article class="card p-6">
                 <h2 class="section__title">Motorista</h2>
-                <a class="driver-link" [routerLink]="['/profiles', trip()!.driver?.uuid || trip()!.driver?.id || trip()!.driver_id]">
+                <a class="driver-link" [routerLink]="driverProfileLink(trip()!)">
                   <div class="avatar avatar--lg">{{ initials(trip()!.driver?.name || 'Motorista') }}</div>
                   <div><strong>{{ trip()!.driver?.name || 'Motorista verificado' }}</strong><span>{{ trip()!.driver?.vehicle?.make || 'Viatura' }} {{ trip()!.driver?.vehicle?.model || '' }}</span></div>
                 </a>
@@ -89,18 +95,38 @@ export class TripDetailComponent implements OnInit {
   theme = inject(ThemeService);
   private route = inject(ActivatedRoute);
   private trips = inject(TripService);
+  private toast = inject(ToastService);
+  private auth = inject(AuthService);
 
   trip = signal<Trip | null>(null);
   loading = signal(true);
+  booking = signal(false);
 
   ngOnInit(): void {
-    const id = Number(this.route.snapshot.paramMap.get('id') || 1);
+    const id = this.route.snapshot.paramMap.get('id') || '';
     this.trips.getTripById(id).subscribe({
       next: trip => { this.trip.set(trip); this.loading.set(false); },
       error: () => { this.trip.set(null); this.loading.set(false); }
     });
   }
 
+  book(trip: Trip): void {
+    if (!this.canBook() || trip.seats_available < 1 || this.booking()) return;
+    this.booking.set(true);
+    this.trips.bookTrip(trip.id, 1).subscribe({
+      next: () => {
+        this.booking.set(false);
+        this.toast.success('Reserva criada', 'Aguarde confirmaÃ§Ã£o do motorista.');
+      },
+      error: err => {
+        this.booking.set(false);
+        this.toast.error('Reserva nÃ£o criada', err.error?.message || 'A API recusou o pedido.');
+      }
+    });
+  }
+
+  canBook(): boolean { return this.auth.currentUser()?.role === 'passenger'; }
+  driverProfileLink(trip: Trip): unknown[] { return ['/profiles', trip.driver?.uuid || trip.driver?.id || trip.driver_id]; }
   initials(name: string): string { return name.split(' ').slice(0, 2).map(part => part[0]).join('').toUpperCase(); }
   label(status: string): string { return ({ active:'Ativa', ongoing:'Em curso', completed:'Concluída', cancelled:'Cancelada', pending:'Pendente' } as Record<string, string>)[status] || status; }
 }

@@ -92,7 +92,7 @@ export interface Trip {
   music_allowed?: boolean;
 }
 
-export type TripStatus = 'pending' | 'active' | 'ongoing' | 'completed' | 'cancelled';
+export type TripStatus = 'pending' | 'scheduled' | 'active' | 'ongoing' | 'in_progress' | 'completed' | 'cancelled';
 
 export interface Booking {
   id: number;
@@ -109,7 +109,7 @@ export interface Booking {
   updated_at?: string;
 }
 
-export type BookingStatus = 'pending' | 'confirmed' | 'cancelled' | 'completed';
+export type BookingStatus = 'pending' | 'confirmed' | 'rejected' | 'cancelled' | 'completed';
 
 export interface Review {
   id: number;
@@ -299,4 +299,85 @@ export interface MapLocation {
   lng: number;
   label?: string;
   address?: string;
+}
+
+export interface PassengerDashboardStats {
+  total_bookings: number;
+  completed_trips: number;
+  cancelled_trips: number;
+  pending_trips: number;
+  monthly_spent: number;
+  total_spent: number;
+  reviews_made: number;
+  favorite_drivers: number;
+  updated_at: string;
+}
+
+export interface PassengerDashboardCharts {
+  monthly_spending: { label: string; amount: number }[];
+  trips_by_month: { label: string; count: number }[];
+  weekly_bookings: { label: string; count: number }[];
+  monthly_activity: { label: string; pending: number; accepted: number; completed: number; cancelled: number }[];
+}
+
+export interface PassengerDashboardTrip {
+  booking_id: number;
+  booking_uuid: string;
+  seats_booked: number;
+  total_price: number;
+  booking_status: string;
+  booked_at?: string;
+  booking_updated_at?: string;
+  trip_id: number;
+  trip_uuid: string;
+  origin_address: string;
+  dest_address: string;
+  origin_city?: string;
+  dest_city?: string;
+  origin_lat?: number | string | null;
+  origin_lng?: number | string | null;
+  dest_lat?: number | string | null;
+  dest_lng?: number | string | null;
+  departure_date: string;
+  departure_time: string;
+  price_per_seat: number;
+  distance_km?: number;
+  duration_minutes?: number;
+  trip_status: string;
+  driver_uuid: string;
+  driver_name: string;
+  driver_avatar?: string;
+  driver_rating?: number;
+  car_model?: string;
+  car_plate?: string;
+  car_color?: string;
+  rating_score?: number;
+  rating_comment?: string;
+}
+
+export interface PassengerDashboardTrips {
+  upcoming: PassengerDashboardTrip[];
+  history: PassengerDashboardTrip[];
+  recent: PassengerDashboardTrip[];
+  routes: Array<{
+    id: number;
+    uuid: string;
+    origin_address: string;
+    dest_address: string;
+    origin_city?: string;
+    dest_city?: string;
+    origin_lat?: number | string | null;
+    origin_lng?: number | string | null;
+    dest_lat?: number | string | null;
+    dest_lng?: number | string | null;
+    departure_date: string;
+    departure_time: string;
+    trip_status: string;
+    booking_status: string;
+  }>;
+}
+
+export interface PassengerDashboardBookings {
+  recent: Array<Record<string, any>>;
+  payments: Array<Record<string, any>>;
 }

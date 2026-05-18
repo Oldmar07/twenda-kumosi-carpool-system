@@ -32,8 +32,8 @@ import { SidebarComponent } from '../../../shared/components/sidebar/sidebar.com
           </div>
 
           <div class="stats-grid mb-6">
-            <div class="stat-card stat-card--orange"><div class="stat-value">{{ trips().length }}</div><div class="stat-label">Total listado</div></div>
-            <div class="stat-card stat-card--green"><div class="stat-value">{{ countBy('active') }}</div><div class="stat-label">Ativas</div></div>
+            <div class="stat-card stat-card--orange"><div class="stat-value">{{ totalTrips() }}</div><div class="stat-label">Total listado</div></div>
+            <div class="stat-card stat-card--green"><div class="stat-value">{{ activeCount() }}</div><div class="stat-label">Ativas</div></div>
             <div class="stat-card stat-card--blue"><div class="stat-value">{{ countBy('ongoing') }}</div><div class="stat-label">Em curso</div></div>
             <div class="stat-card stat-card--gold"><div class="stat-value">{{ revenue() | number:'1.0-0' }} Kz</div><div class="stat-label">Receita estimada</div></div>
           </div>
@@ -42,7 +42,7 @@ import { SidebarComponent } from '../../../shared/components/sidebar/sidebar.com
             <div class="search-bar"><input [(ngModel)]="search" placeholder="Pesquisar origem, destino ou motorista"></div>
             <select class="form-select" [(ngModel)]="status">
               <option value="">Todos os estados</option>
-              <option value="active">Ativas</option>
+              <option value="scheduled">Ativas</option>
               <option value="ongoing">Em curso</option>
               <option value="completed">Concluidas</option>
               <option value="cancelled">Canceladas</option>
@@ -118,6 +118,7 @@ export class AdminTripsComponent implements OnInit {
   private toast = inject(ToastService);
 
   trips = signal<Trip[]>([]);
+  totalTrips = signal(0);
   loading = signal(true);
   search = '';
   status = '';
@@ -139,9 +140,10 @@ export class AdminTripsComponent implements OnInit {
 
   loadTrips(): void {
     this.loading.set(true);
-    this.admin.getAllTrips({ search: this.search, status: this.status, per_page: 30 }).subscribe({
-      next: res => { this.trips.set(res.data); this.loading.set(false); },
-      error: () => { this.trips.set([]); this.loading.set(false); this.toast.error('Erro', 'Não foi possível carregar viagens reais.'); }
+    const backendStatus = this.status === 'ongoing' ? 'in_progress' : this.status;
+    this.admin.getAllTrips({ search: this.search, status: backendStatus, per_page: 30 }).subscribe({
+      next: res => { this.trips.set(res.data); this.totalTrips.set(res.meta?.total ?? res.data.length); this.loading.set(false); },
+      error: () => { this.trips.set([]); this.totalTrips.set(0); this.loading.set(false); this.toast.error('Erro', 'Não foi possível carregar viagens reais.'); }
     });
   }
 
@@ -149,7 +151,8 @@ export class AdminTripsComponent implements OnInit {
   exportCsv(): void { this.admin.exportTripsCSV().subscribe({ next: () => this.toast.success('Exportacao iniciada'), error: () => this.toast.error('Erro ao exportar') }); }
   flagTrip(trip: Trip): void { this.toast.info('Viagem sinalizada', `${trip.origin} -> ${trip.destination}`); }
   countBy(status: string): number { return this.trips().filter(trip => trip.status === status).length; }
+  activeCount(): number { return this.trips().filter(trip => ['scheduled', 'active'].includes(trip.status)).length; }
   revenue(): number { return this.trips().reduce((sum, trip) => sum + trip.price * (trip.seats_total - trip.seats_available), 0); }
-  badge(status: string): string { return ({ active:'badge--success', ongoing:'badge--info', completed:'badge--neutral', cancelled:'badge--error', pending:'badge--warning' } as Record<string, string>)[status] || 'badge--neutral'; }
-  label(status: string): string { return ({ active:'Ativa', ongoing:'Em curso', completed:'Concluida', cancelled:'Cancelada', pending:'Pendente' } as Record<string, string>)[status] || status; }
+  badge(status: string): string { return ({ scheduled:'badge--success', active:'badge--success', ongoing:'badge--info', in_progress:'badge--info', completed:'badge--neutral', cancelled:'badge--error', pending:'badge--warning' } as Record<string, string>)[status] || 'badge--neutral'; }
+  label(status: string): string { return ({ scheduled:'Ativa', active:'Ativa', ongoing:'Em curso', in_progress:'Em curso', completed:'Concluida', cancelled:'Cancelada', pending:'Pendente' } as Record<string, string>)[status] || status; }
 }

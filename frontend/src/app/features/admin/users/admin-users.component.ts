@@ -295,26 +295,32 @@ export class AdminUsersComponent implements OnInit {
   Math = Math;
 
   roleFilters = [
-    { value: '', label: 'Todos', icon: '', count: 11645 },
-    { value: 'passenger', label: 'Passageiros', icon: '', count: 8432 },
-    { value: 'driver', label: 'Motoristas', icon: '', count: 3201 },
-    { value: 'admin', label: 'Admins', icon: '', count: 12 }
+    { value: '', label: 'Todos', icon: '', count: 0 },
+    { value: 'passenger', label: 'Passageiros', icon: '', count: 0 },
+    { value: 'driver', label: 'Motoristas', icon: '', count: 0 },
+    { value: 'admin', label: 'Admins', icon: '', count: 0 }
   ];
 
-  ngOnInit(): void { this.loadUsers(); }
+  ngOnInit(): void {
+    this.loadRoleCounts();
+    this.loadUsers();
+  }
 
   loadUsers(): void {
     this.loading.set(true);
-    this.adminService.getUsers({
+    const params: Record<string, string | number> = {
       page: this.currentPage(),
       per_page: this.perPage,
       role: this.activeRole,
-      status: this.statusFilter,
       search: this.searchQuery,
       sort_by: this.sortBy
-    }).subscribe({
+    };
+    if (this.statusFilter === 'active') params['blocked'] = 0;
+    if (this.statusFilter === 'inactive') params['blocked'] = 1;
+
+    this.adminService.getUsers(params).subscribe({
       next: (res) => {
-        this.users.set(res.data);
+        this.users.set(this.sortUsers(res.data));
         this.total.set(res.meta.total);
         this.lastPage.set(res.meta.last_page);
         this.loading.set(false);
@@ -325,6 +331,24 @@ export class AdminUsersComponent implements OnInit {
         this.lastPage.set(1);
         this.loading.set(false);
       }
+    });
+  }
+
+  loadRoleCounts(): void {
+    this.adminService.getStats().subscribe({
+      next: stats => {
+        this.roleFilters = this.roleFilters.map(filter => ({
+          ...filter,
+          count: filter.value === 'passenger'
+            ? stats.total_passengers
+            : filter.value === 'driver'
+              ? stats.total_drivers
+              : filter.value === 'admin'
+                ? Math.max(stats.total_users - stats.total_passengers - stats.total_drivers, 0)
+                : stats.total_users
+        }));
+      },
+      error: () => undefined
     });
   }
 
@@ -407,16 +431,11 @@ export class AdminUsersComponent implements OnInit {
     return new Date(dt).toLocaleDateString('pt-AO', { day: '2-digit', month: 'short', year: 'numeric' });
   }
 
-  getMockUsers(): User[] {
-    return Array.from({ length: 15 }, (_, i) => ({
-      id: i + 1,
-      name: ['António Silva', 'Maria Santos', 'João Pedro', 'Ana Costa', 'Carlos Mendes', 'Beatriz Lopes', 'Pedro Neto', 'Sofia Alves', 'Rui Ferreira', 'Catarina Lima', 'Miguel Santos', 'Isabel Costa', 'Luís Pereira', 'Margarida Silva', 'Tiago Nunes'][i],
-      email: `user${i + 1}@example.com`,
-      role: (['passenger', 'driver', 'passenger', 'driver', 'passenger', 'admin', 'passenger', 'driver', 'passenger', 'passenger', 'driver', 'passenger', 'passenger', 'driver', 'passenger'] as const)[i],
-      is_active: i % 5 !== 3,
-      rating: 4.2 + Math.random() * 0.8,
-      total_trips: Math.floor(Math.random() * 300),
-      created_at: new Date(Date.now() - Math.random() * 365 * 86400000).toISOString()
-    }));
+  private sortUsers(users: User[]): User[] {
+    return [...users].sort((a, b) => {
+      if (this.sortBy === 'name') return a.name.localeCompare(b.name, 'pt-AO');
+      if (this.sortBy === 'total_trips') return Number(b.total_trips || 0) - Number(a.total_trips || 0);
+      return new Date(b.created_at || '').getTime() - new Date(a.created_at || '').getTime();
+    });
   }
 }

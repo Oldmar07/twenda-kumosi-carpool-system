@@ -46,6 +46,13 @@ class RateLimitMiddleware
         )->execute([$row['id']]);
     }
 
+    public static function clear(string $action = 'api'): void
+    {
+        $db = Database::getInstance();
+        $db->prepare('DELETE FROM rate_limits WHERE identifier = ? AND action = ?')
+            ->execute([self::getIdentifier(), $action]);
+    }
+
     private static function getIdentifier(): string
     {
         return $_SERVER['HTTP_X_FORWARDED_FOR']

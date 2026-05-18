@@ -25,7 +25,9 @@ export class AdminService {
         if (v !== undefined && v !== null && v !== '') httpParams = httpParams.set(k, String(v));
       });
     }
-    return this.http.get<PaginatedResponse<User>>(`${this.API}/users`, { params: httpParams });
+    return this.http.get<PaginatedResponse<User>>(`${this.API}/users`, { params: httpParams }).pipe(
+      map(res => ({ ...res, data: res.data.map(user => this.normalizeUser(user as any)) }))
+    );
   }
 
   getUserById(id: number): Observable<User> {
@@ -56,7 +58,9 @@ export class AdminService {
         if (v !== undefined && v !== null) httpParams = httpParams.set(k, String(v));
       });
     }
-    return this.http.get<PaginatedResponse<Trip>>(`${this.API}/trips`, { params: httpParams });
+    return this.http.get<PaginatedResponse<Trip>>(`${this.API}/trips`, { params: httpParams }).pipe(
+      map(res => ({ ...res, data: res.data.map(trip => this.normalizeTrip(trip as any)) }))
+    );
   }
 
   // Logs
@@ -117,5 +121,74 @@ export class AdminService {
         new_users: Number(item.new_users || item.registrations || 0)
       }))
     };
+  }
+
+  private normalizeUser(raw: any): User {
+    return {
+      ...raw,
+      id: Number(raw.id || 0),
+      rating: Number(raw.rating ?? raw.average_rating ?? 0),
+      average_rating: Number(raw.average_rating ?? raw.rating ?? 0),
+      total_trips: Number(raw.total_trips || 0),
+      phone_verified: Boolean(Number(raw.phone_verified ?? 0)),
+      identity_verified: Boolean(Number(raw.identity_verified ?? 0)),
+      is_active: raw.is_active === undefined ? true : Boolean(Number(raw.is_active)),
+      is_blocked: Boolean(Number(raw.is_blocked ?? 0))
+    } as User;
+  }
+
+  private normalizeTrip(raw: any): Trip {
+    const departure = raw.departure_time?.includes?.('T')
+      ? raw.departure_time
+      : `${raw.departure_date || ''}T${raw.departure_time || '00:00:00'}`;
+    const status = this.normalizeTripStatus(raw.status);
+    const totalSeats = Number(raw.seats_total ?? raw.total_seats ?? 0);
+    const availableSeats = Number(raw.seats_available ?? raw.available_seats ?? totalSeats);
+
+    return {
+      ...raw,
+      origin: raw.origin || raw.origin_address || raw.origin_city || '',
+      destination: raw.destination || raw.dest_address || raw.dest_city || '',
+      departure_time: departure,
+      seats_available: availableSeats,
+      seats_total: totalSeats || availableSeats,
+      price: Number(raw.price ?? raw.price_per_seat ?? 0),
+      duration_min: Number(raw.duration_min ?? raw.duration_minutes ?? 0),
+      origin_lat: raw.origin_lat !== null && raw.origin_lat !== undefined ? Number(raw.origin_lat) : undefined,
+      origin_lng: raw.origin_lng !== null && raw.origin_lng !== undefined ? Number(raw.origin_lng) : undefined,
+      destination_lat: raw.destination_lat ?? raw.dest_lat,
+      destination_lng: raw.destination_lng ?? raw.dest_lng,
+      status,
+      driver: raw.driver || {
+        id: Number(raw.driver_id || 0),
+        uuid: raw.driver_uuid,
+        name: raw.driver_name || `Motorista #${raw.driver_id || ''}`.trim(),
+        email: '',
+        role: 'driver',
+        avatar: raw.driver_avatar,
+        rating: Number(raw.driver_rating || 0),
+        average_rating: Number(raw.driver_rating || 0),
+        total_trips: Number(raw.driver_total_trips || 0),
+        vehicle: raw.car_model ? {
+          id: 0,
+          model: raw.car_model,
+          plate: raw.car_plate || '',
+          color: raw.car_color || '',
+          seats: totalSeats
+        } : undefined
+      }
+    } as Trip;
+  }
+
+  private normalizeTripStatus(status?: string): Trip['status'] {
+    return ({
+      scheduled: 'scheduled',
+      in_progress: 'ongoing',
+      active: 'active',
+      ongoing: 'ongoing',
+      completed: 'completed',
+      cancelled: 'cancelled',
+      pending: 'pending'
+    } as Record<string, Trip['status']>)[status || ''] || 'scheduled';
   }
 }

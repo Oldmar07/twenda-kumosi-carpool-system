@@ -98,9 +98,9 @@ class BookingController
             Response::forbidden(__('bookings.not_yours'));
         }
 
-        $this->bookingService->accept((int)$booking['id']);
+        $updated = $this->bookingService->accept((int)$booking['id']);
         ActivityLogService::log('booking_accepted', 'Reserva aceite', $user['id']);
-        Response::ok(null, __('bookings.accepted'));
+        Response::ok($updated, __('bookings.accepted'));
     }
 
     // ── POST /bookings/{uuid}/reject ──────────────────────────
@@ -114,8 +114,8 @@ class BookingController
             Response::forbidden(__('bookings.not_yours'));
         }
 
-        $this->bookingService->reject((int)$booking['id']);
-        Response::ok(null, __('bookings.rejected'));
+        $updated = $this->bookingService->reject((int)$booking['id']);
+        Response::ok($updated, __('bookings.rejected'));
     }
 
     // ── POST /bookings/{uuid}/cancel ──────────────────────────
@@ -134,7 +134,7 @@ class BookingController
         }
 
         $by = $user['role'] === 'admin' ? 'admin' : ($isPassenger ? 'passenger' : 'driver');
-        $this->bookingService->cancel((int)$booking['id'], $by, $data['reason'] ?? '');
-        Response::ok(null, __('bookings.cancelled'));
+        $updated = $this->bookingService->cancel((int)$booking['id'], $by, $data['reason'] ?? '');
+        Response::ok($updated, __('bookings.cancelled'));
     }
 }

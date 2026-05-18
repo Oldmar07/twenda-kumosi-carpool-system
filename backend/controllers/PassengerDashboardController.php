@@ -24,8 +24,8 @@ class PassengerDashboardController
                 SUM(CASE WHEN b.status = 'completed' OR t.status = 'completed' THEN 1 ELSE 0 END) AS completed_trips,
                 SUM(CASE WHEN b.status = 'cancelled' THEN 1 ELSE 0 END) AS cancelled_trips,
                 SUM(CASE WHEN b.status IN ('pending','accepted') AND t.status IN ('scheduled','in_progress') THEN 1 ELSE 0 END) AS pending_trips,
-                COALESCE(SUM(CASE WHEN DATE_FORMAT(COALESCE(p.paid_at, b.created_at), '%Y-%m') = ? AND COALESCE(p.status, 'completed') IN ('completed','pending') THEN COALESCE(p.amount, b.total_price) ELSE 0 END), 0) AS monthly_spent,
-                COALESCE(SUM(CASE WHEN COALESCE(p.status, 'completed') IN ('completed','pending') THEN COALESCE(p.amount, b.total_price) ELSE 0 END), 0) AS total_spent,
+                COALESCE(SUM(CASE WHEN DATE_FORMAT(COALESCE(p.paid_at, b.created_at), '%Y-%m') = ? AND b.status IN ('accepted','completed') AND COALESCE(p.status, 'completed') IN ('completed','pending') THEN COALESCE(p.amount, b.total_price) ELSE 0 END), 0) AS monthly_spent,
+                COALESCE(SUM(CASE WHEN b.status IN ('accepted','completed') AND COALESCE(p.status, 'completed') IN ('completed','pending') THEN COALESCE(p.amount, b.total_price) ELSE 0 END), 0) AS total_spent,
                 COUNT(DISTINCT r.id) AS reviews_made,
                 COUNT(DISTINCT CASE WHEN driver_usage.ride_count >= 2 THEN t.driver_id END) AS favorite_drivers
             FROM bookings b
@@ -63,7 +63,7 @@ class PassengerDashboardController
 
         $monthly = $this->fetchAll("
             SELECT DATE_FORMAT(t.departure_date, '%Y-%m') AS label,
-                   COALESCE(SUM(CASE WHEN COALESCE(p.status, 'completed') IN ('completed','pending') THEN COALESCE(p.amount, b.total_price) ELSE 0 END), 0) AS spent,
+                   COALESCE(SUM(CASE WHEN b.status IN ('accepted','completed') AND COALESCE(p.status, 'completed') IN ('completed','pending') THEN COALESCE(p.amount, b.total_price) ELSE 0 END), 0) AS spent,
                    COUNT(*) AS trips
             FROM bookings b
             JOIN trips t ON t.id = b.trip_id AND t.deleted_at IS NULL

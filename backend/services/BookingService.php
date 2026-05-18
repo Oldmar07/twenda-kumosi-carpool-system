@@ -46,7 +46,10 @@ class BookingService
             Response::badRequest(__('bookings.cannot_book_own'));
         }
         if ($trip['status'] !== 'scheduled') {
-            Response::badRequest(__('trips.cannot_cancel'));
+            Response::badRequest('Esta viagem nao esta disponivel para reservas.');
+        }
+        if ($this->isPastDeparture($trip)) {
+            Response::badRequest('Esta viagem ja passou e nao aceita novas reservas.');
         }
         if ($this->bookings->existsForPassenger((int)$trip['id'], (int)$authUser['id'])) {
             Response::badRequest(__('trips.already_booked'));
@@ -66,6 +69,10 @@ class BookingService
             if (!$freshTrip || (int)$freshTrip['available_seats'] < $seats) {
                 $db->rollBack();
                 Response::badRequest(__('trips.no_seats'));
+            }
+            if ($freshTrip['status'] !== 'scheduled' || $this->isPastDeparture($freshTrip)) {
+                $db->rollBack();
+                Response::badRequest('Esta viagem ja passou e nao aceita novas reservas.');
             }
 
             $status = (($freshTrip['booking_mode'] ?? 'manual') === 'automatic') ? 'accepted' : 'pending';
@@ -114,7 +121,7 @@ class BookingService
         return $booking;
     }
 
-    public function accept(int $bookingId): void
+    public function accept(int $bookingId): array
     {
         $booking = $this->bookings->findById($bookingId);
         if (!$booking || $booking['status'] !== 'pending') {
@@ -137,9 +144,11 @@ class BookingService
 
         $mailService = new MailService();
         $mailService->sendBookingAccepted($passenger, $trip);
+
+        return $this->bookings->findById($bookingId);
     }
 
-    public function reject(int $bookingId): void
+    public function reject(int $bookingId): array
     {
         $booking = $this->bookings->findById($bookingId);
         if (!$booking || $booking['status'] !== 'pending') {
@@ -156,9 +165,11 @@ class BookingService
             'A sua solicitacao de reserva foi rejeitada pelo motorista.',
             ['booking_uuid' => $booking['uuid']]
         );
+
+        return $this->bookings->findById($bookingId);
     }
 
-    public function cancel(int $bookingId, string $cancelledBy, string $reason = ''): void
+    public function cancel(int $bookingId, string $cancelledBy, string $reason = ''): array
     {
         $booking = $this->bookings->findById($bookingId);
         if (!$booking || in_array($booking['status'], ['cancelled', 'rejected', 'completed'], true)) {
@@ -185,12 +196,20 @@ class BookingService
             'Uma reserva foi cancelada.',
             ['booking_uuid' => $booking['uuid']]
         );
+
+        return $this->bookings->findById($bookingId);
     }
 
     private function safeLogPayload(array $data): array
     {
         unset($data['password'], $data['token'], $data['authorization']);
         return $data;
+    }
+
+    private function isPastDeparture(array $trip): bool
+    {
+        $departure = strtotime(($trip['departure_date'] ?? '') . ' ' . ($trip['departure_time'] ?? '00:00:00'));
+        return $departure !== false && $departure < time();
     }
 
     private function ensureConversation(array $booking): void

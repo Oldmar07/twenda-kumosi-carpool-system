@@ -67,6 +67,7 @@ class AuthController
             $data['password']
         );
 
+        RateLimitMiddleware::clear('login');
         ActivityLogService::log('login', 'Login: ' . $data['email']);
 
         Response::ok($result, __('auth.login_success'));

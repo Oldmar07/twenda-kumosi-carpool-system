@@ -84,7 +84,7 @@ export class TripService {
   // Passenger
   bookTrip(tripId: number, seats: number, notes?: string): Observable<Booking> {
     return this.http.post<{ data: Booking } | Booking>(`${this.API}/bookings`, { trip_id: tripId, seats_booked: seats, notes })
-      .pipe(map(res => this.unwrap<Booking>(res)));
+      .pipe(map(res => this.normalizeBooking(this.unwrap<Booking>(res) as any)));
   }
 
   getMyBookings(params?: Record<string, string>): Observable<PaginatedResponse<Booking>> {
@@ -99,17 +99,17 @@ export class TripService {
 
   cancelBooking(bookingId: number): Observable<Booking> {
     return this.http.post<{ data: Booking } | Booking>(`${this.API}/bookings/${bookingId}/cancel`, {})
-      .pipe(map(res => this.unwrap<Booking>(res)));
+      .pipe(map(res => this.normalizeBooking(this.unwrap<Booking>(res) as any)));
   }
 
   confirmPassenger(bookingId: number): Observable<Booking> {
     return this.http.post<{ data: Booking } | Booking>(`${this.API}/bookings/${bookingId}/accept`, {})
-      .pipe(map(res => this.unwrap<Booking>(res)));
+      .pipe(map(res => this.normalizeBooking(this.unwrap<Booking>(res) as any)));
   }
 
   rejectPassenger(bookingId: number): Observable<Booking> {
     return this.http.post<{ data: Booking } | Booking>(`${this.API}/bookings/${bookingId}/reject`, {})
-      .pipe(map(res => this.unwrap<Booking>(res)));
+      .pipe(map(res => this.normalizeBooking(this.unwrap<Booking>(res) as any)));
   }
 
   private normalizeBooking(raw: any): Booking {

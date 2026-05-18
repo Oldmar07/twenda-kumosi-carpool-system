@@ -109,7 +109,8 @@ export const routes: Routes = [
     children: [
       {
         path: 'dashboard',
-        loadComponent: () => import('./features/passenger/dashboard/passenger-dashboard.component').then(m => m.PassengerDashboardComponent)
+        redirectTo: '/profiles/me',
+        pathMatch: 'full'
       },
       {
         path: 'search',
@@ -127,7 +128,7 @@ export const routes: Routes = [
         path: 'ratings',
         loadComponent: () => import('./features/passenger/ratings/passenger-ratings.component').then(m => m.PassengerRatingsComponent)
       },
-      { path: '', redirectTo: 'dashboard', pathMatch: 'full' }
+      { path: '', redirectTo: '/profiles/me', pathMatch: 'full' }
     ]
   },
 

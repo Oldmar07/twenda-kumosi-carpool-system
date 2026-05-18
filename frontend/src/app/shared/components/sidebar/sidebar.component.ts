@@ -424,7 +424,6 @@ export class SidebarComponent {
       sections.push({
         label: 'Passageiro',
         items: [
-          { label: 'Dashboard', route: '/passenger/dashboard', icon: 'dashboard' },
           { label: 'Pesquisar', route: '/passenger/search', icon: 'search' },
           { label: 'Reservas', route: '/passenger/bookings', icon: 'file' },
           { label: 'Chat', route: '/chat', icon: 'chat' },

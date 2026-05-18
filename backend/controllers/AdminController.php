@@ -223,9 +223,10 @@ class AdminController
             'status'     => Sanitizer::string($_GET['status'] ?? ''),
             'origin_city'=> Sanitizer::string($_GET['origin'] ?? ''),
             'dest_city'  => Sanitizer::string($_GET['dest']   ?? ''),
+            'search'     => Sanitizer::string($_GET['search'] ?? ''),
         ];
         $page   = Paginator::parse();
-        $result = $this->trips->search($filters, $page['per_page'], $page['offset']);
+        $result = $this->trips->adminSearch($filters, $page['per_page'], $page['offset']);
         Response::paginated($result['data'], Paginator::meta($result['total'], $page['page'], $page['per_page']));
     }
 

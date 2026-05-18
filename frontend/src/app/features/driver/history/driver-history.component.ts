@@ -69,6 +69,9 @@ import { SidebarComponent } from '../../../shared/components/sidebar/sidebar.com
                           <button class="btn btn--success btn--sm" [disabled]="isActionLoading(trip.id)" (click)="complete(trip)">Concluir</button>
                           <button class="btn btn--danger btn--sm" [disabled]="isActionLoading(trip.id)" (click)="cancel(trip)">Cancelar</button>
                         }
+                        @if (canReuse(trip)) {
+                          <a class="btn btn--primary btn--sm" [routerLink]="['/driver/trips/create']" [queryParams]="{ reuse: trip.uuid || trip.id }">{{ reuseLabel(trip) }}</a>
+                        }
                         <a class="btn btn--secondary btn--sm" [routerLink]="['/driver/trips', trip.id, 'passengers']">Passageiros</a>
                       </div>
                     </td>
@@ -136,6 +139,14 @@ export class DriverHistoryComponent implements OnInit {
     return ['scheduled', 'active', 'ongoing', 'in_progress'].includes(trip.status);
   }
 
+  canReuse(trip: Trip): boolean {
+    return ['completed', 'cancelled'].includes(trip.status) || this.isPastTrip(trip);
+  }
+
+  reuseLabel(trip: Trip): string {
+    return this.isPastTrip(trip) && trip.status === 'scheduled' ? 'Reagendar' : 'Reutilizar';
+  }
+
   isActionLoading(tripId: number): boolean {
     return this.actionLoading() === tripId;
   }
@@ -174,6 +185,11 @@ export class DriverHistoryComponent implements OnInit {
 
   private replaceTrip(updated: Trip): void {
     this.trips.update(items => items.map(item => item.id === updated.id ? updated : item));
+  }
+
+  private isPastTrip(trip: Trip): boolean {
+    const departure = new Date(trip.departure_time || '');
+    return !Number.isNaN(departure.getTime()) && departure.getTime() < Date.now();
   }
 
   badge(status: string): string {

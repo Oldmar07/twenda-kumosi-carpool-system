@@ -3,6 +3,8 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
+import { HttpClient } from '@angular/common/http';
+import { environment } from '../../../environments/environment';
 import { AuthService } from '../../core/services/auth.service';
 import { TripService } from '../../core/services/trip.service';
 import { Trip } from '../../core/models';
@@ -13,16 +15,16 @@ import { NavbarComponent } from '../../shared/components/navbar/navbar.component
   standalone: true,
   imports: [CommonModule, FormsModule, RouterLink, TranslateModule, NavbarComponent],
   styles: [`
-    .home-page { background: var(--bg-base); min-height: 100vh; }
+    .home-page { background: var(--bg-base); min-height: 100vh; padding-top: var(--navbar-height); }
     :host ::ng-deep .navbar { left: 0 !important; }
 
     .hero {
       position: relative;
-      min-height: 92vh;
+      min-height: calc(100vh - var(--navbar-height));
       display: flex;
       align-items: center;
       overflow: hidden;
-      padding: 104px var(--space-8) 84px;
+      padding: clamp(48px, 6vw, 72px) var(--space-8);
       background:
         linear-gradient(105deg, rgba(0,0,0,.9) 0%, rgba(0,0,0,.68) 48%, rgba(0,0,0,.2) 100%),
         url('/assets/angola_ride_1.png') center/cover;
@@ -129,11 +131,11 @@ import { NavbarComponent } from '../../shared/components/navbar/navbar.component
     .stat-item .value { font-family: var(--font-display); font-size: 2rem; font-weight: 700; color: var(--text-primary); }
     .stat-item .label { color: var(--text-muted); font-size: .88rem; }
 
-    .section-container { max-width: 1180px; margin: 0 auto; padding: var(--space-14) var(--space-8); }
-    .section-header { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-4); margin-bottom: var(--space-8); }
+    .section-container { max-width: 1180px; margin: 0 auto; padding: clamp(42px, 6vw, 72px) var(--space-8); }
+    .section-header { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-4); margin-bottom: var(--space-6); }
     .section-tag { display: inline-block; background: rgba(255,213,0,.14); color: var(--brand-primary); border-radius: var(--radius-full); padding: 5px 11px; font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; margin-bottom: var(--space-2); }
     .section-header h2 { font-size: clamp(1.6rem, 3vw, 2.15rem); font-weight: 700; }
-    .trips-grid, .drivers-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: var(--space-5); }
+    .trips-grid, .drivers-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: var(--space-5); align-items: start; }
     .trip-card-home, .driver-card-home {
       display: block;
       background: var(--bg-card);
@@ -148,16 +150,16 @@ import { NavbarComponent } from '../../shared/components/navbar/navbar.component
     .driver-meta { color: var(--text-muted); font-size: .82rem; display: flex; align-items: center; gap: 6px; }
     .route-section { position: relative; padding-left: 22px; margin-bottom: var(--space-4); }
     .route-section::before { content: ''; position: absolute; left: 6px; top: 14px; bottom: 14px; width: 2px; background: linear-gradient(to bottom, var(--brand-primary), var(--success)); }
-    .loc { display: flex; align-items: center; gap: var(--space-3); padding: 7px 0; }
+    .loc { display: flex; align-items: flex-start; gap: var(--space-3); padding: 7px 0; }
     .dot { position: absolute; left: 0; width: 13px; height: 13px; border-radius: 50%; border: 2px solid var(--brand-primary); background: var(--bg-card); }
     .dot.dest { border-color: var(--success); background: var(--success); }
-    .loc-text { color: var(--text-primary); font-weight: 500; }
+    .loc-text { color: var(--text-primary); font-weight: 500; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     .trip-footer { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding-top: var(--space-4); border-top: 1px solid var(--border-default); }
     .trip-meta { display: flex; flex-wrap: wrap; gap: var(--space-4); color: var(--text-muted); font-size: .86rem; }
     .trip-meta span { display: inline-flex; align-items: center; gap: 6px; }
     .trip-price { color: var(--brand-primary); font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; }
 
-    .map-section { background: var(--bg-surface); padding: var(--space-14) var(--space-8); border-top: 1px solid var(--border-default); border-bottom: 1px solid var(--border-default); }
+    .map-section { background: var(--bg-surface); padding: clamp(42px, 6vw, 72px) var(--space-8); border-top: 1px solid var(--border-default); border-bottom: 1px solid var(--border-default); }
     .map-wrapper { max-width: 1180px; margin: 0 auto; }
     #home-map { height: 450px; border-radius: var(--radius-xl); border: 1px solid var(--border-default); box-shadow: var(--shadow-xl); overflow: hidden; }
 
@@ -191,7 +193,7 @@ import { NavbarComponent } from '../../shared/components/navbar/navbar.component
       .hero-search-card { max-width: 560px; }
     }
     @media (max-width: 700px) {
-      .hero { min-height: auto; padding: 92px var(--space-5) 52px; align-items: flex-start; }
+      .hero { min-height: auto; padding: 44px var(--space-5) 52px; align-items: flex-start; }
       .hero h1 { font-size: 2.35rem; }
       .hero p { font-size: 1rem; line-height: 1.65; margin-bottom: var(--space-6); }
       .hero-actions .btn { width: 100%; }
@@ -331,7 +333,7 @@ import { NavbarComponent } from '../../shared/components/navbar/navbar.component
                     <div style="font-weight:600;font-size:.94rem;color:var(--text-primary)">{{ trip.driver?.name }}</div>
                     <div class="driver-meta">{{ 'HOME.RATING' | translate }} {{ trip.driver?.rating?.toFixed(1) || '5.0' }} · {{ trip.driver?.vehicle?.make }} {{ trip.driver?.vehicle?.model }}</div>
                   </div>
-                  <span class="badge badge--success" style="margin-left:auto">{{ 'HOME.AVAILABLE' | translate }}</span>
+                  <span class="badge" [class]="homeTripBadgeClass(trip)" style="margin-left:auto">{{ homeTripStatusLabel(trip) }}</span>
                 </div>
                 <div class="route-section">
                   <div class="loc"><div class="dot"></div><span class="loc-text">{{ trip.origin }}</span></div>
@@ -414,6 +416,7 @@ import { NavbarComponent } from '../../shared/components/navbar/navbar.component
 export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
   auth = inject(AuthService);
   private tripService = inject(TripService);
+  private http = inject(HttpClient);
 
   searchOrigin = '';
   searchDestination = '';
@@ -424,6 +427,8 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
   loadingTrips = signal(true);
 
   private map: any;
+  private mapLayer: any;
+  private refreshTimer?: ReturnType<typeof setInterval>;
 
   systemStats = [
     { value: '0', label: 'HOME.STATS.USERS' },
@@ -435,10 +440,8 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
   featuredDrivers: any[] = [];
 
   ngOnInit(): void {
-    this.tripService.getPopularTrips().subscribe({
-      next: (trips) => { this.popularTrips.set(trips); this.loadingTrips.set(false); },
-      error: () => { this.popularTrips.set([]); this.loadingTrips.set(false); }
-    });
+    this.loadHomeData(true);
+    this.refreshTimer = setInterval(() => this.loadHomeData(false), 30000);
   }
 
   ngAfterViewInit(): void {
@@ -446,7 +449,29 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
+    if (this.refreshTimer) clearInterval(this.refreshTimer);
     if (this.map) { this.map.remove(); this.map = null; }
+  }
+
+  private loadHomeData(showLoading: boolean): void {
+    if (showLoading) this.loadingTrips.set(true);
+    this.http.get<{ data: any }>(`${environment.apiUrl}/home`, { params: { t: String(Date.now()) } }).subscribe({
+      next: (res) => {
+        const data = res.data || {};
+        this.popularTrips.set((data.popular_trips || []).map((trip: any) => this.normalizeHomeTrip(trip)));
+        this.featuredDrivers = (data.featured_drivers || []).map((driver: any) => this.normalizeHomeDriver(driver));
+        this.updateSystemStats(data.stats);
+        this.loadingTrips.set(false);
+        this.renderMapMarkers();
+      },
+      error: () => {
+        this.tripService.getPopularTrips().subscribe({
+          next: (trips) => { this.popularTrips.set(trips); this.loadingTrips.set(false); this.renderMapMarkers(); },
+          error: () => { this.popularTrips.set([]); this.loadingTrips.set(false); }
+        });
+        this.featuredDrivers = [];
+      }
+    });
   }
 
   initMap(): void {
@@ -459,6 +484,17 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
       maxZoom: 19
     }).addTo(this.map);
 
+    this.renderMapMarkers();
+  }
+
+  private renderMapMarkers(): void {
+    const L = (window as any).L;
+    if (!L || !this.map) return;
+    if (this.mapLayer) {
+      this.map.removeLayer(this.mapLayer);
+    }
+    this.mapLayer = L.layerGroup().addTo(this.map);
+
     const locations = this.popularTrips()
       .filter(trip => trip.origin_lat && trip.origin_lng)
       .map(trip => ({ lat: Number(trip.origin_lat), lng: Number(trip.origin_lng), label: trip.origin }));
@@ -470,10 +506,12 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
     });
 
     locations.forEach(loc => {
-      L.marker([loc.lat, loc.lng], { icon }).addTo(this.map).bindPopup(`<strong>${loc.label}</strong>`);
+      L.marker([loc.lat, loc.lng], { icon }).addTo(this.mapLayer).bindPopup(`<strong>${loc.label}</strong>`);
     });
 
-    L.polyline(locations.map(l => [l.lat, l.lng]), { color: '#FFD500', weight: 3, opacity: .8, dashArray: '8 4' }).addTo(this.map);
+    if (locations.length > 1) {
+      L.polyline(locations.map(l => [l.lat, l.lng]), { color: '#FFD500', weight: 3, opacity: .8, dashArray: '8 4' }).addTo(this.mapLayer);
+    }
   }
 
   swapLocations(): void {
@@ -492,4 +530,80 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
     return new Date(dt).toLocaleTimeString('pt-AO', { hour: '2-digit', minute: '2-digit' });
   }
 
+  homeTripStatusLabel(trip: Trip): string {
+    if (trip.status === 'completed') return 'Concluida';
+    if (trip.status === 'cancelled') return 'Cancelada';
+    if (this.isPastTrip(trip)) return 'Data expirada';
+    return 'Disponivel';
+  }
+
+  homeTripBadgeClass(trip: Trip): string {
+    if (trip.status === 'completed') return 'badge--neutral';
+    if (trip.status === 'cancelled') return 'badge--error';
+    if (this.isPastTrip(trip)) return 'badge--warning';
+    return 'badge--success';
+  }
+
+  private normalizeHomeTrip(raw: any): Trip {
+    const departure = raw.departure_time?.includes('T')
+      ? raw.departure_time
+      : `${raw.departure_date || ''}T${raw.departure_time || '00:00:00'}`;
+
+    return {
+      ...raw,
+      origin: raw.origin_address || raw.origin_city || '',
+      destination: raw.dest_address || raw.dest_city || '',
+      departure_time: departure,
+      seats_available: Number(raw.available_seats || 0),
+      seats_total: Number(raw.total_seats || raw.available_seats || 0),
+      price: Number(raw.price_per_seat || 0),
+      origin_lat: raw.origin_lat !== null && raw.origin_lat !== undefined ? Number(raw.origin_lat) : undefined,
+      origin_lng: raw.origin_lng !== null && raw.origin_lng !== undefined ? Number(raw.origin_lng) : undefined,
+      status: raw.status,
+      driver: {
+        id: Number(raw.driver_id || 0),
+        uuid: raw.driver_uuid,
+        name: raw.driver_name || 'Motorista',
+        email: '',
+        role: 'driver',
+        avatar: raw.driver_avatar,
+        rating: Number(raw.driver_rating || 0),
+        vehicle: raw.car_model ? {
+          id: 0,
+          make: '',
+          model: raw.car_model,
+          plate: raw.car_plate || '',
+          color: raw.car_color || ''
+        } : undefined
+      }
+    } as Trip;
+  }
+
+  private isPastTrip(trip: Trip): boolean {
+    if (trip.status === 'completed' || trip.status === 'cancelled') return false;
+    const departure = new Date(trip.departure_time || '');
+    return !Number.isNaN(departure.getTime()) && departure.getTime() < Date.now();
+  }
+
+  private normalizeHomeDriver(raw: any): any {
+    return {
+      id: raw.uuid || raw.id,
+      initials: this.getInitials(raw.name),
+      name: raw.name || 'Motorista',
+      vehicle: raw.car_model || 'Viatura por definir',
+      rating: Number(raw.average_rating || 0).toFixed(1),
+      trips: Number(raw.published_trips || raw.total_trips || 0),
+      years: Number(raw.years_on_platform || 0)
+    };
+  }
+
+  private updateSystemStats(stats?: any): void {
+    if (!stats) return;
+    this.systemStats = [
+      { value: Number(stats.users || 0).toLocaleString('pt-AO'), label: 'HOME.STATS.USERS' },
+      { value: Number(stats.trips || 0).toLocaleString('pt-AO'), label: 'HOME.STATS.TRIPS' },
+      { value: Number(stats.rating || 0).toLocaleString('pt-AO', { minimumFractionDigits: 1, maximumFractionDigits: 1 }), label: 'HOME.STATS.RATING' },
+      { value: Number(stats.provinces || 0).toLocaleString('pt-AO'), label: 'HOME.STATS.PROVINCES' }
+    ];
+  }
 }

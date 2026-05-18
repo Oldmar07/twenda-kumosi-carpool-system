@@ -1,7 +1,9 @@
-import { Component, inject } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
+import { HttpClient } from '@angular/common/http';
+import { environment } from '../../../../environments/environment';
 import { AuthService } from '../../../core/services/auth.service';
 import { ToastService } from '../../../core/services/toast.service';
 
@@ -230,18 +232,12 @@ import { ToastService } from '../../../core/services/toast.service';
             Conectamos motoristas e passageiros de forma inteligente.
           </p>
           <div class="hero-stats">
-            <div class="stat">
-              <div class="value">0</div>
-              <div class="label">Utilizadores</div>
-            </div>
-            <div class="stat">
-              <div class="value">0</div>
-              <div class="label">Viagens</div>
-            </div>
-            <div class="stat">
-              <div class="value">0.0</div>
-              <div class="label">Avaliação</div>
-            </div>
+            @for (stat of heroStats; track stat.label) {
+              <div class="stat">
+                <div class="value">{{ stat.value }}</div>
+                <div class="label">{{ stat.label }}</div>
+              </div>
+            }
           </div>
         </div>
       </div>
@@ -356,19 +352,32 @@ import { ToastService } from '../../../core/services/toast.service';
     </div>
   `
 })
-export class LoginComponent {
+export class LoginComponent implements OnInit {
   private fb = inject(FormBuilder);
   private auth = inject(AuthService);
   private toast = inject(ToastService);
+  private http = inject(HttpClient);
 
   showPassword = false;
   loading = false;
   showUnverifiedAlert = false;
+  heroStats = [
+    { value: '0', label: 'Utilizadores' },
+    { value: '0', label: 'Viagens' },
+    { value: '0.0', label: 'Avaliação' }
+  ];
 
   loginForm = this.fb.group({
     email: ['', [Validators.required, Validators.email]],
     password: ['', Validators.required]
   });
+
+  ngOnInit(): void {
+    this.http.get<{ data: any }>(`${environment.apiUrl}/home`, { params: { t: String(Date.now()) } }).subscribe({
+      next: res => this.updateHeroStats(res.data?.stats),
+      error: () => undefined
+    });
+  }
 
   onSubmit(): void {
     if (this.loginForm.invalid) {
@@ -404,5 +413,14 @@ export class LoginComponent {
       message.includes('confirme o seu email') ||
       message.includes('confirm your email')
     );
+  }
+
+  private updateHeroStats(stats?: any): void {
+    if (!stats) return;
+    this.heroStats = [
+      { value: Number(stats.users || 0).toLocaleString('pt-AO'), label: 'Utilizadores' },
+      { value: Number(stats.trips || 0).toLocaleString('pt-AO'), label: 'Viagens' },
+      { value: Number(stats.rating || 0).toLocaleString('pt-AO', { minimumFractionDigits: 1, maximumFractionDigits: 1 }), label: 'Avaliação' }
+    ];
   }
 }

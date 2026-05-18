@@ -35,6 +35,8 @@ import { SidebarComponent } from '../../shared/components/sidebar/sidebar.compon
                     <button class="btn btn--primary" type="button" (click)="book(trip()!)" [disabled]="booking() || trip()!.seats_available < 1">
                       {{ booking() ? 'A reservar...' : 'Reservar viagem' }}
                     </button>
+                  } @else if (unavailableReason()) {
+                    <span class="badge badge--warning">{{ unavailableReason() }}</span>
                   }
                   <a [routerLink]="driverProfileLink(trip()!)" class="btn btn--secondary">Ver motorista</a>
                 </div>
@@ -125,8 +127,29 @@ export class TripDetailComponent implements OnInit {
     });
   }
 
-  canBook(): boolean { return this.auth.currentUser()?.role === 'passenger'; }
+  canBook(): boolean {
+    const trip = this.trip();
+    return this.auth.currentUser()?.role === 'passenger'
+      && !!trip
+      && trip.status === 'scheduled'
+      && trip.seats_available > 0
+      && !this.isPastTrip(trip);
+  }
+  unavailableReason(): string {
+    const trip = this.trip();
+    if (!trip) return '';
+    if (trip.status === 'completed') return 'Viagem concluida';
+    if (trip.status === 'cancelled') return 'Viagem cancelada';
+    if (trip.status !== 'scheduled') return 'Reserva indisponivel';
+    if (this.isPastTrip(trip)) return 'Data expirada';
+    if (trip.seats_available < 1) return 'Sem lugares';
+    return '';
+  }
   driverProfileLink(trip: Trip): unknown[] { return ['/profiles', trip.driver?.uuid || trip.driver?.id || trip.driver_id]; }
   initials(name: string): string { return name.split(' ').slice(0, 2).map(part => part[0]).join('').toUpperCase(); }
-  label(status: string): string { return ({ active:'Ativa', ongoing:'Em curso', completed:'Concluída', cancelled:'Cancelada', pending:'Pendente' } as Record<string, string>)[status] || status; }
+  private isPastTrip(trip: Trip): boolean {
+    const departure = new Date(trip.departure_time || '');
+    return !Number.isNaN(departure.getTime()) && departure.getTime() < Date.now();
+  }
+  label(status: string): string { return ({ scheduled:'Agendada', active:'Ativa', ongoing:'Em curso', completed:'Concluída', cancelled:'Cancelada', pending:'Pendente' } as Record<string, string>)[status] || status; }
 }

@@ -1,7 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { AfterViewInit, Component, OnDestroy, OnInit, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { MapLocation } from '../../../core/models';
 import { GeoService } from '../../../core/services/geo.service';
 import { ThemeService } from '../../../core/services/theme.service';
@@ -231,6 +231,7 @@ export class CreateTripComponent implements OnInit, AfterViewInit, OnDestroy {
   private geo = inject(GeoService);
   private toast = inject(ToastService);
   private router = inject(Router);
+  private route = inject(ActivatedRoute);
 
   loading = signal(false);
   locating = signal(false);
@@ -276,6 +277,10 @@ export class CreateTripComponent implements OnInit, AfterViewInit, OnDestroy {
     const now = new Date();
     now.setMinutes(now.getMinutes() + 30);
     this.tripForm.patchValue({ departure_time: now.toISOString().slice(0, 16) });
+    const reuseId = this.route.snapshot.queryParamMap.get('reuse');
+    if (reuseId) {
+      this.loadReusableTrip(reuseId);
+    }
   }
 
   ngAfterViewInit(): void { setTimeout(() => this.initMap(), 100); }
@@ -378,6 +383,44 @@ export class CreateTripComponent implements OnInit, AfterViewInit, OnDestroy {
       return Array.isArray(first) ? String(first[0]) : String(first);
     }
     return err?.error?.message || err?.error?.error || 'Não foi possível criar a viagem.';
+  }
+
+  private loadReusableTrip(id: string): void {
+    this.tripService.getTripById(id).subscribe({
+      next: trip => {
+        this.tripForm.patchValue({
+          origin: trip.origin,
+          destination: trip.destination,
+          seats_available: trip.seats_total || trip.seats_available || 2,
+          price: trip.price || 0,
+          notes: trip.description || '',
+          booking_mode: (trip as any).booking_mode || 'manual',
+          conversation_preference: (trip as any).conversation_preference || 'flexible',
+          stops: Array.isArray((trip as any).stops) ? (trip as any).stops.join(', ') : ((trip as any).stops || '')
+        });
+        if (trip.origin_lat && trip.origin_lng) {
+          this.selectedOrigin = {
+            lat: Number(trip.origin_lat),
+            lng: Number(trip.origin_lng),
+            label: trip.origin,
+            address: trip.origin
+          };
+        }
+        const destLat = Number((trip as any).destination_lat ?? (trip as any).dest_lat);
+        const destLng = Number((trip as any).destination_lng ?? (trip as any).dest_lng);
+        if (Number.isFinite(destLat) && Number.isFinite(destLng)) {
+          this.selectedDestination = {
+            lat: destLat,
+            lng: destLng,
+            label: trip.destination,
+            address: trip.destination
+          };
+        }
+        setTimeout(() => this.updateMapRoute(), 150);
+        this.toast.success('Viagem reutilizada', 'Ajuste a nova data e publique novamente.');
+      },
+      error: () => this.toast.error('Erro', 'Nao foi possivel carregar a viagem para reutilizar.')
+    });
   }
 
   private initMap(): void {

@@ -4,8 +4,9 @@ import { Component, OnInit, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { environment } from '../../../environments/environment';
-import { User } from '../../core/models';
+import { PassengerDashboardStats, User } from '../../core/models';
 import { AuthService } from '../../core/services/auth.service';
+import { PassengerDashboardService } from '../../core/services/passenger-dashboard.service';
 import { ThemeService } from '../../core/services/theme.service';
 import { ToastService } from '../../core/services/toast.service';
 import { NavbarComponent } from '../../shared/components/navbar/navbar.component';
@@ -53,8 +54,8 @@ import { SidebarComponent } from '../../shared/components/sidebar/sidebar.compon
             </section>
 
             <div class="stats-grid">
-              <div class="stat-card stat-card--gold"><div class="stat-value">{{ user()!.average_rating || user()!.rating || '0.0' }}</div><div class="stat-label">Avaliação</div></div>
-              <div class="stat-card stat-card--green"><div class="stat-value">{{ user()!.total_trips || 0 }}</div><div class="stat-label">Viagens</div></div>
+              <div class="stat-card stat-card--gold"><div class="stat-value">{{ profileRating() }}</div><div class="stat-label">Avaliação</div></div>
+              <div class="stat-card stat-card--green"><div class="stat-value">{{ profileTrips() }}</div><div class="stat-label">{{ user()!.role === 'passenger' ? 'Reservas' : 'Viagens' }}</div></div>
               <div class="stat-card stat-card--blue"><div class="stat-value">{{ user()!.is_active === false ? 'Off' : 'Ativo' }}</div><div class="stat-label">Estado</div></div>
               <div class="stat-card stat-card--orange"><div class="stat-value">{{ since(user()!.created_at) }}</div><div class="stat-label">Na plataforma</div></div>
             </div>
@@ -108,11 +109,26 @@ import { SidebarComponent } from '../../shared/components/sidebar/sidebar.compon
                   </div>
                 </article>
                 <article class="card p-6">
+                  @if (user()!.role === 'passenger') {
+                    <div class="section__header">
+                      <h2 class="section__title">Dados da dashboard</h2>
+                      @if (dashboardLoading()) { <span class="badge badge--neutral">A carregar</span> }
+                    </div>
+                    <div class="dashboard-summary-grid">
+                      @for (item of passengerDashboardItems(); track item.label) {
+                        <div class="dashboard-summary-item">
+                          <span>{{ item.label }}</span>
+                          <strong>{{ item.value }}</strong>
+                        </div>
+                      }
+                    </div>
+                  } @else {
                   <h2 class="section__title">Viatura</h2>
                   @if (user()!.role === 'driver' && user()!.car_model) {
                     <div class="vehicle-line"><img src="assets/car.png" alt=""><strong>{{ user()!.car_model }}</strong><span>{{ user()!.car_plate || 'Sem matrícula' }} · {{ user()!.car_color || 'Cor não informada' }}</span></div>
                   } @else {
                     <p class="text-muted">{{ user()!.role === 'driver' ? 'Sem viatura associada.' : 'Passageiro sem viatura.' }}</p>
+                  }
                   }
                 </article>
               </section>
@@ -143,8 +159,12 @@ import { SidebarComponent } from '../../shared/components/sidebar/sidebar.compon
     .vehicle-line, .vehicle-preview { display:grid; gap:var(--space-3); margin-top:var(--space-5); }
     .vehicle-line img, .vehicle-preview img { width:100%; max-height:160px; object-fit:cover; border-radius:var(--radius-lg); background:var(--bg-input); }
     .vehicle-line span, .vehicle-preview span { color:var(--text-muted); }
+    .dashboard-summary-grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:var(--space-3); margin-top:var(--space-5); }
+    .dashboard-summary-item { min-height:88px; display:flex; flex-direction:column; justify-content:space-between; gap:var(--space-2); padding:var(--space-4); border:1px solid var(--border-default); border-radius:var(--radius-lg); background:var(--bg-input); }
+    .dashboard-summary-item span { color:var(--text-muted); font-size:.875rem; }
+    .dashboard-summary-item strong { font-family:var(--font-display); font-size:1.35rem; color:var(--text-primary); }
     .actions-card { grid-column:1 / -1; display:flex; justify-content:flex-end; }
-    @media (max-width:800px) { .profile-grid, .form-row { grid-template-columns:1fr; } .profile-avatar { position:relative; right:auto; bottom:auto; margin-top:var(--space-6); } .profile-hero { display:block; } }
+    @media (max-width:800px) { .profile-grid, .form-row, .dashboard-summary-grid { grid-template-columns:1fr; } .profile-avatar { position:relative; right:auto; bottom:auto; margin-top:var(--space-6); } .profile-hero { display:block; } }
   `]
 })
 export class ProfileDetailComponent implements OnInit {
@@ -154,12 +174,15 @@ export class ProfileDetailComponent implements OnInit {
   private http = inject(HttpClient);
   private fb = inject(FormBuilder);
   private toast = inject(ToastService);
+  private passengerDashboard = inject(PassengerDashboardService);
 
   user = signal<any | null>(null);
   loading = signal(true);
   saving = signal(false);
   editMode = signal(false);
   avatarPreview = signal<string | null>(null);
+  dashboardLoading = signal(false);
+  passengerStats = signal<PassengerDashboardStats | null>(null);
 
   profileForm = this.fb.group({
     name: ['', [Validators.required, Validators.minLength(2)]],
@@ -186,6 +209,9 @@ export class ProfileDetailComponent implements OnInit {
         this.user.set(user);
         this.profileForm.patchValue(user as any);
         this.loading.set(false);
+        if (user.role === 'passenger' && this.isOwnProfile()) {
+          this.loadPassengerDashboardData();
+        }
       },
       error: () => {
         this.user.set(null);
@@ -241,6 +267,29 @@ export class ProfileDetailComponent implements OnInit {
   initials(name: string): string { return name.split(' ').slice(0, 2).map(part => part[0]).join('').toUpperCase(); }
   roleLabel(role: string): string { return ({ admin: 'Administrador', driver: 'Motorista', passenger: 'Passageiro' } as Record<string, string>)[role] || role; }
   since(dt?: string): string { return dt ? new Date(dt).getFullYear().toString() : '-'; }
+  profileRating(): string {
+    return Number(this.user()?.average_rating || this.user()?.rating || 0).toLocaleString('pt-AO', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  }
+  profileTrips(): string {
+    const user = this.user();
+    if (user?.role === 'passenger' && this.isOwnProfile()) {
+      return this.number(this.passengerStats()?.total_bookings);
+    }
+    return this.number(user?.total_trips);
+  }
+  passengerDashboardItems(): Array<{ label: string; value: string }> {
+    const s = this.passengerStats();
+    return [
+      { label: 'Total de reservas', value: this.number(s?.total_bookings) },
+      { label: 'Viagens realizadas', value: this.number(s?.completed_trips) },
+      { label: 'Viagens pendentes', value: this.number(s?.pending_trips) },
+      { label: 'Viagens canceladas', value: this.number(s?.cancelled_trips) },
+      { label: 'Gastos do mes', value: this.money(s?.monthly_spent) },
+      { label: 'Gastos totais', value: this.money(s?.total_spent) },
+      { label: 'Avaliacoes feitas', value: this.number(s?.reviews_made) },
+      { label: 'Motoristas favoritos', value: this.number(s?.favorite_drivers) }
+    ];
+  }
   avatarSrc(): string {
     const avatar = this.user()?.avatar || '';
     if (!avatar || avatar.startsWith('http') || avatar.startsWith('blob:')) return avatar;
@@ -250,5 +299,26 @@ export class ProfileDetailComponent implements OnInit {
 
   private unwrap<T>(res: T | { data: T }): T {
     return res && typeof res === 'object' && 'data' in res ? (res as { data: T }).data : res as T;
+  }
+
+  private loadPassengerDashboardData(): void {
+    this.dashboardLoading.set(true);
+    this.passengerDashboard.getStats().subscribe({
+      next: stats => {
+        this.passengerStats.set(stats);
+        this.dashboardLoading.set(false);
+      },
+      error: () => {
+        this.dashboardLoading.set(false);
+      }
+    });
+  }
+
+  private number(value?: number): string {
+    return Number(value || 0).toLocaleString('pt-AO');
+  }
+
+  private money(value?: number): string {
+    return `${Number(value || 0).toLocaleString('pt-AO', { maximumFractionDigits: 0 })} Kz`;
   }
 }

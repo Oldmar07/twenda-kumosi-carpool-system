@@ -47,6 +47,7 @@ require_once __DIR__ . '/../controllers/PassengerDashboardController.php';
 require_once __DIR__ . '/../controllers/GeoController.php';
 require_once __DIR__ . '/../controllers/ReportController.php';
 require_once __DIR__ . '/../controllers/ChatController.php';
+require_once __DIR__ . '/../controllers/HomeController.php';
 
 // ── Tabela de rotas ───────────────────────────────────────────
 switch ($resource) {
@@ -57,9 +58,12 @@ switch ($resource) {
         Response::json(['status' => 'ok', 'app' => 'Twenda Kumosi', 'version' => '1.0.0']);
         break;
 
+    case 'home':
+        (new HomeController())->index();
+        break;
+
     // ── AUTH ──────────────────────────────────────────────────
     case 'auth':
-        RateLimitMiddleware::handle('api');
         $ctrl = new AuthController();
         match (true) {
             $requestMethod === 'POST' && $param1 === 'register'           => $ctrl->register(),

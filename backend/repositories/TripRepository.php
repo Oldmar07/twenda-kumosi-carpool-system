@@ -219,6 +219,66 @@ class TripRepository
     }
 
     /**
+     * Listagem administrativa: inclui viagens antigas, sem vagas e todos os estados.
+     */
+    public function adminSearch(array $filters = [], int $limit = 15, int $offset = 0): array
+    {
+        $where  = ['t.deleted_at IS NULL'];
+        $params = [];
+
+        if (!empty($filters['status'])) {
+            $where[] = 't.status = ?';
+            $params[] = $filters['status'];
+        }
+
+        if (!empty($filters['origin_city'])) {
+            $where[] = 'LOWER(t.origin_city) LIKE ?';
+            $params[] = '%' . strtolower($filters['origin_city']) . '%';
+        }
+
+        if (!empty($filters['dest_city'])) {
+            $where[] = 'LOWER(t.dest_city) LIKE ?';
+            $params[] = '%' . strtolower($filters['dest_city']) . '%';
+        }
+
+        if (!empty($filters['search'])) {
+            $where[] = '(LOWER(t.origin_address) LIKE ? OR LOWER(t.origin_city) LIKE ? OR LOWER(t.dest_address) LIKE ? OR LOWER(t.dest_city) LIKE ? OR LOWER(u.name) LIKE ?)';
+            $like = '%' . strtolower($filters['search']) . '%';
+            array_push($params, $like, $like, $like, $like, $like);
+        }
+
+        $whereStr = 'WHERE ' . implode(' AND ', $where);
+
+        $countStmt = $this->db->prepare("
+            SELECT COUNT(*)
+            FROM trips t
+            JOIN users u ON u.id = t.driver_id
+            $whereStr
+        ");
+        $countStmt->execute($params);
+        $total = (int)$countStmt->fetchColumn();
+
+        $params[] = $limit;
+        $params[] = $offset;
+
+        $stmt = $this->db->prepare("
+            SELECT t.*, u.uuid AS driver_uuid, u.name AS driver_name, u.avatar AS driver_avatar,
+                   u.average_rating AS driver_rating, u.total_trips AS driver_total_trips,
+                   u.cancellation_rate AS driver_cancellation_rate,
+                   u.email_verified, u.phone_verified, u.identity_verified,
+                   u.car_model, u.car_plate, u.car_color
+            FROM trips t
+            JOIN users u ON u.id = t.driver_id
+            $whereStr
+            ORDER BY t.departure_date DESC, t.departure_time DESC
+            LIMIT ? OFFSET ?
+        ");
+        $stmt->execute($params);
+
+        return ['total' => $total, 'data' => $stmt->fetchAll()];
+    }
+
+    /**
      * Viagens do motorista autenticado.
      */
     public function byDriver(int $driverId, string $status = '', int $limit = 15, int $offset = 0): array

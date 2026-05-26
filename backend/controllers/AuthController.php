@@ -126,4 +126,27 @@ class AuthController
         Response::ok(null, __('auth.password_reset_success'));
     }
 
+    public function verifyEmail(): void
+    {
+        $token = (string)($_GET['token'] ?? '');
+        if ($token === '') {
+            Response::badRequest(__('auth.token_invalid'));
+        }
+
+        $this->authService->verifyEmail($token);
+        Response::ok(null, __('auth.email_verified_success'));
+    }
+
+    public function resendVerification(): void
+    {
+        RateLimitMiddleware::handle('email');
+
+        $data = Sanitizer::requestBody();
+        $validator = Validator::make($data, ['email' => 'required|email']);
+        if ($validator->fails()) Response::unprocessable($validator->errors());
+
+        $this->authService->resendVerification(Sanitizer::email($data['email']));
+        Response::ok(null, __('auth.verification_sent'));
+    }
+
 }

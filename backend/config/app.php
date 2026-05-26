@@ -31,6 +31,10 @@ return [
     ],
 
     // Paginação
+    'google' => [
+        'api_key' => $_ENV['GOOGLE_API_KEY'] ?? '',
+    ],
+
     'pagination' => [
         'per_page'     => 15,
         'max_per_page' => 100,
@@ -41,7 +45,9 @@ return [
         'login'     => ['attempts' => 5,  'window' => 900],   // 5 tentativas / 15 min
         'register'  => ['attempts' => 10, 'window' => 900],   // 10 / 15 min
         'api'       => ['attempts' => 100, 'window' => 60],   // 100 / min
-        'email'     => ['attempts' => 3,  'window' => 3600],  // 3 reenvios / hora
+        'email'     => ($_ENV['APP_ENV'] ?? 'development') === 'development'
+            ? ['attempts' => 30, 'window' => 3600]  // mais folgado para testes locais
+            : ['attempts' => 3,  'window' => 3600], // 3 reenvios / hora
     ],
 
     // Idiomas suportados

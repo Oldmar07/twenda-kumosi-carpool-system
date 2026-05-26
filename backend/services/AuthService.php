@@ -33,23 +33,44 @@ class AuthService
             Response::badRequest('É necessário aceitar os termos da plataforma.');
         }
 
-        $userId = $this->users->create([
-            'uuid'                       => UuidHelper::generate(),
-            'name'                       => $data['name'],
-            'email'                      => $data['email'],
-            'phone'                      => $data['phone'] ?? null,
-            'password_hash'              => password_hash($data['password'], PASSWORD_BCRYPT, ['cost' => 12]),
-            'role'                       => $data['role'],
-            'date_of_birth'              => $data['date_of_birth'],
-            'language'                   => $data['language'] ?? 'pt',
-            'terms_accepted_at'          => !empty($data['terms_accepted']) ? date('Y-m-d H:i:s') : null,
-            'email_verified'             => 1,
-            'email_verified_at'          => date('Y-m-d H:i:s'),
-            'email_verification_token'   => null,
-            'verification_expires_at'    => null,
-        ]);
+        $verificationToken = bin2hex(random_bytes(32));
+        $mailCfg = require __DIR__ . '/../config/mail.php';
+
+        try {
+            $userId = $this->users->create([
+                'uuid'                       => UuidHelper::generate(),
+                'name'                       => $data['name'],
+                'email'                      => $data['email'],
+                'phone'                      => $data['phone'] ?? null,
+                'password_hash'              => password_hash($data['password'], PASSWORD_BCRYPT, ['cost' => 12]),
+                'role'                       => $data['role'],
+                'date_of_birth'              => $data['date_of_birth'],
+                'language'                   => $data['language'] ?? 'pt',
+                'terms_accepted_at'          => !empty($data['terms_accepted']) ? date('Y-m-d H:i:s') : null,
+                'email_verified'             => 0,
+                'email_verified_at'          => null,
+                'email_verification_token'   => hash('sha256', $verificationToken),
+                'verification_expires_at'    => date('Y-m-d H:i:s', time() + (int)$mailCfg['verification_ttl']),
+            ]);
+        } catch (PDOException $e) {
+            if ($e->getCode() === '23000') {
+                $message = str_contains($e->getMessage(), 'phone')
+                    ? 'Este telefone ja esta associado a outra conta.'
+                    : __('auth.email_already_taken');
+                Response::badRequest($message);
+            }
+            throw $e;
+        }
 
         $email = strtolower($data['email']);
+        $user = [
+            'id' => $userId,
+            'name' => $data['name'],
+            'email' => $email,
+            'role' => $data['role'],
+        ];
+
+        (new MailService())->sendVerificationEmail($user, $verificationToken);
 
         return ['id' => $userId, 'email' => $email];
     }
@@ -75,6 +96,10 @@ class AuthService
 
         if ($user['is_blocked']) {
             Response::forbidden(__('auth.account_blocked'));
+        }
+
+        if (empty($user['email_verified'])) {
+            Response::forbidden(__('auth.email_not_verified'));
         }
 
         // Gera tokens
@@ -162,7 +187,8 @@ class AuthService
         if (!$user) return; // Silencioso por segurança
 
         $token   = bin2hex(random_bytes(32));
-        $expires = date('Y-m-d H:i:s', time() + 7200); // 2h
+        $mailCfg = require __DIR__ . '/../config/mail.php';
+        $expires = date('Y-m-d H:i:s', time() + (int)$mailCfg['reset_ttl']);
 
         $this->users->update($user['id'], [
             'password_reset_token'      => hash('sha256', $token),
@@ -196,6 +222,49 @@ class AuthService
     }
 
     /** Remove campos sensíveis do utilizador para resposta pública */
+    public function verifyEmail(string $token): void
+    {
+        $hashed = hash('sha256', $token);
+        $user = $this->users->findByVerificationToken($hashed);
+
+        if (!$user) {
+            Response::badRequest(__('auth.token_invalid'));
+        }
+
+        if (!empty($user['email_verified'])) {
+            Response::badRequest(__('auth.email_already_verified'));
+        }
+
+        if (($user['verification_expires_at'] ?? '') < date('Y-m-d H:i:s')) {
+            Response::gone(__('auth.token_invalid'));
+        }
+
+        $this->users->update((int)$user['id'], [
+            'email_verified' => 1,
+            'email_verified_at' => date('Y-m-d H:i:s'),
+            'email_verification_token' => null,
+            'verification_expires_at' => null,
+        ]);
+    }
+
+    public function resendVerification(string $email): void
+    {
+        $user = $this->users->findByEmail($email);
+        if (!$user || !empty($user['email_verified'])) {
+            return;
+        }
+
+        $token = bin2hex(random_bytes(32));
+        $mailCfg = require __DIR__ . '/../config/mail.php';
+
+        $this->users->update((int)$user['id'], [
+            'email_verification_token' => hash('sha256', $token),
+            'verification_expires_at' => date('Y-m-d H:i:s', time() + (int)$mailCfg['verification_ttl']),
+        ]);
+
+        (new MailService())->sendVerificationEmail($user, $token);
+    }
+
     private function publicUser(array $user): array
     {
         $remove = ['password_hash', 'refresh_token', 'refresh_token_expires_at',

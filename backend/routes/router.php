@@ -73,6 +73,8 @@ switch ($resource) {
             $requestMethod === 'POST' && $param1 === 'refresh'            => $ctrl->refresh(),
             $requestMethod === 'POST' && $param1 === 'forgot-password'    => $ctrl->forgotPassword(),
             $requestMethod === 'POST' && $param1 === 'reset-password'     => $ctrl->resetPassword(),
+            $requestMethod === 'GET'  && $param1 === 'verify-email'       => $ctrl->verifyEmail(),
+            $requestMethod === 'POST' && $param1 === 'resend-verification'=> $ctrl->resendVerification(),
             default => Response::json(['error' => __('errors.route_not_found')], 404),
         };
         break;

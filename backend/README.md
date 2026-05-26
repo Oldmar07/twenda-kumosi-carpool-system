@@ -118,17 +118,26 @@ curl http://localhost:8000/api/v1/health
 
 ## ✉️ Configuração de Email
 
-### Email opcional (recuperacao de senha e notificacoes)
+### Email com PHPMailer (confirmacao e recuperacao)
 ```env
 MAIL_HOST=smtp.mailtrap.io
 MAIL_PORT=587
 MAIL_USERNAME=seu_user_mailtrap
 MAIL_PASSWORD=sua_senha_mailtrap
 MAIL_ENCRYPTION=tls
-FRONTEND_URL=http://127.0.0.1:4300
+MAIL_FROM_ADDRESS=noreply@twenda.ao
+MAIL_FROM_NAME="Twenda Kumosi"
+MAIL_REPLY_TO=suporte@twenda.ao
+FRONTEND_URL=http://localhost:4200
 ```
 
-O Mailtrap nao e necessario para login/cadastro. A autenticacao usa email, senha e JWT; as credenciais SMTP so sao usadas para recuperacao de senha e notificacoes. Sem `MAIL_USERNAME` e `MAIL_PASSWORD`, o backend nao envia email real e grava links de desenvolvimento em `logs/YYYY-MM-DD.log`.
+Instale as dependencias do backend com `composer install` para usar PHPMailer. Sem `MAIL_USERNAME` e `MAIL_PASSWORD`, o backend nao envia email real e grava o link de desenvolvimento em `logs/YYYY-MM-DD.log`.
+
+Fluxo preparado:
+- Ao registar, o utilizador fica com `email_verified = 0` e recebe `/auth/confirm-email?token=...`.
+- Antes de confirmar o email, o login e bloqueado.
+- Em "Esqueceu a palavra-passe?", o backend envia `/auth/reset-password?token=...`.
+- Tokens de email expiram em 24 horas; tokens de recuperacao expiram em 2 horas.
 
 ### Gmail (produção)
 1. Ative "Acesso a apps menos seguros" ou use uma **App Password**

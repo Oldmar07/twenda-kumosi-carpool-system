@@ -45,6 +45,19 @@ class MailService
         $this->send($user['email'], $user['name'], __('mail.reset_subject'), $html);
     }
 
+    public function sendVerificationEmail(array $user, string $plainToken): void
+    {
+        $link = rtrim($this->cfg['frontend_url'], '/') . '/auth/confirm-email?token=' . urlencode($plainToken);
+
+        $html = $this->renderTemplate('verify-email', [
+            'name'   => $user['name'],
+            'link'   => $link,
+            'expiry' => '24 horas',
+        ]);
+
+        $this->send($user['email'], $user['name'], __('mail.verify_subject'), $html);
+    }
+
     public function sendBookingNotification(array $driver, array $passenger, array $trip, array $booking): void
     {
         $html = $this->renderTemplate('booking-notification', [
@@ -256,6 +269,13 @@ class MailService
                 <p>Recebemos um pedido para redefinir a sua senha. Clique no botao abaixo:</p>
                 <p><a href='{$vars['link']}' style='background:#FFD500;color:#111;padding:12px 24px;border-radius:6px;text-decoration:none;display:inline-block;font-weight:700'>Redefinir senha</a></p>
                 <p style='color:#6b7280'>Este link expira em {$vars['expiry']}. Se nao solicitou isto, ignore este email.</p>
+            ",
+            'verify-email' => "
+                <h2 style='color:#111827'>Confirme o seu email</h2>
+                <p>Ola <strong>$name</strong>,</p>
+                <p>Obrigado por criar conta no $appName. Clique no botao abaixo para confirmar o seu email:</p>
+                <p><a href='{$vars['link']}' style='background:#FFD500;color:#111;padding:12px 24px;border-radius:6px;text-decoration:none;display:inline-block;font-weight:700'>Confirmar email</a></p>
+                <p style='color:#6b7280'>Este link expira em {$vars['expiry']}. Se nao criou esta conta, ignore este email.</p>
             ",
             'booking-notification' => "
                 <h2 style='color:#111827'>Nova reserva recebida</h2>

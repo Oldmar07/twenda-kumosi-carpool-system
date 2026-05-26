@@ -84,7 +84,7 @@ class UserRepository
     public function emailExists(string $email): bool
     {
         $stmt = $this->db->prepare(
-            'SELECT COUNT(*) FROM users WHERE email = ? AND deleted_at IS NULL'
+            'SELECT COUNT(*) FROM users WHERE email = ?'
         );
         $stmt->execute([strtolower($email)]);
         return (int)$stmt->fetchColumn() > 0;
@@ -93,7 +93,7 @@ class UserRepository
     public function phoneExists(string $phone): bool
     {
         $stmt = $this->db->prepare(
-            'SELECT COUNT(*) FROM users WHERE phone = ? AND deleted_at IS NULL'
+            'SELECT COUNT(*) FROM users WHERE phone = ?'
         );
         $stmt->execute([$phone]);
         return (int)$stmt->fetchColumn() > 0;

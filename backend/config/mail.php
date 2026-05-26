@@ -14,7 +14,7 @@ return [
     'from_address'  => $_ENV['MAIL_FROM_ADDRESS'] ?? 'noreply@twenda.ao',
     'from_name'     => $_ENV['MAIL_FROM_NAME'] ?? 'Twenda Kumosi',
     'reply_to'      => $_ENV['MAIL_REPLY_TO'] ?? 'suporte@twenda.ao',
-    'frontend_url'  => $_ENV['FRONTEND_URL'] ?? 'http://127.0.0.1:4300',
+    'frontend_url'  => $_ENV['FRONTEND_URL'] ?? 'http://localhost:4200',
 
     // Verificação de email
     'verification_ttl'  => 24 * 3600, // 24 horas

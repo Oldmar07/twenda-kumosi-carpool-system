@@ -67,6 +67,12 @@ class Response
         self::json(['success' => false, 'error' => $message], 404);
     }
 
+    /** 410 Gone */
+    public static function gone(string $message = 'Gone'): void
+    {
+        self::json(['success' => false, 'error' => $message], 410);
+    }
+
     /** 422 Unprocessable Entity */
     public static function unprocessable(array $errors): void
     {

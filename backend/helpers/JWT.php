@@ -94,10 +94,28 @@ class JWT
      */
     public static function fromRequest(): ?string
     {
-        $header = $_SERVER['HTTP_AUTHORIZATION'] ?? '';
+        // Tenta as fontes mais comuns onde o header pode aparecer em diferentes SAPI/servidores
+        $header = $_SERVER['HTTP_AUTHORIZATION'] ?? $_SERVER['REDIRECT_HTTP_AUTHORIZATION'] ?? '';
+
+        // apache_request_headers / getallheaders podem expor o header em alguns ambientes
+        if (empty($header)) {
+            if (function_exists('apache_request_headers')) {
+                $h = apache_request_headers();
+                if (!empty($h['Authorization'])) $header = $h['Authorization'];
+                if (!empty($h['authorization'])) $header = $h['authorization'];
+            }
+        }
+
+        if (empty($header) && function_exists('getallheaders')) {
+            $h = getallheaders();
+            if (!empty($h['Authorization'])) $header = $h['Authorization'];
+            if (!empty($h['authorization'])) $header = $h['authorization'];
+        }
+
         if (preg_match('/Bearer\s+(.+)/i', $header, $m)) {
             return $m[1];
         }
+
         return null;
     }
 

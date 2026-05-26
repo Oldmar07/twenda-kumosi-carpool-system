@@ -30,6 +30,16 @@ interface NavItem {
 
       &.collapsed { width: var(--sidebar-collapsed); }
 
+      &.overlay {
+        width: var(--sidebar-width) !important;
+        transform: translateX(-100%);
+        box-shadow: var(--shadow-xl);
+
+        &.mobile-open { transform: translateX(0); }
+
+        .toggle-btn { display: none; }
+      }
+
       @media (max-width: 768px) {
         transform: translateX(-100%);
         width: var(--sidebar-width) !important;
@@ -272,9 +282,43 @@ interface NavItem {
 
       @media (max-width: 768px) { display: none; }
     }
+
+    .mobile-close-btn {
+      display: none;
+      position: absolute;
+      right: 14px;
+      top: 14px;
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.06);
+      color: white;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      z-index: 24;
+      transition: background var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+
+      &:hover {
+        background: var(--brand-primary);
+        border-color: var(--brand-primary);
+        color: #111111;
+      }
+
+      @media (max-width: 768px) {
+        display: flex;
+      }
+    }
   `],
   template: `
-    <aside class="sidebar" [class.collapsed]="themeService.sidebarCollapsed()" [class.mobile-open]="mobileOpen || themeService.mobileSidebarOpen()">
+    <aside class="sidebar" [class.collapsed]="themeService.sidebarCollapsed()" [class.mobile-open]="mobileOpen || themeService.mobileSidebarOpen()" [class.overlay]="overlay">
+      <button class="mobile-close-btn" type="button" (click)="themeService.closeMobileSidebar()" title="Fechar menu" aria-label="Fechar menu">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round">
+          <path d="M18 6L6 18M6 6l12 12"/>
+        </svg>
+      </button>
+
       <!-- Toggle button -->
       <button class="toggle-btn" (click)="themeService.toggleSidebar()" [title]="themeService.sidebarCollapsed() ? 'Expandir' : 'Recolher'">
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
@@ -347,6 +391,10 @@ interface NavItem {
                       <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
                       <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
                     }
+                    @case ('profile') {
+                      <path d="M20 21a8 8 0 0 0-16 0"/>
+                      <circle cx="12" cy="7" r="4"/>
+                    }
                     @case ('play') {
                       <circle cx="12" cy="12" r="10"/>
                       <polygon points="10,8 16,12 10,16"/>
@@ -391,6 +439,7 @@ interface NavItem {
 })
 export class SidebarComponent {
   @Input() mobileOpen = false;
+  @Input() overlay = false;
 
   auth = inject(AuthService);
   themeService = inject(ThemeService);
@@ -424,6 +473,7 @@ export class SidebarComponent {
       sections.push({
         label: 'Passageiro',
         items: [
+          { label: 'Perfil', route: '/profiles/me', icon: 'profile' },
           { label: 'Pesquisar', route: '/passenger/search', icon: 'search' },
           { label: 'Reservas', route: '/passenger/bookings', icon: 'file' },
           { label: 'Chat', route: '/chat', icon: 'chat' },

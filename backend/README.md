@@ -104,9 +104,15 @@ server {
 
 ### 8. Servidor de desenvolvimento (PHP built-in)
 ```bash
-php -S localhost:8000
+cd backend
+php -S localhost:8000 -t .
 ```
 API disponível em: `http://localhost:8000/api/v1`
+
+Em outro terminal, teste:
+```bash
+curl http://localhost:8000/api/v1/health
+```
 
 ---
 
@@ -141,7 +147,8 @@ MAIL_ENCRYPTION=tls
 
 ```
 Email:  admin@twenda.ao
-Senha:  Admin@2024
+Senha:  
+
 ```
 ⚠️ **Altere imediatamente após a instalação!**
 
@@ -231,4 +238,4 @@ twenda-kumosi/
 
 ---
 
-*Twenda Kumosi © 2025 · Sistema de Caronas · Angola*
+*Twenda Kumosi © 2026 · Sistema de Caronas · Angola*

@@ -1,6 +1,7 @@
-import { Component, inject, Input } from '@angular/core';
+import { Component, OnDestroy, OnInit, inject, Input, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink, RouterLinkActive } from '@angular/router';
+import { HttpClient } from '@angular/common/http';
 import { TranslateModule } from '@ngx-translate/core';
 import { AuthService } from '../../../core/services/auth.service';
 import { ThemeService } from '../../../core/services/theme.service';
@@ -150,6 +151,7 @@ import { environment } from '../../../../environments/environment';
       display: none;
       @media (max-width: 768px) { display: flex; }
     }
+    .navbar.no-sidebar .hamburger { display: flex; }
 
     .notif-badge {
       position: relative;
@@ -180,6 +182,7 @@ import { environment } from '../../../../environments/environment';
 
       &:hover { border-color: var(--brand-primary); color: var(--brand-primary); }
     }
+
   `],
   template: `
     <nav class="navbar" [class.collapsed]="collapsed" [class.no-sidebar]="noSidebar">
@@ -222,7 +225,9 @@ import { environment } from '../../../../environments/environment';
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0"/>
             </svg>
-            <span class="badge-dot"></span>
+            @if (unreadNotifications() > 0) {
+              <span class="badge-dot"></span>
+            }
           </a>
 
           <!-- User Menu -->
@@ -246,13 +251,26 @@ import { environment } from '../../../../environments/environment';
     </nav>
   `
 })
-export class NavbarComponent {
+export class NavbarComponent implements OnInit, OnDestroy {
   @Input() collapsed = false;
   @Input() noSidebar = false;
   @Input() pageTitle = '';
 
   auth = inject(AuthService);
   themeService = inject(ThemeService);
+  private http = inject(HttpClient);
+  private notificationTimer?: ReturnType<typeof setInterval>;
+  unreadNotifications = signal(0);
+
+  ngOnInit(): void {
+    if (!this.auth.isAuthenticated()) return;
+    this.loadUnreadNotifications();
+    this.notificationTimer = setInterval(() => this.loadUnreadNotifications(), 30000);
+  }
+
+  ngOnDestroy(): void {
+    if (this.notificationTimer) clearInterval(this.notificationTimer);
+  }
 
   getInitials(name?: string): string {
     if (!name) return '?';
@@ -260,6 +278,10 @@ export class NavbarComponent {
   }
 
   onMenuToggle(): void {
+    if (this.noSidebar) {
+      this.themeService.toggleMobileSidebar();
+      return;
+    }
     if (window.innerWidth <= 768) {
       this.themeService.toggleMobileSidebar();
       return;
@@ -288,5 +310,15 @@ export class NavbarComponent {
     if (/^https?:\/\//i.test(avatar) || avatar.startsWith('data:')) return avatar;
     const apiRoot = environment.apiUrl.replace(/\/api\/v1\/?$/, '');
     return `${apiRoot}/${avatar.replace(/^\/+/, '')}`;
+  }
+
+  private loadUnreadNotifications(): void {
+    this.http.get<any>(`${environment.apiUrl}/notifications`, { params: { unread: '1', per_page: '1' } }).subscribe({
+      next: res => {
+        const data = Array.isArray(res?.data) ? res.data : Array.isArray(res) ? res : [];
+        this.unreadNotifications.set(Number(res?.meta?.unread_count ?? res?.unread_count ?? data.length));
+      },
+      error: () => this.unreadNotifications.set(0)
+    });
   }
 }

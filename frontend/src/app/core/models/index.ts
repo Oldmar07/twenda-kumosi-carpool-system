@@ -109,7 +109,7 @@ export interface Booking {
   updated_at?: string;
 }
 
-export type BookingStatus = 'pending' | 'confirmed' | 'rejected' | 'cancelled' | 'completed';
+export type BookingStatus = 'pending' | 'confirmed' | 'rejected' | 'cancelled' | 'completed' | 'expired';
 
 export interface Review {
   id: number;
@@ -197,10 +197,14 @@ export interface AdminStats {
   total_trips: number;
   trips_today: number;
   trips_month: number;
+  active_trips: number;
   ongoing_trips: number;
+  completed_trips: number;
+  cancelled_trips: number;
   revenue_today: number;
   revenue_month: number;
   revenue_total: number;
+  estimated_revenue: number;
   top_routes: TopRoute[];
   daily_stats: DailyStat[];
   monthly_stats: MonthlyStat[];

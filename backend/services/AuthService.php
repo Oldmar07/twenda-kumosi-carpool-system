@@ -90,6 +90,7 @@ class AuthService
             'refresh_token'            => hash('sha256', $refreshToken),
             'refresh_token_expires_at' => $refreshExp,
             'last_login_at'            => date('Y-m-d H:i:s'),
+            'last_seen_at'             => date('Y-m-d H:i:s'),
         ]);
 
         return [
@@ -107,6 +108,7 @@ class AuthService
         $this->users->update($userId, [
             'refresh_token'            => null,
             'refresh_token_expires_at' => null,
+            'last_seen_at'             => null,
         ]);
     }
 

@@ -24,7 +24,7 @@ class UserRepository
         identity_verified_at, terms_accepted_at, cancellation_count,
         cancellation_rate, car_model, car_plate, car_color, car_year, driver_license,
         total_trips, total_earnings, average_rating, total_ratings,
-        last_login_at, created_at, updated_at
+        last_login_at, last_seen_at, created_at, updated_at
     ';
 
     public function findById(int $id): ?array
@@ -139,7 +139,7 @@ class UserRepository
         $allowed = [
             'name', 'phone', 'bio', 'gender', 'date_of_birth', 'language', 'theme',
             'car_model', 'car_plate', 'car_color', 'car_year', 'driver_license',
-            'avatar', 'password_hash', 'last_login_at', 'refresh_token',
+            'avatar', 'password_hash', 'last_login_at', 'last_seen_at', 'refresh_token',
             'refresh_token_expires_at', 'email_verified', 'email_verified_at',
             'email_verification_token', 'verification_expires_at',
             'password_reset_token', 'password_reset_expires_at',

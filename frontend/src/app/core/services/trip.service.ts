@@ -118,6 +118,7 @@ export class TripService {
       pending: 'pending',
       cancelled: 'cancelled',
       completed: 'completed',
+      expired: 'expired',
       rejected: 'rejected'
     };
 

@@ -54,7 +54,9 @@ export class ReviewService {
   }
 
   getDriverEarnings(): Observable<DriverEarnings> {
-    return this.http.get<DriverEarnings>(`${this.API}/driver/earnings`);
+    return this.http.get<{ data: DriverEarnings } | DriverEarnings>(`${this.API}/driver/earnings`).pipe(
+      map(res => this.unwrap(res))
+    );
   }
 
   private unwrap<T>(res: T | { data: T }): T {

@@ -1,0 +1,23 @@
+[2026-05-23 15:21:01] [ERROR] ActivityLog failed: SQLSTATE[HY000]: General error: 2006 MySQL server has gone away 
+[2026-05-23 15:21:03] [ERROR] DB connection failed: SQLSTATE[HY000] [2002] Nenhuma ligação pôde ser feita porque o computador de destino
+as recusou ativamente 
+[2026-05-23 15:21:05] [ERROR] DB connection failed: SQLSTATE[HY000] [2002] Nenhuma ligação pôde ser feita porque o computador de destino
+as recusou ativamente 
+[2026-05-23 15:21:20] [ERROR] DB connection failed: SQLSTATE[HY000] [2002] Nenhuma ligação pôde ser feita porque o computador de destino
+as recusou ativamente 
+[2026-05-23 15:21:22] [ERROR] DB connection failed: SQLSTATE[HY000] [2002] Nenhuma ligação pôde ser feita porque o computador de destino
+as recusou ativamente 
+[2026-05-23 15:21:24] [ERROR] DB connection failed: SQLSTATE[HY000] [2002] Nenhuma ligação pôde ser feita porque o computador de destino
+as recusou ativamente 
+[2026-05-23 15:21:50] [ERROR] DB connection failed: SQLSTATE[HY000] [2002] Nenhuma ligação pôde ser feita porque o computador de destino
+as recusou ativamente 
+[2026-05-23 15:21:52] [ERROR] DB connection failed: SQLSTATE[HY000] [2002] Nenhuma ligação pôde ser feita porque o computador de destino
+as recusou ativamente 
+[2026-05-23 15:21:54] [ERROR] DB connection failed: SQLSTATE[HY000] [2002] Nenhuma ligação pôde ser feita porque o computador de destino
+as recusou ativamente 
+[2026-05-23 15:22:20] [ERROR] DB connection failed: SQLSTATE[HY000] [2002] Nenhuma ligação pôde ser feita porque o computador de destino
+as recusou ativamente 
+[2026-05-23 15:22:22] [ERROR] DB connection failed: SQLSTATE[HY000] [2002] Nenhuma ligação pôde ser feita porque o computador de destino
+as recusou ativamente 
+[2026-05-23 15:22:24] [ERROR] DB connection failed: SQLSTATE[HY000] [2002] Nenhuma ligação pôde ser feita porque o computador de destino
+as recusou ativamente 

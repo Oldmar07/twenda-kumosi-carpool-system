@@ -37,9 +37,8 @@ import { ToastService } from '../../../core/services/toast.service';
         position: absolute;
         inset: 0;
         background:
-          linear-gradient(135deg, rgba(0,0,0,.72), rgba(0,0,0,.35)),
-          var(--auth-slide, url('/assets/angola_ride_2.png')) center/cover;
-        animation: auth-bg-cycle 18s infinite;
+          linear-gradient(135deg, rgba(0,0,0,.72), rgba(0,0,0,.35));
+        z-index: 1;
       }
 
       &::after {
@@ -47,6 +46,40 @@ import { ToastService } from '../../../core/services/toast.service';
         position: absolute;
         inset: 0;
         background: radial-gradient(circle at 70% 30%, rgba(255,213,0,.24), transparent 36%);
+        z-index: 1;
+      }
+
+      .hero-slides,
+      .hero-slide {
+        position: absolute;
+        inset: 0;
+      }
+
+      .hero-slides {
+        z-index: 0;
+      }
+
+      .hero-slide {
+        background-position: center;
+        background-size: cover;
+        opacity: 0;
+        transform: scale(1.035);
+        animation: auth-slide-fade 24s ease-in-out infinite;
+        will-change: opacity, transform;
+      }
+
+      .hero-slide:nth-child(1) {
+        background-image: url('/assets/angola_ride_2.png');
+      }
+
+      .hero-slide:nth-child(2) {
+        background-image: url('/assets/angola_ride_3.png');
+        animation-delay: 8s;
+      }
+
+      .hero-slide:nth-child(3) {
+        background-image: url('/assets/ride_share_1.png');
+        animation-delay: 16s;
       }
 
       .hero-circles {
@@ -55,6 +88,7 @@ import { ToastService } from '../../../core/services/toast.service';
         border-radius: 50%;
         border: 1px solid rgba(255,255,255,0.06);
         top: -100px; right: -100px;
+        z-index: 2;
 
         &::after {
           content: '';
@@ -209,16 +243,21 @@ import { ToastService } from '../../../core/services/toast.service';
       gap: var(--space-3);
     }
 
-    @keyframes auth-bg-cycle {
-      0%, 28% { --auth-slide: url('/assets/angola_ride_2.png'); }
-      33%, 61% { --auth-slide: url('/assets/angola_ride_3.png'); }
-      66%, 100% { --auth-slide: url('/assets/ride_share_1.png'); }
+    @keyframes auth-slide-fade {
+      0% { opacity: 0; transform: scale(1.035); }
+      8%, 33% { opacity: 1; transform: scale(1); }
+      42%, 100% { opacity: 0; transform: scale(1.035); }
     }
   `],
   template: `
     <div class="auth-layout">
       <!-- Hero Side -->
       <div class="auth-hero">
+        <div class="hero-slides" aria-hidden="true">
+          <span class="hero-slide"></span>
+          <span class="hero-slide"></span>
+          <span class="hero-slide"></span>
+        </div>
         <div class="hero-circles"></div>
         <div class="hero-content">
           <span class="hero-icon">

@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { ReviewService } from '../../../core/services/review.service';
 import { ThemeService } from '../../../core/services/theme.service';
 import { AuthService } from '../../../core/services/auth.service';
+import { AvatarService } from '../../../core/services/avatar.service';
 import { Review } from '../../../core/models';
 import { NavbarComponent } from '../../../shared/components/navbar/navbar.component';
 import { SidebarComponent } from '../../../shared/components/sidebar/sidebar.component';
@@ -39,7 +40,13 @@ import { SidebarComponent } from '../../../shared/components/sidebar/sidebar.com
             @for (review of reviews(); track review.id) {
               <article class="review-card">
                 <div class="review-head">
-                  <div class="avatar avatar--md">{{ initials(review.reviewer?.name || 'Passageiro') }}</div>
+                  <div class="avatar avatar--md">
+                    @if (reviewerAvatar(review)) {
+                      <img [src]="reviewerAvatar(review)" [alt]="review.reviewer?.name || 'Passageiro'">
+                    } @else {
+                      {{ avatar.initials(review.reviewer?.name || 'Passageiro') }}
+                    }
+                  </div>
                   <div><strong>{{ review.reviewer?.name || 'Passageiro' }}</strong><span>{{ review.created_at | date:'dd/MM/yyyy HH:mm' }}</span></div>
                   <span class="stars">{{ stars(review.rating) }}</span>
                 </div>
@@ -65,6 +72,7 @@ export class RatingsComponent implements OnInit {
   theme = inject(ThemeService);
   private api = inject(ReviewService);
   auth = inject(AuthService);
+  avatar = inject(AvatarService);
   reviews = signal<Review[]>([]);
   Math = Math;
   Number = Number;
@@ -82,9 +90,7 @@ export class RatingsComponent implements OnInit {
     });
   }
 
-  initials(name: string): string {
-    return name.split(' ').map(part => part[0]).slice(0, 2).join('').toUpperCase();
-  }
+  reviewerAvatar(review: Review): string { return this.avatar.src(review.reviewer?.avatar); }
 
   stars(count: number): string {
     return '★★★★★'.slice(0, Math.max(0, Math.min(5, count)));

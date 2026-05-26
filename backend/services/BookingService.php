@@ -22,6 +22,11 @@ class BookingService
 
     public function list(array $filters, int $limit, int $offset): array
     {
+        $this->bookings->expirePendingPastConfirmationDeadline(
+            !empty($filters['trip_id']) ? (int)$filters['trip_id'] : null,
+            !empty($filters['driver_id']) ? (int)$filters['driver_id'] : null
+        );
+
         return $this->bookings->paginate($filters, $limit, $offset);
     }
 
@@ -112,7 +117,14 @@ class BookingService
             'booking_received',
             __('notifications.booking_received'),
             "O passageiro {$passenger['name']} reservou $seats vaga(s) na sua viagem.",
-            ['booking_uuid' => $booking['uuid']]
+            [
+                'booking_id' => (int)$booking['id'],
+                'booking_uuid' => $booking['uuid'],
+                'trip_id' => (int)$trip['id'],
+                'trip_uuid' => $trip['uuid'] ?? null,
+                'passenger_id' => (int)$authUser['id'],
+                'route' => '/driver/trips/' . ($trip['uuid'] ?? $trip['id']) . '/passengers',
+            ]
         );
 
         $mailService = new MailService();
@@ -123,7 +135,11 @@ class BookingService
 
     public function accept(int $bookingId): array
     {
+        $this->bookings->expirePendingPastConfirmationDeadline();
         $booking = $this->bookings->findById($bookingId);
+        if ($booking && $booking['status'] === 'expired') {
+            Response::badRequest('Data excedida: esta reserva nao foi confirmada dentro de 24 horas apos a publicacao da viagem.');
+        }
         if (!$booking || $booking['status'] !== 'pending') {
             Response::badRequest(__('bookings.already_decided'));
         }
@@ -139,7 +155,13 @@ class BookingService
             'booking_accepted',
             __('notifications.booking_accepted'),
             "A sua reserva para {$trip['origin_city']} -> {$trip['dest_city']} foi aceite!",
-            ['booking_uuid' => $booking['uuid']]
+            [
+                'booking_id' => (int)$booking['id'],
+                'booking_uuid' => $booking['uuid'],
+                'trip_id' => (int)$trip['id'],
+                'trip_uuid' => $trip['uuid'] ?? null,
+                'route' => '/passenger/bookings',
+            ]
         );
 
         $mailService = new MailService();
@@ -163,7 +185,12 @@ class BookingService
             'booking_rejected',
             __('notifications.booking_rejected'),
             'A sua solicitacao de reserva foi rejeitada pelo motorista.',
-            ['booking_uuid' => $booking['uuid']]
+            [
+                'booking_id' => (int)$booking['id'],
+                'booking_uuid' => $booking['uuid'],
+                'trip_id' => (int)$booking['trip_id'],
+                'route' => '/passenger/bookings',
+            ]
         );
 
         return $this->bookings->findById($bookingId);
@@ -194,7 +221,14 @@ class BookingService
             'booking_cancelled',
             __('notifications.booking_cancelled'),
             'Uma reserva foi cancelada.',
-            ['booking_uuid' => $booking['uuid']]
+            [
+                'booking_id' => (int)$booking['id'],
+                'booking_uuid' => $booking['uuid'],
+                'trip_id' => (int)$booking['trip_id'],
+                'route' => $cancelledBy === 'passenger'
+                    ? '/driver/trips/' . (int)$booking['trip_id'] . '/passengers'
+                    : '/passenger/bookings',
+            ]
         );
 
         return $this->bookings->findById($bookingId);
@@ -218,6 +252,29 @@ class BookingService
         $stmt = $db->prepare('SELECT COUNT(*) FROM conversations WHERE booking_id = ?');
         $stmt->execute([(int)$booking['id']]);
         if ((int)$stmt->fetchColumn() > 0) {
+            return;
+        }
+
+        $stmt = $db->prepare('
+            SELECT id
+            FROM conversations
+            WHERE driver_id = ? AND passenger_id = ?
+            ORDER BY id DESC
+            LIMIT 1
+        ');
+        $stmt->execute([(int)$booking['driver_id'], (int)$booking['passenger_id']]);
+        $conversationId = (int)($stmt->fetchColumn() ?: 0);
+        if ($conversationId > 0) {
+            $stmt = $db->prepare('
+                UPDATE conversations
+                SET trip_id = ?, booking_id = ?
+                WHERE id = ?
+            ');
+            $stmt->execute([
+                (int)$booking['trip_id'],
+                (int)$booking['id'],
+                $conversationId,
+            ]);
             return;
         }
 

@@ -32,6 +32,14 @@ class AdminController
         $driversTotal    = $this->scalar("SELECT COUNT(*) FROM users WHERE role='driver' AND deleted_at IS NULL");
         $passengersTotal = $this->scalar("SELECT COUNT(*) FROM users WHERE role='passenger' AND deleted_at IS NULL");
         $blockedTotal    = $this->scalar('SELECT COUNT(*) FROM users WHERE is_blocked=1 AND deleted_at IS NULL');
+        $onlineTotal     = $this->scalar("
+            SELECT COUNT(*)
+            FROM users
+            WHERE deleted_at IS NULL
+              AND is_active = 1
+              AND is_blocked = 0
+              AND last_seen_at >= DATE_SUB(NOW(), INTERVAL 5 MINUTE)
+        ");
 
         // Totais de viagens
         $tripsTotal      = $this->scalar('SELECT COUNT(*) FROM trips WHERE deleted_at IS NULL');
@@ -40,11 +48,20 @@ class AdminController
         $tripsCompleted  = $this->scalar("SELECT COUNT(*) FROM trips WHERE status='completed' AND deleted_at IS NULL");
         $tripsCancelled  = $this->scalar("SELECT COUNT(*) FROM trips WHERE status='cancelled' AND deleted_at IS NULL");
         $tripsScheduled  = $this->scalar("SELECT COUNT(*) FROM trips WHERE status='scheduled' AND deleted_at IS NULL");
+        $tripsActive     = $this->scalar("SELECT COUNT(*) FROM trips WHERE status IN ('scheduled','active') AND deleted_at IS NULL");
+        $tripsInProgress = $this->scalar("SELECT COUNT(*) FROM trips WHERE status IN ('in_progress','ongoing') AND deleted_at IS NULL");
 
         // Finanças
         $earningsToday   = $this->scalar("SELECT COALESCE(SUM(p.amount),0) FROM payments p WHERE DATE(p.paid_at)='$today' AND p.status='completed'");
         $earningsMonth   = $this->scalar("SELECT COALESCE(SUM(p.amount),0) FROM payments p WHERE DATE_FORMAT(p.paid_at,'%Y-%m')='$month' AND p.status='completed'");
         $earningsTotal   = $this->scalar("SELECT COALESCE(SUM(amount),0) FROM payments WHERE status='completed'");
+        $estimatedRevenue = $this->scalar("
+            SELECT COALESCE(SUM(b.total_price),0)
+            FROM bookings b
+            JOIN trips t ON t.id = b.trip_id
+            WHERE b.status IN ('accepted','completed')
+              AND t.deleted_at IS NULL
+        ");
 
         // Avaliações
         $avgRating       = $this->scalar('SELECT COALESCE(AVG(score),0) FROM ratings');
@@ -87,13 +104,15 @@ class AdminController
 
         // Estatísticas por mês (últimos 6 meses)
         $monthlyStats = $this->fetchAll("
-            SELECT DATE_FORMAT(departure_date,'%Y-%m') AS month,
-                   COUNT(*) AS trips,
-                   SUM(CASE WHEN status='completed' THEN 1 ELSE 0 END) AS completed,
-                   SUM(CASE WHEN status='cancelled' THEN 1 ELSE 0 END) AS cancelled
-            FROM trips
-            WHERE departure_date >= DATE_SUB(CURDATE(), INTERVAL 6 MONTH)
-              AND deleted_at IS NULL
+            SELECT DATE_FORMAT(t.departure_date,'%Y-%m') AS month,
+                   COUNT(DISTINCT t.id) AS trips,
+                   COUNT(DISTINCT CASE WHEN t.status='completed' THEN t.id END) AS completed,
+                   COUNT(DISTINCT CASE WHEN t.status='cancelled' THEN t.id END) AS cancelled,
+                   COALESCE(SUM(CASE WHEN b.status IN ('accepted','completed') THEN b.total_price ELSE 0 END), 0) AS revenue
+            FROM trips t
+            LEFT JOIN bookings b ON b.trip_id = t.id
+            WHERE t.departure_date >= DATE_SUB(CURDATE(), INTERVAL 6 MONTH)
+              AND t.deleted_at IS NULL
             GROUP BY month ORDER BY month ASC
         ");
 
@@ -111,6 +130,7 @@ class AdminController
                 'drivers'    => (int)$driversTotal,
                 'passengers' => (int)$passengersTotal,
                 'blocked'    => (int)$blockedTotal,
+                'online'     => (int)$onlineTotal,
             ],
             'trips' => [
                 'total'     => (int)$tripsTotal,
@@ -119,6 +139,8 @@ class AdminController
                 'completed' => (int)$tripsCompleted,
                 'cancelled' => (int)$tripsCancelled,
                 'scheduled' => (int)$tripsScheduled,
+                'active'    => (int)$tripsActive,
+                'ongoing'   => (int)$tripsInProgress,
             ],
             'bookings' => [
                 'total'   => (int)$bookingsTotal,
@@ -128,6 +150,7 @@ class AdminController
                 'today' => round((float)$earningsToday, 2),
                 'month' => round((float)$earningsMonth, 2),
                 'total' => round((float)$earningsTotal, 2),
+                'estimated' => round((float)$estimatedRevenue, 2),
             ],
             'ratings' => [
                 'average' => round((float)$avgRating, 2),

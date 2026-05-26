@@ -6,6 +6,7 @@ import { AuthService } from '../../core/services/auth.service';
 import { ThemeService } from '../../core/services/theme.service';
 import { ToastService } from '../../core/services/toast.service';
 import { TripService } from '../../core/services/trip.service';
+import { AvatarService } from '../../core/services/avatar.service';
 import { NavbarComponent } from '../../shared/components/navbar/navbar.component';
 import { SidebarComponent } from '../../shared/components/sidebar/sidebar.component';
 
@@ -61,7 +62,13 @@ import { SidebarComponent } from '../../shared/components/sidebar/sidebar.compon
               <article class="card p-6">
                 <h2 class="section__title">Motorista</h2>
                 <a class="driver-link" [routerLink]="driverProfileLink(trip()!)">
-                  <div class="avatar avatar--lg">{{ initials(trip()!.driver?.name || 'Motorista') }}</div>
+                  <div class="avatar avatar--lg">
+                    @if (driverAvatar(trip()!)) {
+                      <img [src]="driverAvatar(trip()!)" [alt]="trip()!.driver?.name || 'Motorista'">
+                    } @else {
+                      {{ avatar.initials(trip()!.driver?.name || 'Motorista') }}
+                    }
+                  </div>
                   <div><strong>{{ trip()!.driver?.name || 'Motorista verificado' }}</strong><span>{{ trip()!.driver?.vehicle?.make || 'Viatura' }} {{ trip()!.driver?.vehicle?.model || '' }}</span></div>
                 </a>
               </article>
@@ -99,6 +106,7 @@ export class TripDetailComponent implements OnInit {
   private trips = inject(TripService);
   private toast = inject(ToastService);
   private auth = inject(AuthService);
+  avatar = inject(AvatarService);
 
   trip = signal<Trip | null>(null);
   loading = signal(true);
@@ -146,7 +154,7 @@ export class TripDetailComponent implements OnInit {
     return '';
   }
   driverProfileLink(trip: Trip): unknown[] { return ['/profiles', trip.driver?.uuid || trip.driver?.id || trip.driver_id]; }
-  initials(name: string): string { return name.split(' ').slice(0, 2).map(part => part[0]).join('').toUpperCase(); }
+  driverAvatar(trip: Trip): string { return this.avatar.src(trip.driver?.avatar); }
   private isPastTrip(trip: Trip): boolean {
     const departure = new Date(trip.departure_time || '');
     return !Number.isNaN(departure.getTime()) && departure.getTime() < Date.now();

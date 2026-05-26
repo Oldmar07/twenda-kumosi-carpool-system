@@ -18,6 +18,12 @@ class ChatRepository
                    p.name AS passenger_name, p.avatar AS passenger_avatar,
                    m.body AS last_message, m.type AS last_message_type, m.created_at AS last_message_at
             FROM conversations c
+            JOIN (
+                SELECT MAX(id) AS id
+                FROM conversations
+                WHERE driver_id = ? OR passenger_id = ?
+                GROUP BY driver_id, passenger_id
+            ) latest ON latest.id = c.id
             JOIN trips t ON t.id = c.trip_id
             JOIN users d ON d.id = c.driver_id
             JOIN users p ON p.id = c.passenger_id
@@ -27,7 +33,6 @@ class ChatRepository
                 ORDER BY cm.created_at DESC, cm.id DESC
                 LIMIT 1
             )
-            WHERE c.driver_id = ? OR c.passenger_id = ?
             ORDER BY COALESCE(m.created_at, c.created_at) DESC
         ');
         $stmt->execute([$userId, $userId]);
@@ -59,8 +64,10 @@ class ChatRepository
         $stmt = $this->db->prepare("
             SELECT c.*
             FROM bookings b
-            JOIN conversations c ON c.booking_id = b.id
+            JOIN trips t ON t.id = b.trip_id
+            JOIN conversations c ON c.driver_id = t.driver_id AND c.passenger_id = b.passenger_id
             WHERE $where AND (c.driver_id = ? OR c.passenger_id = ?)
+            ORDER BY c.id DESC
             LIMIT 1
         ");
         $stmt->execute([$bookingKey, $userId, $userId]);

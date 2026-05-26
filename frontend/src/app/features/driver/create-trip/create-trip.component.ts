@@ -277,6 +277,28 @@ export class CreateTripComponent implements OnInit, AfterViewInit, OnDestroy {
     const now = new Date();
     now.setMinutes(now.getMinutes() + 30);
     this.tripForm.patchValue({ departure_time: now.toISOString().slice(0, 16) });
+    const q = this.route.snapshot.queryParamMap;
+    const origin = q.get('origin') || '';
+    const destination = q.get('destination') || '';
+    const date = q.get('date') || '';
+    const seats = Number(q.get('seats') || 0);
+    const price = Number(q.get('price') || 0);
+
+    this.tripForm.patchValue({
+      origin,
+      destination,
+      seats_available: seats || this.tripForm.value.seats_available,
+      price: price || this.tripForm.value.price
+    });
+    if (date) {
+      this.tripForm.patchValue({ departure_time: `${date}T${now.toTimeString().slice(0, 5)}` });
+    }
+    this.selectedOrigin = this.locationFromQuery('origin');
+    this.selectedDestination = this.locationFromQuery('destination');
+    if (this.selectedOrigin && this.selectedDestination) {
+      setTimeout(() => this.updateMapRoute(), 150);
+    }
+
     const reuseId = this.route.snapshot.queryParamMap.get('reuse');
     if (reuseId) {
       this.loadReusableTrip(reuseId);
@@ -421,6 +443,15 @@ export class CreateTripComponent implements OnInit, AfterViewInit, OnDestroy {
       },
       error: () => this.toast.error('Erro', 'Nao foi possivel carregar a viagem para reutilizar.')
     });
+  }
+
+  private locationFromQuery(field: 'origin' | 'destination'): MapLocation | null {
+    const q = this.route.snapshot.queryParamMap;
+    const label = q.get(field) || '';
+    const lat = Number(q.get(`${field}_lat`));
+    const lng = Number(q.get(`${field}_lng`));
+    if (!label || !Number.isFinite(lat) || !Number.isFinite(lng)) return null;
+    return { lat, lng, label, address: label };
   }
 
   private initMap(): void {

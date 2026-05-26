@@ -24,7 +24,7 @@ export class AppComponent implements OnInit {
   ngOnInit(): void {
     // Init translations
     this.translate.addLangs(['pt', 'en']);
-    this.translate.setDefaultLang('pt');
+    this.translate.setDefaultLang('en');
     const storedLang = this.theme.language();
     this.translate.use(storedLang);
     this.legacyTranslation.start();

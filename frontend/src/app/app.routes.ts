@@ -107,11 +107,7 @@ export const routes: Routes = [
     path: 'passenger',
     canActivate: [verifiedGuard, passengerGuard],
     children: [
-      {
-        path: 'dashboard',
-        redirectTo: '/profiles/me',
-        pathMatch: 'full'
-      },
+      { path: 'dashboard', redirectTo: '/profiles/me', pathMatch: 'full' },
       {
         path: 'search',
         loadComponent: () => import('./features/passenger/search/search.component').then(m => m.SearchComponent)

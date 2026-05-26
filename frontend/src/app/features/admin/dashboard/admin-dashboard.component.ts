@@ -68,27 +68,29 @@ import { SidebarComponent } from '../../../shared/components/sidebar/sidebar.com
             </section>
           </div>
 
-          <div class="admin-grid">
-            <section class="card p-6">
+          <div class="admin-grid admin-grid--equal">
+            <section class="card p-6 equal-card">
               <div class="section__header">
                 <h2 class="section__title">Rotas mais utilizadas</h2>
                 <a routerLink="/admin/trips" class="btn btn--ghost btn--sm">Ver viagens</a>
               </div>
-              <table class="data-table">
-                <thead><tr><th>Rota</th><th>Viagens</th><th>Receita</th></tr></thead>
-                <tbody>
-                  @for (route of stats()?.top_routes || []; track route.origin + route.destination) {
-                    <tr>
-                      <td><strong>{{ route.origin }}</strong> -> {{ route.destination }}</td>
-                      <td>{{ route.count }}</td>
-                      <td>{{ route.revenue | number:'1.0-0' }} Kz</td>
-                    </tr>
-                  }
-                </tbody>
-              </table>
+              <div class="routes-table-wrap">
+                <table class="data-table">
+                  <thead><tr><th>Rota</th><th>Viagens</th><th>Receita</th></tr></thead>
+                  <tbody>
+                    @for (route of stats()?.top_routes || []; track route.origin + route.destination) {
+                      <tr>
+                        <td><strong>{{ route.origin }}</strong> -> {{ route.destination }}</td>
+                        <td>{{ route.count }}</td>
+                        <td>{{ route.revenue | number:'1.0-0' }} Kz</td>
+                      </tr>
+                    }
+                  </tbody>
+                </table>
+              </div>
             </section>
 
-            <section class="card p-6">
+            <section class="card p-6 equal-card">
               <div class="section__header">
                 <h2 class="section__title">Centro de operacao</h2>
               </div>
@@ -105,11 +107,14 @@ import { SidebarComponent } from '../../../shared/components/sidebar/sidebar.com
   `,
   styles: [`
     .admin-grid { display:grid; grid-template-columns:1.4fr 1fr; gap:var(--space-6); margin-top:var(--space-8); }
+    .admin-grid--equal { align-items:stretch; }
+    .equal-card { height:316px; min-height:0; display:flex; flex-direction:column; overflow:hidden; }
+    .routes-table-wrap { flex:1; min-height:0; overflow:auto; padding-right:4px; }
     canvas { max-height:330px; }
-    .ops-list { display:grid; gap:var(--space-3); }
-    .ops-list a { display:flex; justify-content:space-between; gap:var(--space-4); padding:var(--space-4); border:1px solid var(--border-default); border-radius:var(--radius-md); color:var(--text-primary); background:var(--bg-input); }
+    .ops-list { display:grid; gap:10px; align-content:start; flex:1; }
+    .ops-list a { display:flex; align-items:center; justify-content:space-between; gap:var(--space-4); min-height:50px; padding:12px var(--space-4); border:1px solid var(--border-default); border-radius:var(--radius-md); color:var(--text-primary); background:var(--bg-input); }
     .ops-list span { color:var(--text-muted); font-size:.875rem; }
-    @media (max-width: 980px) { .admin-grid { grid-template-columns:1fr; } }
+    @media (max-width: 980px) { .admin-grid { grid-template-columns:1fr; } .equal-card { height:auto; min-height:auto; } .routes-table-wrap { overflow:visible; } }
   `]
 })
 export class AdminDashboardComponent implements OnInit {
@@ -164,7 +169,7 @@ export class AdminDashboardComponent implements OnInit {
   }
 
   private emptyStats(): AdminStats {
-    return { total_users:0,total_drivers:0,total_passengers:0,users_today:0,online_users:0,active_drivers:0,total_trips:0,trips_today:0,trips_month:0,ongoing_trips:0,revenue_today:0,revenue_month:0,revenue_total:0,top_routes:[],daily_stats:[],monthly_stats:[] };
+    return { total_users:0,total_drivers:0,total_passengers:0,users_today:0,online_users:0,active_drivers:0,total_trips:0,trips_today:0,trips_month:0,active_trips:0,ongoing_trips:0,completed_trips:0,cancelled_trips:0,revenue_today:0,revenue_month:0,revenue_total:0,estimated_revenue:0,top_routes:[],daily_stats:[],monthly_stats:[] };
   }
 
   private updateCharts(stats: AdminStats): void {

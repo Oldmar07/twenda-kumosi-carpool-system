@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { forkJoin, Observable, timer } from 'rxjs';
-import { map, shareReplay, switchMap } from 'rxjs/operators';
+import { forkJoin, Observable, of, timer } from 'rxjs';
+import { catchError, map, shareReplay, switchMap } from 'rxjs/operators';
 import { environment } from '../../../environments/environment';
 import {
   PassengerDashboardBookings,
@@ -49,10 +49,10 @@ export class PassengerDashboardService {
 
   snapshot(): Observable<PassengerDashboardSnapshot> {
     return forkJoin({
-      stats: this.getStats(),
-      charts: this.getCharts(),
-      trips: this.getTrips(),
-      bookings: this.getBookings()
+      stats: this.getStats().pipe(catchError(() => of(this.emptyStats()))),
+      charts: this.getCharts().pipe(catchError(() => of(this.emptyCharts()))),
+      trips: this.getTrips().pipe(catchError(() => of(this.emptyTrips()))),
+      bookings: this.getBookings().pipe(catchError(() => of(this.emptyBookings())))
     });
   }
 
@@ -163,5 +163,44 @@ export class PassengerDashboardService {
     if (value === null || value === undefined || value === '') return null;
     const parsed = Number(value);
     return Number.isFinite(parsed) ? parsed : null;
+  }
+
+  private emptyStats(): PassengerDashboardStats {
+    return {
+      total_bookings: 0,
+      completed_trips: 0,
+      cancelled_trips: 0,
+      pending_trips: 0,
+      monthly_spent: 0,
+      total_spent: 0,
+      reviews_made: 0,
+      favorite_drivers: 0,
+      updated_at: new Date().toISOString()
+    };
+  }
+
+  private emptyCharts(): PassengerDashboardCharts {
+    return {
+      monthly_spending: [],
+      trips_by_month: [],
+      weekly_bookings: [],
+      monthly_activity: []
+    };
+  }
+
+  private emptyTrips(): PassengerDashboardTrips {
+    return {
+      upcoming: [],
+      history: [],
+      recent: [],
+      routes: []
+    };
+  }
+
+  private emptyBookings(): PassengerDashboardBookings {
+    return {
+      recent: [],
+      payments: []
+    };
   }
 }

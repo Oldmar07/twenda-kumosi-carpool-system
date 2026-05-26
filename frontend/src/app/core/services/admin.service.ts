@@ -92,21 +92,34 @@ export class AdminService {
   }
 
   private normalizeStats(data: any): AdminStats {
-    if ('total_users' in data) return data as AdminStats;
+    if ('total_users' in data) {
+      return {
+        ...data,
+        active_trips: Number(data.active_trips || 0),
+        ongoing_trips: Number(data.ongoing_trips || 0),
+        completed_trips: Number(data.completed_trips || 0),
+        cancelled_trips: Number(data.cancelled_trips || 0),
+        estimated_revenue: Number(data.estimated_revenue ?? data.revenue_total ?? 0)
+      } as AdminStats;
+    }
     return {
       total_users: data.users?.total || 0,
       total_drivers: data.users?.drivers || 0,
       total_passengers: data.users?.passengers || 0,
       users_today: data.user_growth?.[data.user_growth.length - 1]?.registrations || 0,
-      online_users: 0,
+      online_users: Number(data.users?.online || data.online_users || 0),
       active_drivers: data.users?.drivers || 0,
       total_trips: data.trips?.total || 0,
       trips_today: data.trips?.today || 0,
       trips_month: data.trips?.month || 0,
-      ongoing_trips: data.trips?.scheduled || 0,
+      active_trips: data.trips?.active ?? data.trips?.scheduled ?? 0,
+      ongoing_trips: data.trips?.ongoing ?? data.trips?.in_progress ?? 0,
+      completed_trips: data.trips?.completed || 0,
+      cancelled_trips: data.trips?.cancelled || 0,
       revenue_today: data.earnings?.today || 0,
       revenue_month: data.earnings?.month || 0,
       revenue_total: data.earnings?.total || 0,
+      estimated_revenue: data.earnings?.estimated ?? data.earnings?.total ?? 0,
       top_routes: (data.top_routes || []).map((route: any) => ({
         origin: route.origin || route.origin_city || '',
         destination: route.destination || route.dest_city || '',

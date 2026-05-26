@@ -2,8 +2,9 @@ import { Component, DestroyRef, OnInit, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { forkJoin, of, timer } from 'rxjs';
-import { switchMap } from 'rxjs/operators';
+import { catchError, switchMap } from 'rxjs/operators';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { TranslateService } from '@ngx-translate/core';
 import { AuthService } from '../../../core/services/auth.service';
 import { TripService } from '../../../core/services/trip.service';
 import { ReviewService } from '../../../core/services/review.service';
@@ -216,7 +217,7 @@ import { Trip, DriverEarnings, Review } from '../../../core/models';
               <div class="stat-icon" style="background:var(--success-bg);color:var(--success)">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 17h14M7 17l1-7h8l1 7M7 17v2M17 17v2"/></svg>
               </div>
-              <div class="stat-value">{{ myTrips().length }}</div>
+              <div class="stat-value">{{ activeTripsCount() }}</div>
               <div class="stat-label">Viagens ativas</div>
             </div>
             <div class="stat-card stat-card--blue">
@@ -340,6 +341,7 @@ export class DriverDashboardComponent implements OnInit {
   themeService = inject(ThemeService);
   private tripService = inject(TripService);
   private reviewService = inject(ReviewService);
+  private translate = inject(TranslateService);
   private destroyRef = inject(DestroyRef);
 
   myTrips = signal<Trip[]>([]);
@@ -348,7 +350,7 @@ export class DriverDashboardComponent implements OnInit {
   totalPassengers = signal(0);
 
   get todayDate() {
-    return new Date().toLocaleDateString('pt-AO', { weekday: 'long', day: 'numeric', month: 'long' });
+    return new Date().toLocaleDateString(this.locale(), { weekday: 'long', day: 'numeric', month: 'long' });
   }
 
   ngOnInit(): void {
@@ -358,9 +360,11 @@ export class DriverDashboardComponent implements OnInit {
       switchMap(() => {
         const userUuid = this.auth.currentUser()?.uuid;
         return forkJoin({
-          trips: this.tripService.getMyTrips({ per_page: 10 }),
-          earnings: this.reviewService.getDriverEarnings(),
-          reviews: userUuid ? this.reviewService.getUserRatings(userUuid) : of({ data: [] } as any)
+          trips: this.tripService.getMyTrips({ per_page: 100 }).pipe(catchError(() => of({ data: [] } as any))),
+          earnings: this.reviewService.getDriverEarnings().pipe(catchError(() => of(this.emptyEarnings()))),
+          reviews: userUuid
+            ? this.reviewService.getUserRatings(userUuid).pipe(catchError(() => of({ data: [] } as any)))
+            : of({ data: [] } as any)
         });
       }),
       takeUntilDestroyed(this.destroyRef)
@@ -375,9 +379,17 @@ export class DriverDashboardComponent implements OnInit {
         this.myTrips.set([]);
         this.reviews.set([]);
         this.totalPassengers.set(0);
-        this.earnings.set({ today: 0, this_week: 0, this_month: 0, total: 0, trips_completed: 0, average_per_trip: 0, chart_data: [] });
+        this.earnings.set(this.emptyEarnings());
       }
     });
+  }
+
+  activeTripsCount(): number {
+    return this.myTrips().filter(trip => ['scheduled', 'active', 'ongoing', 'in_progress'].includes(trip.status)).length;
+  }
+
+  private emptyEarnings(): DriverEarnings {
+    return { today: 0, this_week: 0, this_month: 0, total: 0, trips_completed: 0, average_per_trip: 0, chart_data: [] };
   }
 
   private realPassengerCount(trips: Trip[]): number {
@@ -390,13 +402,14 @@ export class DriverDashboardComponent implements OnInit {
 
   getGreeting(): string {
     const h = new Date().getHours();
-    if (h < 12) return 'Bom dia';
-    if (h < 18) return 'Boa tarde';
-    return 'Boa noite';
+    const lang = this.currentLang();
+    if (h < 12) return lang === 'en' ? 'Good morning' : 'Bom dia';
+    if (h < 18) return lang === 'en' ? 'Good afternoon' : 'Boa tarde';
+    return lang === 'en' ? 'Good evening' : 'Boa noite';
   }
 
   getStatusBg(s: string): string {
-    const m: Record<string, string> = { active: 'var(--success-bg)', ongoing: 'var(--info-bg)', completed: 'var(--bg-input)', cancelled: 'var(--error-bg)', pending: 'var(--warning-bg)' };
+    const m: Record<string, string> = { scheduled: 'var(--success-bg)', active: 'var(--success-bg)', ongoing: 'var(--info-bg)', in_progress: 'var(--info-bg)', completed: 'var(--bg-input)', cancelled: 'var(--error-bg)', pending: 'var(--warning-bg)' };
     return m[s] || 'var(--bg-input)';
   }
 
@@ -406,18 +419,20 @@ export class DriverDashboardComponent implements OnInit {
   }
 
   getStatusClass(s: string): string {
-    const m: Record<string, string> = { active: 'success', ongoing: 'info', completed: 'neutral', cancelled: 'error', pending: 'warning' };
+    const m: Record<string, string> = { scheduled: 'success', active: 'success', ongoing: 'info', in_progress: 'info', completed: 'neutral', cancelled: 'error', pending: 'warning' };
     return m[s] || 'neutral';
   }
 
   getStatusLabel(s: string): string {
+    if (s === 'scheduled') return 'Agendada';
+    if (s === 'in_progress') return 'Em curso';
     const m: Record<string, string> = { active: 'Ativa', ongoing: 'Em curso', completed: 'Concluída', cancelled: 'Cancelada', pending: 'Pendente' };
     return m[s] || s;
   }
 
   formatDate(dt?: string): string {
     if (!dt) return '--';
-    return new Date(dt).toLocaleDateString('pt-AO', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
+    return new Date(dt).toLocaleDateString(this.locale(), { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
   }
 
   stars(count: number): string {
@@ -429,6 +444,14 @@ export class DriverDashboardComponent implements OnInit {
     if (userAverage) return userAverage.toFixed(1);
     const ratings = this.reviews().map(review => review.rating).filter(Boolean);
     return ratings.length ? (ratings.reduce((sum, rating) => sum + rating, 0) / ratings.length).toFixed(1) : '0.0';
+  }
+
+  private currentLang(): string {
+    return this.translate.currentLang || this.themeService.language();
+  }
+
+  private locale(): string {
+    return this.currentLang() === 'en' ? 'en-US' : 'pt-AO';
   }
 
 }

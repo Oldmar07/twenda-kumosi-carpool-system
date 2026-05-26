@@ -1,6 +1,7 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
+import { Router } from '@angular/router';
 import { NavbarComponent } from '../../shared/components/navbar/navbar.component';
 import { SidebarComponent } from '../../shared/components/sidebar/sidebar.component';
 import { ThemeService } from '../../core/services/theme.service';
@@ -19,7 +20,8 @@ import { environment } from '../../../environments/environment';
     .toolbar { display:flex; align-items:center; justify-content:space-between; gap:var(--space-4); margin-bottom:var(--space-6); }
     .toolbar h1 { font-size:1.75rem; font-weight:700; }
     .notification-list { display:flex; flex-direction:column; gap:var(--space-3); }
-    .notification-item { display:grid; grid-template-columns:44px 1fr auto; gap:var(--space-4); align-items:start; padding:var(--space-5); border:1px solid var(--border-default); border-radius:var(--radius-lg); background:var(--bg-card); }
+    .notification-item { display:grid; grid-template-columns:44px 1fr auto; gap:var(--space-4); align-items:start; width:100%; padding:var(--space-5); border:1px solid var(--border-default); border-radius:var(--radius-lg); background:var(--bg-card); color:inherit; text-align:left; cursor:pointer; transition:border-color var(--transition-fast), background var(--transition-fast), transform var(--transition-fast); }
+    .notification-item:hover { border-color:var(--brand-primary); transform:translateY(-1px); }
     .notification-item.unread { border-color:rgba(255,213,0,.45); background:rgba(255,213,0,.06); }
     .notification-icon { width:44px; height:44px; border-radius:var(--radius-md); display:flex; align-items:center; justify-content:center; background:rgba(255,213,0,.14); color:var(--brand-primary); }
     .notification-title { font-weight:700; color:var(--text-primary); margin-bottom:4px; }
@@ -52,7 +54,7 @@ import { environment } from '../../../environments/environment';
           } @else {
             <div class="notification-list">
               @for (item of notifications(); track item.id) {
-                <article class="notification-item" [class.unread]="!item.read_at">
+                <button class="notification-item" type="button" [class.unread]="!item.read_at" (click)="openNotification(item)">
                   <div class="notification-icon">
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                       <path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/>
@@ -64,7 +66,7 @@ import { environment } from '../../../environments/environment';
                     <div class="notification-message">{{ item.message }}</div>
                   </div>
                   <time class="notification-date">{{ item.created_at | date:'short' }}</time>
-                </article>
+                </button>
               }
             </div>
           }
@@ -76,6 +78,7 @@ import { environment } from '../../../environments/environment';
 export class NotificationsComponent implements OnInit {
   theme = inject(ThemeService);
   private http = inject(HttpClient);
+  private router = inject(Router);
 
   notifications = signal<Notification[]>([]);
   loading = signal(true);
@@ -109,5 +112,53 @@ export class NotificationsComponent implements OnInit {
         this.unreadCount.set(0);
       }
     });
+  }
+
+  openNotification(item: Notification): void {
+    const target = this.notificationTarget(item);
+
+    const go = () => {
+      this.notifications.update(items => items.map(current =>
+        current.id === item.id ? { ...current, read_at: current.read_at || new Date().toISOString() } : current
+      ));
+      this.unreadCount.update(count => item.read_at ? count : Math.max(0, count - 1));
+      this.router.navigateByUrl(target);
+    };
+
+    if (item.read_at) {
+      go();
+      return;
+    }
+
+    this.http.put(`${environment.apiUrl}/notifications/${item.id}`, {}).subscribe({
+      next: go,
+      error: go
+    });
+  }
+
+  private notificationTarget(item: Notification): string {
+    const data = (item.data || {}) as Record<string, unknown>;
+    const route = typeof data['route'] === 'string' ? data['route'] : '';
+    if (route.startsWith('/')) return route;
+
+    if (item.type === 'message_received') {
+      const conversation = data['conversation_uuid'] || data['conversation_id'];
+      return conversation ? `/chat/${conversation}` : '/chat';
+    }
+
+    if (item.type === 'booking_received') {
+      const trip = data['trip_uuid'] || data['trip_id'];
+      return trip ? `/driver/trips/${trip}/passengers` : '/driver/dashboard';
+    }
+
+    if (['booking_accepted', 'booking_rejected', 'booking_cancelled'].includes(item.type)) {
+      return '/passenger/bookings';
+    }
+
+    if (item.type === 'new_rating') {
+      return '/profiles/me';
+    }
+
+    return '/notifications';
   }
 }

@@ -67,6 +67,6 @@ export class ThemeService {
 
   private getStoredLang(): Language {
     const stored = localStorage.getItem(this.LANG_KEY) as Language;
-    return stored === 'en' || stored === 'pt' ? stored : 'pt';
+    return stored === 'en' || stored === 'pt' ? stored : 'en';
   }
 }

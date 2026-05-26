@@ -90,12 +90,12 @@ import { SidebarComponent } from '../../../shared/components/sidebar/sidebar.com
     .driver-trips-table th { padding:var(--space-4); color:var(--text-muted); font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; text-align:center; border-bottom:1px solid var(--border-default); }
     .driver-trips-table td { padding:var(--space-4); border-bottom:1px solid var(--border-default); vertical-align:middle; text-align:center; }
     .driver-trips-table tr:last-child td { border-bottom:0; }
-    .driver-trips-table th:nth-child(1), .driver-trips-table td:nth-child(1) { width:42%; }
-    .driver-trips-table th:nth-child(2), .driver-trips-table td:nth-child(2) { width:14%; }
-    .driver-trips-table th:nth-child(3), .driver-trips-table td:nth-child(3) { width:11%; }
-    .driver-trips-table th:nth-child(4), .driver-trips-table td:nth-child(4) { width:13%; }
-    .driver-trips-table th:nth-child(5), .driver-trips-table td:nth-child(5) { width:12%; }
-    .driver-trips-table th:nth-child(6), .driver-trips-table td:nth-child(6) { width:310px; text-align:center; }
+    .driver-trips-table th:nth-child(1), .driver-trips-table td:nth-child(1) { width:34%; }
+    .driver-trips-table th:nth-child(2), .driver-trips-table td:nth-child(2) { width:12%; }
+    .driver-trips-table th:nth-child(3), .driver-trips-table td:nth-child(3) { width:9%; }
+    .driver-trips-table th:nth-child(4), .driver-trips-table td:nth-child(4) { width:12%; }
+    .driver-trips-table th:nth-child(5), .driver-trips-table td:nth-child(5) { width:11%; }
+    .driver-trips-table th:nth-child(6), .driver-trips-table td:nth-child(6) { width:300px; text-align:center; }
     .route-cell { display:grid; grid-template-columns:18px minmax(0, 1fr); gap:var(--space-3); align-items:start; text-align:left; }
     .route-dot { width:12px; height:12px; border-radius:50%; border:2px solid var(--brand-primary); margin-top:5px; box-shadow:0 34px 0 var(--success); position:relative; }
     .route-dot::after { content:''; position:absolute; left:4px; top:12px; width:2px; height:34px; background:var(--border-strong); }
@@ -106,12 +106,12 @@ import { SidebarComponent } from '../../../shared/components/sidebar/sidebar.com
     .date-cell span { color:var(--text-muted); margin-top:2px; }
     .metric-pill { display:inline-flex; align-items:center; justify-content:center; min-width:54px; padding:7px 10px; border-radius:var(--radius-full); background:var(--bg-input); color:var(--text-primary); font-weight:700; }
     .price-cell { color:var(--brand-primary); white-space:nowrap; }
-    .trip-actions { display:flex; align-items:center; justify-content:center; gap:var(--space-2); flex-wrap:nowrap; }
-    .trip-actions .btn { min-width:76px; }
+    .trip-actions { display:grid; grid-template-columns:repeat(2, minmax(92px, 1fr)); gap:var(--space-2); align-items:center; justify-content:center; max-width:236px; margin:0 auto; }
+    .trip-actions .btn { width:100%; min-width:0; padding-left:10px; padding-right:10px; white-space:nowrap; }
     @media (max-width: 900px) {
       .filter-bar { grid-template-columns:1fr; }
       .card.overflow-hidden { overflow-x:auto; }
-      .driver-trips-table { min-width:980px; }
+      .driver-trips-table { min-width:1040px; }
     }
   `]
 })

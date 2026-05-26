@@ -66,6 +66,7 @@ CREATE TABLE `users` (
   `password_reset_expires_at`   DATETIME DEFAULT NULL,
   -- Soft delete & timestamps
   `last_login_at`               DATETIME DEFAULT NULL,
+  `last_seen_at`                DATETIME DEFAULT NULL,
   `deleted_at`                  DATETIME DEFAULT NULL,
   `created_at`                  DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `updated_at`                  DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
@@ -77,6 +78,7 @@ CREATE TABLE `users` (
   INDEX `idx_users_role`       (`role`),
   INDEX `idx_users_is_active`  (`is_active`),
   INDEX `idx_users_is_blocked` (`is_blocked`),
+  INDEX `idx_users_last_seen_at` (`last_seen_at`),
   INDEX `idx_users_deleted_at` (`deleted_at`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -147,7 +149,7 @@ CREATE TABLE `bookings` (
   `passenger_id`    INT UNSIGNED NOT NULL,
   `seats_booked`    TINYINT UNSIGNED NOT NULL DEFAULT 1,
   `total_price`     DECIMAL(8,2) NOT NULL,
-  `status`          ENUM('pending','accepted','rejected','cancelled','completed') NOT NULL DEFAULT 'pending',
+  `status`          ENUM('pending','accepted','rejected','cancelled','completed','expired') NOT NULL DEFAULT 'pending',
   `message`         TEXT DEFAULT NULL,
   `cancelled_at`    DATETIME DEFAULT NULL,
   `cancelled_by`    ENUM('passenger','driver','admin') DEFAULT NULL,
@@ -255,6 +257,7 @@ CREATE TABLE `conversations` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `uq_conversations_uuid` (`uuid`),
   UNIQUE KEY `uq_conversation_booking` (`booking_id`),
+  INDEX `idx_conversations_pair` (`driver_id`, `passenger_id`),
   CONSTRAINT `fk_conversations_trip` FOREIGN KEY (`trip_id`) REFERENCES `trips`(`id`) ON DELETE CASCADE,
   CONSTRAINT `fk_conversations_booking` FOREIGN KEY (`booking_id`) REFERENCES `bookings`(`id`) ON DELETE CASCADE,
   CONSTRAINT `fk_conversations_driver` FOREIGN KEY (`driver_id`) REFERENCES `users`(`id`) ON DELETE CASCADE,

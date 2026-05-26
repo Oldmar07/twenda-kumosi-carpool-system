@@ -49,6 +49,9 @@ class AuthMiddleware
         // Armazena o utilizador autenticado globalmente
         $GLOBALS['auth_user'] = $user;
 
+        $touch = $db->prepare('UPDATE users SET last_seen_at = NOW() WHERE id = ?');
+        $touch->execute([(int)$user['id']]);
+
         return true;
     }
 

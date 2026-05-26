@@ -1,0 +1,7 @@
+[2026-05-19 08:51:35] [INFO] trip.create.payload {"driver_id":8,"payload":{"origin_address":"Instituto Superior Politécnico de Tecnologias e Ciências (ISPTC), Via Luanda Sul, Talatona, Município do Talatona, Luanda, Angola","origin_city":"Instituto Superior Politécnico de Tecnologias e Ciências (ISPTC)","origin_lat":-8.924375451757516,"origin_lng":13.183551646495252,"dest_address":"Município de Viana, Luanda, Angola","dest_city":"Município de Viana","dest_lat":-8.9053515,"dest_lng":13.371089,"departure_date":"2026-05-19","departure_time":"15:20","price_per_seat":1000,"total_seats":"4","description":"","luggage_allowed":false,"pets_allowed":false,"smoking_allowed":0,"air_conditioning":true,"music_allowed":true,"booking_mode":"manual","conversation_preference":"flexible","stops":[],"pickup_points":[],"dropoff_points":[],"distance_km":26.9,"duration_minutes":35}}
+[2026-05-19 08:51:37] [INFO] trip.create.success {"driver_id":8,"trip_id":10}
+[2026-05-19 08:51:58] [INFO] booking.create.payload {"user_id":7,"payload":{"trip_id":10,"seats_booked":1}}
+[2026-05-19 08:51:58] [WARN] SMTP nao configurado. Email para nor@gmail.com nao enviado. 
+[2026-05-19 08:51:58] [INFO] MAIL SIMULADO -> Para: nor@gmail.com | Assunto: Nova reserva na sua viagem - Twenda Kumosi 
+[2026-05-19 08:52:25] [WARN] SMTP nao configurado. Email para ofilindo@gmail.com nao enviado. 
+[2026-05-19 08:52:25] [INFO] MAIL SIMULADO -> Para: ofilindo@gmail.com | Assunto: Reserva aceite - Twenda Kumosi 

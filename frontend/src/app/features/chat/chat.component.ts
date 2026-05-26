@@ -5,6 +5,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { ChatConversation, ChatMessage } from '../../core/models';
 import { AuthService } from '../../core/services/auth.service';
 import { ChatService } from '../../core/services/chat.service';
+import { AvatarService } from '../../core/services/avatar.service';
 import { GeoService } from '../../core/services/geo.service';
 import { ThemeService } from '../../core/services/theme.service';
 import { ToastService } from '../../core/services/toast.service';
@@ -34,7 +35,13 @@ import { SidebarComponent } from '../../shared/components/sidebar/sidebar.compon
             } @else {
               @for (conversation of conversations(); track conversation.uuid) {
                 <button class="conversation-item" [class.active]="selected()?.uuid === conversation.uuid" (click)="open(conversation)">
-                  <div class="avatar avatar--sm">{{ initials(otherName(conversation)) }}</div>
+                  <div class="avatar avatar--sm">
+                    @if (otherAvatar(conversation)) {
+                      <img [src]="otherAvatar(conversation)" [alt]="otherName(conversation)">
+                    } @else {
+                      {{ avatar.initials(otherName(conversation)) }}
+                    }
+                  </div>
                   <div>
                     <strong>{{ otherName(conversation) }}</strong>
                     <span>{{ routeLabel(conversation) }}</span>
@@ -54,7 +61,13 @@ import { SidebarComponent } from '../../shared/components/sidebar/sidebar.compon
               </div>
             } @else {
               <header class="chat-panel__header">
-                <div class="avatar">{{ initials(otherName(selected()!)) }}</div>
+                <div class="avatar avatar--md">
+                  @if (otherAvatar(selected()!)) {
+                    <img [src]="otherAvatar(selected()!)" [alt]="otherName(selected()!)">
+                  } @else {
+                    {{ avatar.initials(otherName(selected()!)) }}
+                  }
+                </div>
                 <div>
                   <strong>{{ otherName(selected()!) }}</strong>
                   <span>{{ routeLabel(selected()!) }}</span>
@@ -69,9 +82,9 @@ import { SidebarComponent } from '../../shared/components/sidebar/sidebar.compon
                     <article class="message" [class.mine]="message.sender_id === currentUserId()">
                       <div class="message__bubble">
                         @if (message.type === 'location' && message.latitude && message.longitude) {
-                          <a [href]="mapsUrl(message)" target="_blank" rel="noreferrer">Ver localizacao partilhada</a>
+                          <a class="location-message" [href]="mapsUrl(message)" target="_blank" rel="noreferrer">Ver localizacao partilhada</a>
                         } @else {
-                          {{ message.body }}
+                          {{ messageText(message) }}
                         }
                       </div>
                       <time>{{ message.created_at | date:'dd/MM HH:mm' }}</time>
@@ -106,6 +119,7 @@ import { SidebarComponent } from '../../shared/components/sidebar/sidebar.compon
     .conversation-skeleton { height:72px; margin:var(--space-3); }
     .chat-panel { display:grid; grid-template-rows:auto 1fr auto; min-height:640px; background:var(--bg-card); border:1px solid var(--border-default); }
     .chat-panel__header { display:flex; align-items:center; gap:var(--space-3); padding:var(--space-5); border-bottom:1px solid var(--border-default); }
+    .chat-panel__header .avatar { width:44px; height:44px; }
     .chat-panel__header strong { display:block; }
     .chat-panel__header span { color:var(--text-muted); font-size:.86rem; }
     .messages { display:flex; flex-direction:column; gap:var(--space-3); padding:var(--space-5); overflow-y:auto; background:linear-gradient(180deg, var(--bg-surface), var(--bg-card)); }
@@ -113,6 +127,11 @@ import { SidebarComponent } from '../../shared/components/sidebar/sidebar.compon
     .message.mine { align-self:flex-end; }
     .message__bubble { padding:var(--space-3) var(--space-4); border-radius:18px 18px 18px 6px; background:var(--bg-input); border:1px solid var(--border-default); color:var(--text-primary); }
     .message.mine .message__bubble { background:var(--brand-primary); color:#111; border-color:var(--brand-primary); border-radius:18px 18px 6px 18px; }
+    .message.mine .message__bubble, .message.mine .message__bubble a { color:#111; }
+    .message__bubble a { color:var(--brand-secondary); }
+    .location-message { display:inline-block; transition:transform var(--transition-fast), opacity var(--transition-fast); }
+    .location-message:hover { transform:translateY(-1px); opacity:.85; }
+    .location-message:active { transform:scale(.96); opacity:.75; }
     .message time { color:var(--text-muted); font-size:.72rem; padding:0 var(--space-2); }
     .message.mine time { text-align:right; }
     .message-loading { color:var(--text-muted); text-align:center; padding:var(--space-6); }
@@ -129,6 +148,7 @@ export class ChatComponent implements OnInit, OnDestroy {
   private route = inject(ActivatedRoute);
   private router = inject(Router);
   private toast = inject(ToastService);
+  avatar = inject(AvatarService);
 
   conversations = signal<ChatConversation[]>([]);
   selected = signal<ChatConversation | null>(null);
@@ -201,16 +221,28 @@ export class ChatComponent implements OnInit, OnDestroy {
       : conversation.driver?.name || 'Motorista';
   }
 
+  otherAvatar(conversation: ChatConversation): string {
+    const userId = this.currentUserId();
+    const avatar = userId === conversation.driver_id
+      ? conversation.passenger?.avatar
+      : conversation.driver?.avatar;
+    return this.avatar.src(avatar);
+  }
+
   routeLabel(conversation: ChatConversation): string {
     return `${conversation.trip?.origin || 'Origem'} -> ${conversation.trip?.destination || 'Destino'}`;
   }
 
-  initials(name: string): string {
-    return name.split(' ').slice(0, 2).map(part => part[0]).join('').toUpperCase();
-  }
-
   mapsUrl(message: ChatMessage): string {
     return `https://www.openstreetmap.org/?mlat=${message.latitude}&mlon=${message.longitude}#map=16/${message.latitude}/${message.longitude}`;
+  }
+
+  messageText(message: ChatMessage): string {
+    const body = (message.body || '').trim();
+    if (body) return body;
+    if (message.type === 'location') return 'Localizacao partilhada';
+    if (message.type === 'trip_status') return 'Atualizacao da viagem';
+    return 'Mensagem sem conteudo';
   }
 
   private loadConversations(): void {

@@ -48,6 +48,7 @@ require_once __DIR__ . '/../controllers/GeoController.php';
 require_once __DIR__ . '/../controllers/ReportController.php';
 require_once __DIR__ . '/../controllers/ChatController.php';
 require_once __DIR__ . '/../controllers/HomeController.php';
+require_once __DIR__ . '/../controllers/DriverController.php';
 
 // ── Tabela de rotas ───────────────────────────────────────────
 switch ($resource) {
@@ -138,6 +139,15 @@ switch ($resource) {
             $requestMethod === 'GET' && $param1 === 'dashboard' && $param2 === 'charts'   => $ctrl->charts(),
             $requestMethod === 'GET' && $param1 === 'dashboard' && $param2 === 'trips'    => $ctrl->trips(),
             $requestMethod === 'GET' && $param1 === 'dashboard' && $param2 === 'bookings' => $ctrl->bookings(),
+            default => Response::json(['error' => __('errors.route_not_found')], 404),
+        };
+        break;
+
+    case 'driver':
+        AuthMiddleware::handle();
+        $ctrl = new DriverController();
+        match (true) {
+            $requestMethod === 'GET' && $param1 === 'earnings' => $ctrl->earnings(),
             default => Response::json(['error' => __('errors.route_not_found')], 404),
         };
         break;

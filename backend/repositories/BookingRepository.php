@@ -87,7 +87,7 @@ class BookingRepository
 
     public function updateStatus(int $id, string $status, array $extra = []): bool
     {
-        $allowed = ['pending', 'accepted', 'rejected', 'cancelled', 'completed'];
+        $allowed = ['pending', 'accepted', 'rejected', 'cancelled', 'completed', 'expired'];
         if (!in_array($status, $allowed, true)) return false;
 
         $set    = ['status = ?'];
@@ -169,5 +169,61 @@ class BookingRepository
         );
         $stmt->execute([$tripId]);
         return (int)$stmt->fetchColumn();
+    }
+
+    public function expirePendingPastConfirmationDeadline(?int $tripId = null, ?int $driverId = null): int
+    {
+        $where = ["b.status = 'pending'", "t.created_at < DATE_SUB(NOW(), INTERVAL 1 DAY)"];
+        $params = [];
+
+        if ($tripId !== null && $tripId > 0) {
+            $where[] = 'b.trip_id = ?';
+            $params[] = $tripId;
+        }
+        if ($driverId !== null && $driverId > 0) {
+            $where[] = 't.driver_id = ?';
+            $params[] = $driverId;
+        }
+
+        $whereStr = implode(' AND ', $where);
+        $stmt = $this->db->prepare("
+            SELECT b.id, b.trip_id, b.seats_booked
+            FROM bookings b
+            JOIN trips t ON t.id = b.trip_id
+            WHERE $whereStr
+        ");
+        $stmt->execute($params);
+        $rows = $stmt->fetchAll();
+
+        if (!$rows) {
+            return 0;
+        }
+
+        try {
+            $this->db->beginTransaction();
+            $bookingStmt = $this->db->prepare("UPDATE bookings SET status = 'expired' WHERE id = ? AND status = 'pending'");
+            $tripStmt = $this->db->prepare('
+                UPDATE trips
+                SET available_seats = LEAST(total_seats, available_seats + ?)
+                WHERE id = ?
+            ');
+
+            $expired = 0;
+            foreach ($rows as $row) {
+                $bookingStmt->execute([(int)$row['id']]);
+                if ($bookingStmt->rowCount() === 1) {
+                    $tripStmt->execute([(int)$row['seats_booked'], (int)$row['trip_id']]);
+                    $expired++;
+                }
+            }
+
+            $this->db->commit();
+            return $expired;
+        } catch (Throwable $e) {
+            if ($this->db->inTransaction()) {
+                $this->db->rollBack();
+            }
+            throw $e;
+        }
     }
 }

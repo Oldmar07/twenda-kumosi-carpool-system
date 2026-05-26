@@ -1,39 +1,46 @@
 import { HttpInterceptorFn, HttpErrorResponse } from '@angular/common/http';
 import { inject } from '@angular/core';
-import { catchError, switchMap, throwError } from 'rxjs';
+import { Observable, catchError, finalize, shareReplay, switchMap, throwError } from 'rxjs';
 import { AuthService } from '../services/auth.service';
 import { ToastService } from '../services/toast.service';
-import { Router } from '@angular/router';
+
+let refreshRequest$: Observable<unknown> | null = null;
 
 export const jwtInterceptor: HttpInterceptorFn = (req, next) => {
   const auth = inject(AuthService);
   const toast = inject(ToastService);
-  const router = inject(Router);
 
   const token = auth.getStoredToken();
+  const isRefreshRequest = req.url.includes('/auth/refresh');
+  const isAuthRequest = req.url.includes('/auth/login') || req.url.includes('/auth/register') || isRefreshRequest;
 
   const isFormData = typeof FormData !== 'undefined' && req.body instanceof FormData;
   const baseHeaders: Record<string, string> = { Accept: 'application/json' };
-  if (token) baseHeaders['Authorization'] = `Bearer ${token}`;
+  if (token && !isRefreshRequest) baseHeaders['Authorization'] = `Bearer ${token}`;
   if (!isFormData && !req.headers.has('Content-Type')) baseHeaders['Content-Type'] = 'application/json';
 
   const authReq = req.clone({ setHeaders: baseHeaders });
 
   return next(authReq).pipe(
     catchError((error: HttpErrorResponse) => {
-      if (error.status === 401) {
-        // Try refresh token
-        return auth.refreshToken().pipe(
+      if (error.status === 401 && !isAuthRequest) {
+        if (!refreshRequest$) {
+          refreshRequest$ = auth.refreshToken().pipe(
+            finalize(() => refreshRequest$ = null),
+            shareReplay({ bufferSize: 1, refCount: false })
+          );
+        }
+
+        return refreshRequest$.pipe(
           switchMap(() => {
             const newToken = auth.getStoredToken();
             const retryReq = req.clone({
-              setHeaders: { Authorization: `Bearer ${newToken}` }
+              setHeaders: { ...baseHeaders, Authorization: `Bearer ${newToken}` }
             });
             return next(retryReq);
           }),
           catchError(() => {
             auth.logoutLocal();
-            router.navigate(['/auth/login']);
             toast.error('Sessão expirada', 'Faça login novamente.');
             return throwError(() => error);
           })

@@ -86,7 +86,10 @@ import { SidebarComponent } from '../../../shared/components/sidebar/sidebar.com
     </div>
   `,
   styles: [`
-    .booking-toolbar { display:grid; grid-template-columns:minmax(320px, 460px) 1fr; gap:var(--space-4); margin-bottom:var(--space-6); align-items:center; }
+    .booking-toolbar { display:grid; grid-template-columns:minmax(560px, max-content) minmax(280px, 1fr); gap:var(--space-4); margin-bottom:var(--space-6); align-items:center; }
+    .booking-toolbar .tabs { width:max-content; max-width:100%; }
+    .booking-toolbar .tabs__tab { white-space:nowrap; min-width:92px; }
+    .booking-toolbar .search-bar { min-width:0; }
     .booking-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(320px, 1fr)); gap:var(--space-5); align-items:stretch; }
     .booking-card { min-height:508px; display:flex; flex-direction:column; background:var(--bg-card); border:1px solid var(--border-default); border-radius:var(--radius-xl); padding:var(--space-5); box-shadow:var(--shadow-sm); transition:all var(--transition-base); }
     .booking-card:hover { transform:translateY(-3px); box-shadow:var(--shadow-lg); }
@@ -95,7 +98,7 @@ import { SidebarComponent } from '../../../shared/components/sidebar/sidebar.com
     .booking-meta { display:grid; gap:var(--space-2); padding:var(--space-4) 0; color:var(--text-muted); font-size:.875rem; }
     .booking-actions { min-height:58px; display:flex; justify-content:flex-end; align-items:center; gap:var(--space-3); border-top:1px solid var(--border-default); padding-top:var(--space-4); margin-top:auto; }
     .booking-actions .btn { min-width:86px; }
-    @media (max-width: 860px) { .booking-toolbar { grid-template-columns:1fr; } }
+    @media (max-width: 980px) { .booking-toolbar { grid-template-columns:1fr; } .booking-toolbar .tabs { width:100%; overflow-x:auto; } }
   `]
 })
 export class BookingsComponent implements OnInit {
@@ -112,6 +115,7 @@ export class BookingsComponent implements OnInit {
     { value: '', label: 'Todas' },
     { value: 'pending', label: 'Pendentes' },
     { value: 'confirmed', label: 'Confirmadas' },
+    { value: 'expired', label: 'Data excedida' },
     { value: 'completed', label: 'Concluidas' }
   ];
 
@@ -140,10 +144,10 @@ export class BookingsComponent implements OnInit {
   }
 
   badge(status: string): string {
-    return ({ pending: 'badge--warning', confirmed: 'badge--success', cancelled: 'badge--error', completed: 'badge--neutral' } as Record<string, string>)[status];
+    return ({ pending: 'badge--warning', confirmed: 'badge--success', cancelled: 'badge--error', completed: 'badge--neutral', expired: 'badge--warning' } as Record<string, string>)[status];
   }
 
   label(status: string): string {
-    return ({ pending: 'Pendente', confirmed: 'Confirmada', cancelled: 'Cancelada', completed: 'Concluida' } as Record<string, string>)[status] || status;
+    return ({ pending: 'Pendente', confirmed: 'Confirmada', cancelled: 'Cancelada', completed: 'Concluida', expired: 'Data excedida' } as Record<string, string>)[status] || status;
   }
 }

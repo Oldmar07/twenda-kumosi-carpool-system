@@ -50,8 +50,30 @@ class ChatService
             'longitude' => $data['longitude'] ?? null,
         ]);
 
+        $recipientId = (int)$conversation['driver_id'] === $userId
+            ? (int)$conversation['passenger_id']
+            : (int)$conversation['driver_id'];
+
         $messages = $this->chat->messages((int)$conversation['id'], 1);
-        return $this->normalizeMessage($messages[0] ?? ['id' => $messageId]);
+        $message = $this->normalizeMessage($messages[0] ?? ['id' => $messageId]);
+
+        NotificationService::create(
+            $recipientId,
+            'message_received',
+            'Nova mensagem recebida.',
+            $type === 'location'
+                ? "{$message['sender_name']} partilhou uma localizacao."
+                : "{$message['sender_name']}: " . substr($body, 0, 120),
+            [
+                'conversation_id' => (int)$conversation['id'],
+                'conversation_uuid' => $conversation['uuid'],
+                'message_id' => $messageId,
+                'sender_id' => $userId,
+                'route' => "/chat/{$conversation['uuid']}",
+            ]
+        );
+
+        return $message;
     }
 
     private function normalizeConversation(array $row): array

@@ -1,5 +1,8 @@
 USE `twenda_kumosi`;
 
+ALTER TABLE `bookings`
+  MODIFY COLUMN `status` ENUM('pending','accepted','rejected','cancelled','completed','expired') NOT NULL DEFAULT 'pending';
+
 ALTER TABLE `users`
   ADD COLUMN IF NOT EXISTS `phone_verified` TINYINT(1) NOT NULL DEFAULT 0 AFTER `verification_expires_at`,
   ADD COLUMN IF NOT EXISTS `phone_verified_at` DATETIME DEFAULT NULL AFTER `phone_verified`,
@@ -20,6 +23,7 @@ CREATE TABLE IF NOT EXISTS `conversations` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `uq_conversations_uuid` (`uuid`),
   UNIQUE KEY `uq_conversation_booking` (`booking_id`),
+  INDEX `idx_conversations_pair` (`driver_id`, `passenger_id`),
   INDEX `idx_conversations_driver` (`driver_id`),
   INDEX `idx_conversations_passenger` (`passenger_id`),
   CONSTRAINT `fk_conversations_trip` FOREIGN KEY (`trip_id`) REFERENCES `trips`(`id`) ON DELETE CASCADE,
@@ -47,7 +51,14 @@ CREATE TABLE IF NOT EXISTS `chat_messages` (
 
 INSERT INTO conversations (uuid, trip_id, booking_id, driver_id, passenger_id)
 SELECT UUID(), b.trip_id, b.id, t.driver_id, b.passenger_id
-FROM bookings b
+FROM (
+  SELECT t.driver_id, b.passenger_id, MAX(b.id) AS booking_id
+  FROM bookings b
+  JOIN trips t ON t.id = b.trip_id
+  WHERE b.status = 'accepted'
+  GROUP BY t.driver_id, b.passenger_id
+) latest
+JOIN bookings b ON b.id = latest.booking_id
 JOIN trips t ON t.id = b.trip_id
-LEFT JOIN conversations c ON c.booking_id = b.id
-WHERE b.status = 'accepted' AND c.id IS NULL;
+LEFT JOIN conversations c ON c.driver_id = t.driver_id AND c.passenger_id = b.passenger_id
+WHERE c.id IS NULL;

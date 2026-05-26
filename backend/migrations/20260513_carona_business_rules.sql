@@ -32,6 +32,7 @@ CREATE TABLE IF NOT EXISTS conversations (
   PRIMARY KEY (id),
   UNIQUE KEY uq_conversations_uuid (uuid),
   UNIQUE KEY uq_conversation_booking (booking_id),
+  INDEX idx_conversations_pair (driver_id, passenger_id),
   CONSTRAINT fk_conversations_trip FOREIGN KEY (trip_id) REFERENCES trips(id) ON DELETE CASCADE,
   CONSTRAINT fk_conversations_booking FOREIGN KEY (booking_id) REFERENCES bookings(id) ON DELETE CASCADE,
   CONSTRAINT fk_conversations_driver FOREIGN KEY (driver_id) REFERENCES users(id) ON DELETE CASCADE,
@@ -54,3 +55,6 @@ CREATE TABLE IF NOT EXISTS chat_messages (
   CONSTRAINT fk_chat_conversation FOREIGN KEY (conversation_id) REFERENCES conversations(id) ON DELETE CASCADE,
   CONSTRAINT fk_chat_sender FOREIGN KEY (sender_id) REFERENCES users(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+ALTER TABLE bookings
+  MODIFY COLUMN status ENUM('pending','accepted','rejected','cancelled','completed','expired') NOT NULL DEFAULT 'pending';

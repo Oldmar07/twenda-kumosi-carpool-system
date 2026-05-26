@@ -3,6 +3,7 @@ import { Component, OnInit, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Booking } from '../../../core/models';
 import { ChatService } from '../../../core/services/chat.service';
+import { AvatarService } from '../../../core/services/avatar.service';
 import { ThemeService } from '../../../core/services/theme.service';
 import { ToastService } from '../../../core/services/toast.service';
 import { TripService } from '../../../core/services/trip.service';
@@ -48,7 +49,13 @@ import { SidebarComponent } from '../../../shared/components/sidebar/sidebar.com
               @for (booking of bookings(); track booking.id) {
                 <article class="passenger-card">
                   <div class="passenger-card__avatar">
-                    <div class="avatar avatar--xl">{{ initials(booking.passenger?.name || 'Passageiro') }}</div>
+                    <div class="avatar avatar--xl">
+                      @if (passengerAvatar(booking)) {
+                        <img [src]="passengerAvatar(booking)" [alt]="booking.passenger?.name || 'Passageiro'">
+                      } @else {
+                        {{ avatar.initials(booking.passenger?.name || 'Passageiro') }}
+                      }
+                    </div>
                     <span class="badge" [class]="badge(booking.status)">{{ label(booking.status) }}</span>
                   </div>
 
@@ -103,6 +110,7 @@ export class PassengersComponent implements OnInit {
   private api = inject(TripService);
   private chat = inject(ChatService);
   private toast = inject(ToastService);
+  avatar = inject(AvatarService);
 
   bookings = signal<Booking[]>([]);
   loading = signal(true);
@@ -170,7 +178,7 @@ export class PassengersComponent implements OnInit {
   pendingCount(): number { return this.bookings().filter(booking => booking.status === 'pending').length; }
   confirmedCount(): number { return this.bookings().filter(booking => booking.status === 'confirmed').length; }
   totalSeats(): number { return this.bookings().reduce((sum, booking) => sum + booking.seats, 0); }
-  initials(name: string): string { return name.split(' ').map(part => part[0]).slice(0, 2).join('').toUpperCase(); }
-  label(status: string): string { return ({ pending: 'Pendente', confirmed: 'Confirmada', rejected: 'Rejeitada', cancelled: 'Cancelada', completed: 'Concluida' } as Record<string, string>)[status] || status; }
-  badge(status: string): string { return ({ pending: 'badge--warning', confirmed: 'badge--success', rejected: 'badge--error', cancelled: 'badge--neutral', completed: 'badge--info' } as Record<string, string>)[status] || 'badge--neutral'; }
+  passengerAvatar(booking: Booking): string { return this.avatar.src(booking.passenger?.avatar); }
+  label(status: string): string { return ({ pending: 'Pendente', confirmed: 'Confirmada', rejected: 'Rejeitada', cancelled: 'Cancelada', completed: 'Concluida', expired: 'Data excedida' } as Record<string, string>)[status] || status; }
+  badge(status: string): string { return ({ pending: 'badge--warning', confirmed: 'badge--success', rejected: 'badge--error', cancelled: 'badge--neutral', completed: 'badge--info', expired: 'badge--warning' } as Record<string, string>)[status] || 'badge--neutral'; }
 }
